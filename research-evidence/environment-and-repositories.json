@@ -1,0 +1,59 @@
+{
+  "checked_date": "2026-10-28",
+  "timezone": "Asia/Shanghai",
+  "repositories": {
+    "coreai-torch": {
+      "path": "/Users/TrustedInstaller/Documents/CoreAI/coreai-torch",
+      "origin": "https://github.com/apple/coreai-torch.git",
+      "commit": "7a18c005deb3e791ac35f201a3d955b77034e947",
+      "shallow": true,
+      "porcelain_status": ""
+    },
+    "coreai-optimization": {
+      "path": "/Users/TrustedInstaller/Documents/CoreAI/coreai-optimization",
+      "origin": "https://github.com/apple/coreai-optimization.git",
+      "commit": "b2f2009ee48449cfa5bbe9e6143609077d03015b",
+      "shallow": true,
+      "porcelain_status": ""
+    },
+    "coreai-models": {
+      "path": "/Users/TrustedInstaller/Documents/CoreAI/coreai-models",
+      "origin": "https://github.com/apple/coreai-models.git",
+      "commit": "7fd2063f3ceeba2df21f22eb844e920673aaa1fa",
+      "shallow": true,
+      "porcelain_status": ""
+    }
+  },
+  "reference_machine": {
+    "cpu": "Apple M1",
+    "physical_memory_bytes": 17179869184,
+    "macOS": "27.0.1",
+    "build": "26A434",
+    "Xcode": "27.1",
+    "Xcode_build": "27A9275",
+    "Swift": "6.4",
+    "coreai_import": "passed",
+    "CoreAI_deviceArchitectureName": "h13g",
+    "CoreAI_available_compute_units": [
+      "cpu",
+      "gpu",
+      "neuralEngine"
+    ],
+    "Metal_device": "Apple M1",
+    "Metal_recommended_max_working_set_bytes": 12713115648,
+    "Metal_max_buffer_length_bytes": 9534832640
+  },
+  "verification_limits": [
+    "No model weights downloaded",
+    "No Python packages installed",
+    "No model conversion or LLM inference executed",
+    "Metal enumeration in restricted process returned nil; unrestricted read-only query succeeded"
+  ],
+  "source_snapshots": {
+    "Bonsai_demo_commit": "2e8c297a34de05161afec63a5e44a1db9cec3c41",
+    "Bonsai_MLX_revision": "fcba37d2117a7077eac6b613b2668d14d9779edd",
+    "Bonsai_GGUF_revision": "b072e1d3b35a0a630cece372c2127528e0994386",
+    "Strata_commit": "5e8a4cca7d690ac60ca37eb09e7d0e010099ad6d",
+    "AirLLM_commit": "90affd382035287158589ce235414e0dc34201ce"
+  }
+}

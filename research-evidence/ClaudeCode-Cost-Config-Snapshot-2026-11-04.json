@@ -1,0 +1,20 @@
+{
+  "captured_at": "2026-11-04T19:57:04.936202+08:00",
+  "scope": "Read-only selected non-secret configuration; no environment inspection, request bodies or API calls",
+  "settings_file": "/Users/TrustedInstaller/.claude/settings.json",
+  "model": "claude-opus-5-5",
+  "selected_environment_settings": {
+    "ANTHROPIC_MODEL": "claude-opus-5-5",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-haiku-5-5",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-5",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5"
+  },
+  "base_url_present_in_settings_env": false,
+  "configured_global_mcp_count": 6,
+  "onboarding_version_record": "2.1.293",
+  "limits": [
+    "Global settings do not prove the active session model or endpoint",
+    "Environment, project settings and launcher may override these settings",
+    "No API keys or credentials copied"
+  ]
+}

@@ -1,0 +1,2047 @@
+{
+  "identity": "swift-workspace",
+  "name": "coreai-models",
+  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-workspace",
+  "version": "unspecified",
+  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-workspace",
+  "traits": [
+    "default"
+  ],
+  "dependencies": [
+    {
+      "identity": "swift-argument-parser",
+      "name": "swift-argument-parser",
+      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-argument-parser",
+      "version": "unspecified",
+      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-argument-parser",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+
+      ]
+    },
+    {
+      "identity": "swift-transformers",
+      "name": "swift-transformers",
+      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-transformers",
+      "version": "unspecified",
+      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-transformers",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+        {
+          "identity": "swift-jinja",
+          "name": "Jinja",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-jinja",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-jinja",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-collections",
+              "name": "swift-collections",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "swift-huggingface",
+          "name": "swift-huggingface",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-huggingface",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-huggingface",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "eventsource",
+              "name": "EventSource",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/eventsource",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/eventsource",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-nio",
+                  "name": "swift-nio",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-atomics",
+                      "name": "swift-atomics",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    },
+                    {
+                      "identity": "swift-collections",
+                      "name": "swift-collections",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    },
+                    {
+                      "identity": "swift-system",
+                      "name": "swift-system",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-crypto",
+              "name": "swift-crypto",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-crypto",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-crypto",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-asn1",
+                  "name": "swift-asn1",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-asn1",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-asn1",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "swift-collections",
+          "name": "swift-collections",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        },
+        {
+          "identity": "swift-crypto",
+          "name": "swift-crypto",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-crypto",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-crypto",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-asn1",
+              "name": "swift-asn1",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-asn1",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-asn1",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "yyjson",
+          "name": "yyjson",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/yyjson",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/yyjson",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        }
+      ]
+    },
+    {
+      "identity": "xgrammar",
+      "name": "xgrammar",
+      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/xgrammar",
+      "version": "unspecified",
+      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/xgrammar",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+
+      ]
+    },
+    {
+      "identity": "hummingbird",
+      "name": "hummingbird",
+      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/hummingbird",
+      "version": "unspecified",
+      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/hummingbird",
+      "traits": [
+        "ConfigurationSupport"
+      ],
+      "dependencies": [
+        {
+          "identity": "swift-async-algorithms",
+          "name": "swift-async-algorithms",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-async-algorithms",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-async-algorithms",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-collections",
+              "name": "swift-collections",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "swift-atomics",
+          "name": "swift-atomics",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        },
+        {
+          "identity": "swift-collections",
+          "name": "swift-collections",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        },
+        {
+          "identity": "swift-configuration",
+          "name": "swift-configuration",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-configuration",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-configuration",
+          "traits": [
+
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-system",
+              "name": "swift-system",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            },
+            {
+              "identity": "swift-collections",
+              "name": "swift-collections",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            },
+            {
+              "identity": "swift-service-lifecycle",
+              "name": "swift-service-lifecycle",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-lifecycle",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-lifecycle",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-log",
+                  "name": "swift-log",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-async-algorithms",
+                  "name": "swift-async-algorithms",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-async-algorithms",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-async-algorithms",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-collections",
+                      "name": "swift-collections",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "swift-distributed-tracing",
+          "name": "swift-distributed-tracing",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-distributed-tracing",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-distributed-tracing",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-service-context",
+              "name": "swift-service-context",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-context",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-context",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "swift-http-types",
+          "name": "swift-http-types",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-http-types",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-http-types",
+          "traits": [
+            "FoundationURL"
+          ],
+          "dependencies": [
+
+          ]
+        },
+        {
+          "identity": "swift-log",
+          "name": "swift-log",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        },
+        {
+          "identity": "swift-metrics",
+          "name": "swift-metrics",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-metrics",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-metrics",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        },
+        {
+          "identity": "swift-nio",
+          "name": "swift-nio",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-atomics",
+              "name": "swift-atomics",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            },
+            {
+              "identity": "swift-collections",
+              "name": "swift-collections",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            },
+            {
+              "identity": "swift-system",
+              "name": "swift-system",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "swift-nio-extras",
+          "name": "swift-nio-extras",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-extras",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-extras",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-nio",
+              "name": "swift-nio",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-atomics",
+                  "name": "swift-atomics",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-collections",
+                  "name": "swift-collections",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-system",
+                  "name": "swift-system",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-nio-http2",
+              "name": "swift-nio-http2",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-http2",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-http2",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-nio",
+                  "name": "swift-nio",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-atomics",
+                      "name": "swift-atomics",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    },
+                    {
+                      "identity": "swift-collections",
+                      "name": "swift-collections",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    },
+                    {
+                      "identity": "swift-system",
+                      "name": "swift-system",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "identity": "swift-atomics",
+                  "name": "swift-atomics",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-http-types",
+              "name": "swift-http-types",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-http-types",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-http-types",
+              "traits": [
+                "FoundationURL"
+              ],
+              "dependencies": [
+
+              ]
+            },
+            {
+              "identity": "swift-http-structured-headers",
+              "name": "swift-http-structured-headers",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-http-structured-headers",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-http-structured-headers",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            },
+            {
+              "identity": "swift-atomics",
+              "name": "swift-atomics",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            },
+            {
+              "identity": "swift-algorithms",
+              "name": "swift-algorithms",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-algorithms",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-algorithms",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-numerics",
+                  "name": "swift-numerics",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-numerics",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-numerics",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-certificates",
+              "name": "swift-certificates",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-certificates",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-certificates",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-crypto",
+                  "name": "swift-crypto",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-crypto",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-crypto",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-asn1",
+                      "name": "swift-asn1",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-asn1",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-asn1",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "identity": "swift-asn1",
+                  "name": "swift-asn1",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-asn1",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-asn1",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-nio-ssl",
+              "name": "swift-nio-ssl",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-ssl",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-ssl",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-nio",
+                  "name": "swift-nio",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-atomics",
+                      "name": "swift-atomics",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    },
+                    {
+                      "identity": "swift-collections",
+                      "name": "swift-collections",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    },
+                    {
+                      "identity": "swift-system",
+                      "name": "swift-system",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-asn1",
+              "name": "swift-asn1",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-asn1",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-asn1",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            },
+            {
+              "identity": "swift-service-lifecycle",
+              "name": "swift-service-lifecycle",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-lifecycle",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-lifecycle",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-log",
+                  "name": "swift-log",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-async-algorithms",
+                  "name": "swift-async-algorithms",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-async-algorithms",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-async-algorithms",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-collections",
+                      "name": "swift-collections",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-async-algorithms",
+              "name": "swift-async-algorithms",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-async-algorithms",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-async-algorithms",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-collections",
+                  "name": "swift-collections",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-log",
+              "name": "swift-log",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "swift-nio-http2",
+          "name": "swift-nio-http2",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-http2",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-http2",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-nio",
+              "name": "swift-nio",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-atomics",
+                  "name": "swift-atomics",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-collections",
+                  "name": "swift-collections",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-system",
+                  "name": "swift-system",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-atomics",
+              "name": "swift-atomics",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "swift-nio-ssl",
+          "name": "swift-nio-ssl",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-ssl",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-ssl",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-nio",
+              "name": "swift-nio",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-atomics",
+                  "name": "swift-atomics",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-collections",
+                  "name": "swift-collections",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-system",
+                  "name": "swift-system",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "swift-nio-transport-services",
+          "name": "swift-nio-transport-services",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-transport-services",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-transport-services",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-nio",
+              "name": "swift-nio",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-atomics",
+                  "name": "swift-atomics",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-collections",
+                  "name": "swift-collections",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-system",
+                  "name": "swift-system",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-atomics",
+              "name": "swift-atomics",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "swift-service-lifecycle",
+          "name": "swift-service-lifecycle",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-lifecycle",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-lifecycle",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-log",
+              "name": "swift-log",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            },
+            {
+              "identity": "swift-async-algorithms",
+              "name": "swift-async-algorithms",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-async-algorithms",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-async-algorithms",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-collections",
+                  "name": "swift-collections",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "async-http-client",
+          "name": "async-http-client",
+          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/async-http-client",
+          "version": "unspecified",
+          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/async-http-client",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-nio",
+              "name": "swift-nio",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-atomics",
+                  "name": "swift-atomics",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-collections",
+                  "name": "swift-collections",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-system",
+                  "name": "swift-system",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-nio-ssl",
+              "name": "swift-nio-ssl",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-ssl",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-ssl",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-nio",
+                  "name": "swift-nio",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-atomics",
+                      "name": "swift-atomics",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    },
+                    {
+                      "identity": "swift-collections",
+                      "name": "swift-collections",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    },
+                    {
+                      "identity": "swift-system",
+                      "name": "swift-system",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-nio-http2",
+              "name": "swift-nio-http2",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-http2",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-http2",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-nio",
+                  "name": "swift-nio",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-atomics",
+                      "name": "swift-atomics",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    },
+                    {
+                      "identity": "swift-collections",
+                      "name": "swift-collections",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    },
+                    {
+                      "identity": "swift-system",
+                      "name": "swift-system",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "identity": "swift-atomics",
+                  "name": "swift-atomics",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-nio-extras",
+              "name": "swift-nio-extras",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-extras",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-extras",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-nio",
+                  "name": "swift-nio",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-atomics",
+                      "name": "swift-atomics",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    },
+                    {
+                      "identity": "swift-collections",
+                      "name": "swift-collections",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    },
+                    {
+                      "identity": "swift-system",
+                      "name": "swift-system",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "identity": "swift-nio-http2",
+                  "name": "swift-nio-http2",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-http2",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-http2",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-nio",
+                      "name": "swift-nio",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+                        {
+                          "identity": "swift-atomics",
+                          "name": "swift-atomics",
+                          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                          "version": "unspecified",
+                          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                          "traits": [
+                            "default"
+                          ],
+                          "dependencies": [
+
+                          ]
+                        },
+                        {
+                          "identity": "swift-collections",
+                          "name": "swift-collections",
+                          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                          "version": "unspecified",
+                          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                          "traits": [
+                            "default"
+                          ],
+                          "dependencies": [
+
+                          ]
+                        },
+                        {
+                          "identity": "swift-system",
+                          "name": "swift-system",
+                          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                          "version": "unspecified",
+                          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                          "traits": [
+                            "default"
+                          ],
+                          "dependencies": [
+
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "identity": "swift-atomics",
+                      "name": "swift-atomics",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "identity": "swift-http-types",
+                  "name": "swift-http-types",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-http-types",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-http-types",
+                  "traits": [
+                    "FoundationURL"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-http-structured-headers",
+                  "name": "swift-http-structured-headers",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-http-structured-headers",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-http-structured-headers",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-atomics",
+                  "name": "swift-atomics",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-algorithms",
+                  "name": "swift-algorithms",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-algorithms",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-algorithms",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-numerics",
+                      "name": "swift-numerics",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-numerics",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-numerics",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "identity": "swift-certificates",
+                  "name": "swift-certificates",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-certificates",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-certificates",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-crypto",
+                      "name": "swift-crypto",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-crypto",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-crypto",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+                        {
+                          "identity": "swift-asn1",
+                          "name": "swift-asn1",
+                          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-asn1",
+                          "version": "unspecified",
+                          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-asn1",
+                          "traits": [
+                            "default"
+                          ],
+                          "dependencies": [
+
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "identity": "swift-asn1",
+                      "name": "swift-asn1",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-asn1",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-asn1",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "identity": "swift-nio-ssl",
+                  "name": "swift-nio-ssl",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-ssl",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-ssl",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-nio",
+                      "name": "swift-nio",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+                        {
+                          "identity": "swift-atomics",
+                          "name": "swift-atomics",
+                          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                          "version": "unspecified",
+                          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                          "traits": [
+                            "default"
+                          ],
+                          "dependencies": [
+
+                          ]
+                        },
+                        {
+                          "identity": "swift-collections",
+                          "name": "swift-collections",
+                          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                          "version": "unspecified",
+                          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                          "traits": [
+                            "default"
+                          ],
+                          "dependencies": [
+
+                          ]
+                        },
+                        {
+                          "identity": "swift-system",
+                          "name": "swift-system",
+                          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                          "version": "unspecified",
+                          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                          "traits": [
+                            "default"
+                          ],
+                          "dependencies": [
+
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "identity": "swift-asn1",
+                  "name": "swift-asn1",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-asn1",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-asn1",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-service-lifecycle",
+                  "name": "swift-service-lifecycle",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-lifecycle",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-lifecycle",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-log",
+                      "name": "swift-log",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    },
+                    {
+                      "identity": "swift-async-algorithms",
+                      "name": "swift-async-algorithms",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-async-algorithms",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-async-algorithms",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+                        {
+                          "identity": "swift-collections",
+                          "name": "swift-collections",
+                          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                          "version": "unspecified",
+                          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                          "traits": [
+                            "default"
+                          ],
+                          "dependencies": [
+
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "identity": "swift-async-algorithms",
+                  "name": "swift-async-algorithms",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-async-algorithms",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-async-algorithms",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-collections",
+                      "name": "swift-collections",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "identity": "swift-log",
+                  "name": "swift-log",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-nio-transport-services",
+              "name": "swift-nio-transport-services",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-transport-services",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-transport-services",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-nio",
+                  "name": "swift-nio",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-atomics",
+                      "name": "swift-atomics",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    },
+                    {
+                      "identity": "swift-collections",
+                      "name": "swift-collections",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    },
+                    {
+                      "identity": "swift-system",
+                      "name": "swift-system",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "identity": "swift-atomics",
+                  "name": "swift-atomics",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-log",
+              "name": "swift-log",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            },
+            {
+              "identity": "swift-atomics",
+              "name": "swift-atomics",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            },
+            {
+              "identity": "swift-algorithms",
+              "name": "swift-algorithms",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-algorithms",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-algorithms",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-numerics",
+                  "name": "swift-numerics",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-numerics",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-numerics",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-distributed-tracing",
+              "name": "swift-distributed-tracing",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-distributed-tracing",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-distributed-tracing",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-service-context",
+                  "name": "swift-service-context",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-context",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-context",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-configuration",
+              "name": "swift-configuration",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-configuration",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-configuration",
+              "traits": [
+
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-system",
+                  "name": "swift-system",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-collections",
+                  "name": "swift-collections",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-service-lifecycle",
+                  "name": "swift-service-lifecycle",
+                  "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-lifecycle",
+                  "version": "unspecified",
+                  "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-lifecycle",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-log",
+                      "name": "swift-log",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    },
+                    {
+                      "identity": "swift-async-algorithms",
+                      "name": "swift-async-algorithms",
+                      "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-async-algorithms",
+                      "version": "unspecified",
+                      "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-async-algorithms",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+                        {
+                          "identity": "swift-collections",
+                          "name": "swift-collections",
+                          "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                          "version": "unspecified",
+                          "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections",
+                          "traits": [
+                            "default"
+                          ],
+                          "dependencies": [
+
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-service-context",
+              "name": "swift-service-context",
+              "url": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-context",
+              "version": "unspecified",
+              "path": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-context",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+

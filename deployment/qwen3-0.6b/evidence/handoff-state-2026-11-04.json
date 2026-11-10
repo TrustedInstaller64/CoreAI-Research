@@ -1,0 +1,117 @@
+{
+  "captured_at": "2026-11-04T19:05:26.892840+08:00",
+  "purpose": "Read-only handoff snapshot; no inference request",
+  "endpoints": {
+    "http://127.0.0.1:8765/": {
+      "http_status": 200,
+      "body": "HTML page received"
+    },
+    "http://127.0.0.1:8765/ready": {
+      "http_status": 200,
+      "body": {
+        "cache": {
+          "used_tokens": 255,
+          "max_tokens": 256,
+          "utilization": 0.99609375
+        },
+        "tool_calling": true,
+        "status": "ready",
+        "model": "qwen3-0.6b",
+        "max_context_length": 256,
+        "busy": false
+      }
+    },
+    "http://127.0.0.1:8766/v1/stats": {
+      "http_status": 200,
+      "body": {
+        "avg_decode_tok_per_sec": 40.06045757731746,
+        "avg_prefill_tok_per_sec": 280.9355722153729,
+        "prefix_hit_rate": 0.6666666666666666,
+        "total_requests": 3,
+        "prefix_misses": 1,
+        "total_prompt_tokens": 412,
+        "prefix_hits": 2,
+        "total_tool_calls": 0,
+        "total_gen_tokens": 204
+      }
+    }
+  },
+  "model_bundles": {
+    "qwen3-0.6b-static-fp16": {
+      "bytes": 1060329949,
+      "metadata": {
+        "metadata_version": "0.2",
+        "kind": "llm",
+        "name": "qwen3-0.6b-static-fp16",
+        "assets": {
+          "main": "qwen3-0.6b-static-fp16.aimodel"
+        },
+        "language": {
+          "tokenizer": "Qwen/Qwen3-0.6B",
+          "vocab_size": 151936,
+          "max_context_length": 2048,
+          "embedded_tokenizer": true,
+          "function_map": {
+            "main": [
+              "main"
+            ]
+          }
+        },
+        "source": {
+          "model_definition": "torch",
+          "hf_model_id": "Qwen/Qwen3-0.6B"
+        },
+        "compression": null,
+        "compilation": {
+          "date": "2026-11-04T18:30:49.183806+08:00",
+          "targets": []
+        }
+      }
+    },
+    "qwen3-0.6b-static-fp16-ctx256": {
+      "bytes": 1050931926,
+      "metadata": {
+        "metadata_version": "0.2",
+        "kind": "llm",
+        "name": "qwen3-0.6b-static-fp16-ctx256",
+        "assets": {
+          "main": "qwen3-0.6b-static-fp16-ctx256.aimodel"
+        },
+        "language": {
+          "tokenizer": "Qwen/Qwen3-0.6B",
+          "vocab_size": 151936,
+          "max_context_length": 256,
+          "embedded_tokenizer": true,
+          "function_map": {
+            "main": [
+              "main"
+            ]
+          }
+        },
+        "source": {
+          "model_definition": "torch",
+          "hf_model_id": "Qwen/Qwen3-0.6B"
+        },
+        "compression": null,
+        "compilation": {
+          "date": "2026-11-04T18:54:17.006597+08:00",
+          "targets": []
+        }
+      }
+    }
+  },
+  "manual_chat_log_summaries": [
+    "19:01:55 [coreai-1] 31t prefill 62.8 t/s, 96t gen 36.5 t/s (3.12s)",
+    "19:02:16 [coreai-2] 137t prefill 213.5 t/s, 96t gen 43.9 t/s (2.83s)",
+    "19:02:28 [coreai-3] 244t prefill 737.0 t/s, 12t gen 43.6 t/s (0.61s)"
+  ],
+  "user_confirmation": {
+    "date": "2026-11-04",
+    "quote": "确实使用ANE了",
+    "context": "User chose manual chat and asitop observation instead of benchmarking or Instruments. No saved asitop screenshot or trace."
+  },
+  "pids": {
+    "server.pid": "11793",
+    "web.pid": "12078"
+  }
+}

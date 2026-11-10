@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>CoreAI · 本地对话</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="eyebrow">COREAI · LOCAL</p><h1>和本地模型聊一聊</h1><p class="subtitle">Qwen3-0.6B · 在这台 Mac 上运行</p></div>
+      <button id="clear" type="button" class="secondary">清空对话</button>
+    </header>
+    <div class="status-row">
+      <span id="health" role="status">正在检查模型服务…</span>
+      <span class="ane">ANE 执行状态：尚未验证</span>
+      <span id="context">正在读取上下文长度…</span>
+    </div>
+    <section id="conversation" aria-label="对话记录" aria-live="polite" aria-relevant="additions text">
+      <div id="empty"><h2>你好，试着问我一个问题。</h2><p>例如：用三句话介绍一下杭州。</p><p class="hint">这是 0.6B 小模型的本地试用，回答质量和复杂推理能力有限。</p></div>
+    </section>
+    <p id="notice" role="status"></p>
+    <form id="chat-form">
+      <label for="prompt">你的消息</label>
+      <div class="composer"><textarea id="prompt" rows="3" maxlength="2000" placeholder="输入消息，Enter 发送，Shift + Enter 换行" required></textarea><button id="send" type="submit">发送</button></div>
+      <p class="hint">对话仅保存在当前页面，刷新或清空即消失。最多携带最近 6 轮记录，每次最多生成 96 tokens；短上下文试验建议使用简短问题，超限时清空对话。完整回复后显示。</p>
+    </form>
+    <footer>本机地址 127.0.0.1 · 页面与请求不使用外部服务 · 服务可用不代表已经验证 ANE 执行</footer>
+  </main>
+</body>
+</html>

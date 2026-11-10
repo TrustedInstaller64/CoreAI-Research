@@ -1,0 +1,4 @@
+available=["cpu", "gpu", "neuralEngine"]
+ANE-preferred.allowed=["cpu", "gpu", "neuralEngine"]
+ANE-preferred.preferred=Optional(CoreAIDelegates.ComputeUnitKind.neuralEngine)
+cpuOnly.allowed=["cpu"]

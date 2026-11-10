@@ -1,0 +1,555 @@
+{
+  "upstream_sources_modified": false,
+  "build_started": false,
+  "archives": [
+    {
+      "identity": "async-http-client",
+      "revision": "3a5b74a58782c3b4c1f0bc75e9b67b10c2494e8f",
+      "sha256": "0c894aa3899778f7469ac2f2ff37e2895e67e70b266c3d3fd0e5e146a76c1b40"
+    },
+    {
+      "identity": "eventsource",
+      "revision": "a3a85a85214caf642abaa96ae664e4c772a59f6e",
+      "sha256": "2b172f8e97816d02cde21da6acbcb7707979621929df2e7c54a0f68761931a22"
+    },
+    {
+      "identity": "hummingbird",
+      "revision": "a2ed0a0294de56e18ba55344eafc801a7a385a90",
+      "sha256": "ae10b8f6b2c442376d1acc21e355f8336214c854c367cef5091653afacf3621d"
+    },
+    {
+      "identity": "swift-algorithms",
+      "revision": "87e50f483c54e6efd60e885f7f5aa946cee68023",
+      "sha256": "57f7faed9c572b7517bac082eed28f48653d49e0b86e1cdd239602a09112e8fe"
+    },
+    {
+      "identity": "swift-argument-parser",
+      "revision": "c5d11a805e765f52ba34ec7284bd4fcd6ba68615",
+      "sha256": "255f3dcfd835e36b397b17c1b3a205e01ae06751db20fb89c81e918167ddc7ae"
+    },
+    {
+      "identity": "swift-asn1",
+      "revision": "9f542610331815e29cc3821d3b6f488db8715517",
+      "sha256": "ad31e140f842af3f6cd16c6a412fbb6ddba8cb23d9d2a29172d534ca116f150f"
+    },
+    {
+      "identity": "swift-async-algorithms",
+      "revision": "9d349bcc328ac3c31ce40e746b5882742a0d1272",
+      "sha256": "f68d238703068b1afc3330d5c901ef4f7d0f210d4f48d1d763bdef368684c103"
+    },
+    {
+      "identity": "swift-atomics",
+      "revision": "b601256eab081c0f92f059e12818ac1d4f178ff7",
+      "sha256": "0abae8e56d69b1208e6a44912d4080f2dbeb5447de7f2b55f2f8b6e1d01dc312"
+    },
+    {
+      "identity": "swift-certificates",
+      "revision": "449dbbecd0f31e82b510ada227ca152caa8b5e98",
+      "sha256": "93f22f59f70b40600bff2e1debadd3e8f96d8579305e4a7755161baa81043db7"
+    },
+    {
+      "identity": "swift-collections",
+      "revision": "6675bc0ff86e61436e615df6fc5174e043e57924",
+      "sha256": "64cd0da1cea247659df17f57eabf5b2feb87ade173afd9573909c610d06fcc8e"
+    },
+    {
+      "identity": "swift-configuration",
+      "revision": "be76c4ad929eb6c4bcaf3351799f2adf9e6848a9",
+      "sha256": "71e504be3ca49c5c608457ef1a7f027e824df3d39778700e08947bd2779c375d"
+    },
+    {
+      "identity": "swift-crypto",
+      "revision": "fa308c07a6fa04a727212d793e761460e41049c3",
+      "sha256": "5a3b3f83117a96e3b62ddb8a1ef9eee22f0e9c46b35bafdddce0973b499610bd"
+    },
+    {
+      "identity": "swift-distributed-tracing",
+      "revision": "dc4030184203ffafbb2ec614352487235d747fe0",
+      "sha256": "0138409508df40f6e48c15e7d1027e7b31c5d069e21b08c228aa0b4239b6c2fc"
+    },
+    {
+      "identity": "swift-http-structured-headers",
+      "revision": "933538faa42c432d385f02e07df0ace7c5ecfc47",
+      "sha256": "15a80f1ddeea17fb12473f380ae4b7339ea8bdaf1a388a0637e3a52afaf1d612"
+    },
+    {
+      "identity": "swift-http-types",
+      "revision": "db774a277f60063a32d854f2980299caf06da041",
+      "sha256": "abfaefcbe5888dc4f5dfe1ced28948be8fd195e7722690dac59d9f2e8fef9595"
+    },
+    {
+      "identity": "swift-huggingface",
+      "revision": "b721959445b617d0bf03910b2b4aced345fd93bf",
+      "sha256": "0faba53715b4c1d7c8ff9f8464ed6980e6680b644d5c9f6e0c4748e9c636be6f"
+    },
+    {
+      "identity": "swift-jinja",
+      "revision": "f731f03bf746481d4fda07f817c3774390c4d5b9",
+      "sha256": "dbb3c5cce0541f2b7a96fada49241d717ade6e8b7e48c545310a1e5b5896c2a7"
+    },
+    {
+      "identity": "swift-log",
+      "revision": "a878e7f8f46cfc0e1125e565b5c08e7d5272dc9a",
+      "sha256": "1f4e2205b10354bcba33a9f919488e1086bebb5cfb34db5262852cc5f9b3e633"
+    },
+    {
+      "identity": "swift-metrics",
+      "revision": "087e8074afa97040c3b870c8664fe5482fb87cc4",
+      "sha256": "4d0ffe4be8a6e7f1d9771cdcf5011146b38e312df5942e94f262593aafd82819"
+    },
+    {
+      "identity": "swift-nio",
+      "revision": "b31565862a8f39866af50bc6676160d8dda7de35",
+      "sha256": "04cbdef9ab5f2fcf4a2f784d472bf167476a7adfb9b8d9775f7b97c34e437c3c"
+    },
+    {
+      "identity": "swift-nio-extras",
+      "revision": "88a51340f59cf181ebde888bd1b749296b3ec029",
+      "sha256": "54e8a41c176aded2e589673d2864b32b7e0b0070bc8fde25b199da0eb6842462"
+    },
+    {
+      "identity": "swift-nio-http2",
+      "revision": "45bdf670248be5f16ec0340e125dca285536f0fb",
+      "sha256": "9a0ab148fcdbddbb1d64ea560bf1eb7c90963ea29329d1f889b825f3a0f0310e"
+    },
+    {
+      "identity": "swift-nio-ssl",
+      "revision": "3f337058ccd7243c4cac7911477d8ad4c598d4da",
+      "sha256": "93287e07a357244f44cde3901cc1cf51d190967b5c92d0cc467322167052a1d1"
+    },
+    {
+      "identity": "swift-nio-transport-services",
+      "revision": "67787bb645a5e67d2edcdfbe48a216cc549222d5",
+      "sha256": "d0ec1d597f21008043bab37259df96139c4de053643af8ed0062a004bdf2ef5a"
+    },
+    {
+      "identity": "swift-numerics",
+      "revision": "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
+      "sha256": "d245f3fb06086ad0ea493b40d0a1058f17529344b5fd52ca4a7f4271240810c8"
+    },
+    {
+      "identity": "swift-service-context",
+      "revision": "d0997351b0c7779017f88e7a93bc30a1878d7f29",
+      "sha256": "b523a555ace3dce694cc417aa3e42292b5535e1633da1c609578bc8c99848795"
+    },
+    {
+      "identity": "swift-service-lifecycle",
+      "revision": "9829955b385e5bb88128b73f1b8389e9b9c3191a",
+      "sha256": "207a491e6e189fb135c4b77bc41ecb664cb388b94e6b13f2f60375857153f749"
+    },
+    {
+      "identity": "swift-system",
+      "revision": "7c6ad0fc39d0763e0b699210e4124afd5041c5df",
+      "sha256": "28068186afbb66ea2032526d0b75a5c0fcda02eacdac2f11cf1c48c2f709231a"
+    },
+    {
+      "identity": "swift-transformers",
+      "revision": "eed7264ac5e4ec5dfa6165c6e5c5577364344fe4",
+      "sha256": "d320767d58946386def3dddc8392d6950f8c395d1f29521b4bca156726509d67"
+    },
+    {
+      "identity": "xgrammar",
+      "revision": "4d145cc13d878c751ebeed36af1c013074be76bc",
+      "sha256": "8527e91131998cdc646fbec4f674cec2fb241bcbcf67358c7e7b8c3bb3dc3b53"
+    },
+    {
+      "identity": "yyjson",
+      "revision": "8b4a38dc994a110abaec8a400615567bd996105f",
+      "sha256": "94e9c90f8f12d8329f2c0756782d21e5c278729023cd2c5fe47e323a35947ed6"
+    },
+    {
+      "identity": "dlpack",
+      "revision": "bbd2f4d32427e548797929af08cfe2a9cbb3cf12",
+      "sha256": "f5dcb30f8a3d1a41d48b5d5b3fe1631dfce11de76f9e7e5bd22c6dc75a758885"
+    }
+  ],
+  "manifests": [
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-workspace/Package.swift",
+      "changes": [
+        {
+          "local_dependency": "swift-argument-parser"
+        },
+        {
+          "local_dependency": "swift-transformers"
+        },
+        {
+          "local_dependency": "xgrammar"
+        },
+        {
+          "local_dependency": "hummingbird"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/async-http-client/Package.swift",
+      "changes": [
+        {
+          "local_dependency": "swift-nio"
+        },
+        {
+          "local_dependency": "swift-nio-ssl"
+        },
+        {
+          "local_dependency": "swift-nio-http2"
+        },
+        {
+          "local_dependency": "swift-nio-extras"
+        },
+        {
+          "local_dependency": "swift-nio-transport-services"
+        },
+        {
+          "local_dependency": "swift-log"
+        },
+        {
+          "local_dependency": "swift-atomics"
+        },
+        {
+          "local_dependency": "swift-algorithms"
+        },
+        {
+          "local_dependency": "swift-distributed-tracing"
+        },
+        {
+          "local_dependency": "swift-configuration"
+        },
+        {
+          "local_dependency": "swift-service-context"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/eventsource/Package.swift",
+      "changes": [
+        {
+          "local_dependency": "async-http-client"
+        },
+        {
+          "local_dependency": "swift-nio"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/hummingbird/Package.swift",
+      "changes": [
+        {
+          "optional_removed": "package-benchmark"
+        },
+        {
+          "local_dependency": "swift-async-algorithms"
+        },
+        {
+          "local_dependency": "swift-atomics"
+        },
+        {
+          "local_dependency": "swift-collections"
+        },
+        {
+          "local_dependency": "swift-configuration"
+        },
+        {
+          "local_dependency": "swift-distributed-tracing"
+        },
+        {
+          "local_dependency": "swift-http-types"
+        },
+        {
+          "local_dependency": "swift-log"
+        },
+        {
+          "local_dependency": "swift-metrics"
+        },
+        {
+          "local_dependency": "swift-nio"
+        },
+        {
+          "local_dependency": "swift-nio-extras"
+        },
+        {
+          "local_dependency": "swift-nio-http2"
+        },
+        {
+          "local_dependency": "swift-nio-ssl"
+        },
+        {
+          "local_dependency": "swift-nio-transport-services"
+        },
+        {
+          "local_dependency": "swift-service-lifecycle"
+        },
+        {
+          "local_dependency": "async-http-client"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-algorithms/Package.swift",
+      "changes": [
+        {
+          "local_dependency": "swift-numerics"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-argument-parser/Package.swift",
+      "changes": []
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-asn1/Package.swift",
+      "changes": []
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-async-algorithms/Package.swift",
+      "changes": [
+        {
+          "local_dependency": "swift-collections"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-atomics/Package.swift",
+      "changes": []
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-certificates/Package.swift",
+      "changes": [
+        {
+          "local_dependency": "swift-crypto"
+        },
+        {
+          "local_dependency": "swift-crypto"
+        },
+        {
+          "local_dependency": "swift-asn1"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-collections/Package.swift",
+      "changes": []
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-configuration/Package.swift",
+      "changes": [
+        {
+          "optional_removed": "swift-docc-plugin"
+        },
+        {
+          "local_dependency": "swift-system"
+        },
+        {
+          "local_dependency": "swift-collections"
+        },
+        {
+          "local_dependency": "swift-service-lifecycle"
+        },
+        {
+          "local_dependency": "swift-log"
+        },
+        {
+          "local_dependency": "swift-metrics"
+        },
+        {
+          "optional_removed": "yams"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-crypto/Package.swift",
+      "changes": [
+        {
+          "local_dependency": "swift-asn1"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-distributed-tracing/Package.swift",
+      "changes": [
+        {
+          "local_dependency": "swift-service-context"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-http-structured-headers/Package.swift",
+      "changes": []
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-http-types/Package.swift",
+      "changes": []
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-huggingface/Package.swift",
+      "changes": [
+        {
+          "local_dependency": "eventsource"
+        },
+        {
+          "local_dependency": "swift-crypto"
+        },
+        {
+          "optional_removed": "swift-xet"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-jinja/Package.swift",
+      "changes": [
+        {
+          "local_dependency": "swift-collections"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-log/Package.swift",
+      "changes": []
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-metrics/Package.swift",
+      "changes": []
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio/Package.swift",
+      "changes": [
+        {
+          "local_dependency": "swift-atomics"
+        },
+        {
+          "local_dependency": "swift-collections"
+        },
+        {
+          "local_dependency": "swift-system"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-extras/Package.swift",
+      "changes": [
+        {
+          "local_dependency": "swift-nio"
+        },
+        {
+          "local_dependency": "swift-nio-http2"
+        },
+        {
+          "local_dependency": "swift-http-types"
+        },
+        {
+          "local_dependency": "swift-http-structured-headers"
+        },
+        {
+          "local_dependency": "swift-atomics"
+        },
+        {
+          "local_dependency": "swift-algorithms"
+        },
+        {
+          "local_dependency": "swift-certificates"
+        },
+        {
+          "local_dependency": "swift-nio-ssl"
+        },
+        {
+          "local_dependency": "swift-asn1"
+        },
+        {
+          "local_dependency": "swift-service-lifecycle"
+        },
+        {
+          "local_dependency": "swift-async-algorithms"
+        },
+        {
+          "local_dependency": "swift-log"
+        },
+        {
+          "local_dependency": "swift-crypto"
+        },
+        {
+          "local_dependency": "swift-crypto"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-http2/Package.swift",
+      "changes": [
+        {
+          "local_dependency": "swift-nio"
+        },
+        {
+          "local_dependency": "swift-atomics"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-ssl/Package.swift",
+      "changes": [
+        {
+          "local_dependency": "swift-nio"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-nio-transport-services/Package.swift",
+      "changes": [
+        {
+          "local_dependency": "swift-nio"
+        },
+        {
+          "local_dependency": "swift-atomics"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-numerics/Package.swift",
+      "changes": []
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-context/Package.swift",
+      "changes": []
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-service-lifecycle/Package.swift",
+      "changes": [
+        {
+          "local_dependency": "swift-log"
+        },
+        {
+          "local_dependency": "swift-async-algorithms"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-system/Package.swift",
+      "changes": []
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/swift-transformers/Package.swift",
+      "changes": [
+        {
+          "local_dependency": "swift-jinja"
+        },
+        {
+          "local_dependency": "swift-huggingface"
+        },
+        {
+          "local_dependency": "swift-collections"
+        },
+        {
+          "local_dependency": "swift-crypto"
+        },
+        {
+          "local_dependency": "yyjson"
+        }
+      ]
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/xgrammar/Package.swift",
+      "changes": []
+    },
+    {
+      "manifest": "/Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-deps/yyjson/Package.swift",
+      "changes": []
+    }
+  ]
+}

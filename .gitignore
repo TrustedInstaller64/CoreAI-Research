@@ -1,0 +1,75 @@
+# =============================================================================
+# Core AI 本地快照边界
+# 仅跟踪：项目自研文档、脚本、网页、CLI、研究 evidence/report 与 .gitignore。
+# 下载缓存、模型环境、上游克隆、生成物、日志和凭据均不进入 Git。
+# =============================================================================
+
+# --- 下载缓存、上游固定研究基线与外部克隆 ---
+/downloads/
+/coreai-torch/
+/coreai-optimization/
+/coreai-models/
+/Strata/
+/strata/
+
+# --- 部署运行时环境与可重建产物 ---
+venv/
+.cache/
+cache/
+models/
+logs/
+swift-workspace/
+swift-deps/
+__pycache__/
+*.py[cod]
+
+# --- 构建/导出产物与模型权重 ---
+*.aimodel
+*.mlirb
+*.safetensors
+*.gguf
+*.bin
+*.onnx
+*.ckpt
+*.pt
+*.pth
+
+# --- 归档与安装包 ---
+*.whl
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.dmg
+*.pkg
+
+# --- 日志、PID 与临时文件 ---
+*.log
+*.pid
+*.tmp
+*.bak
+*.orig
+*.rej
+*.swp
+.DS_Store
+._*
+
+# --- 凭据与密钥 ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+.netrc
+.npmrc
+.pypirc
+.git-credentials
+secrets.*
