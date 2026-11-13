@@ -1,0 +1,14 @@
+release_sha_before=fd4f6ebd6f3e2c58d2f532acb2fab669cfe45769a34eb0b74e85a39c74191bec
+2026-11-13T01:40:16Z
+test_status=0
+test_count=39
+test_count_expected=39
+test_count_match_expected=yes
+release_sha_after=fd4f6ebd6f3e2c58d2f532acb2fab669cfe45769a34eb0b74e85a39c74191bec
+Test Suite 'All tests' passed at 2026-11-13 09:40:25.762.
+✔ Suite BgeParityDumpTests passed after 0.001 seconds.
+✔ Suite ModelCatalogTests passed after 0.016 seconds.
+✔ Suite BgeEmbeddingRuntimeTests passed after 0.043 seconds.
+✔ Suite BgeTokenizerTests passed after 1.303 seconds.
+✔ Suite BgeRetrievalChunkerTests passed after 2.341 seconds.
+✔ Test run with 39 tests in 5 suites passed after 2.341 seconds.

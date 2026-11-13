@@ -1,0 +1,29 @@
+{
+  "spec": "Preliminary Q-B A vs HF layer-emulation parity (S=1024), copied into #36 inputs",
+  "source": "research-evidence/bge-m3-2026-11-11/graph-export/qb_parity_report.json",
+  "source_copy": "research-evidence/bge-m3-2026-11-11/parity/results/inputs/qb_parity_report_vs_hf_s1024.json",
+  "source_sha256": "b5e8c34c7f78aedddbab8883dc196d23dbe4e5dd92b5716ef8f078f896513b41",
+  "checkpoint": "downloads/bge-m3/model/pytorch_model.bin",
+  "checkpoint_sha256_expected": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+  "seq": 1024,
+  "valid": 896,
+  "method": "HF XLMRoberta encoder layers vs coreai_models XLMRobertaEncoderLayerForiOS (bidi_tiled q256), 1/4 layers, random hidden, same mask pattern",
+  "cases_valid_rows": {
+    "layers1_fp32": {"psnr_db": 62.96781561681569, "cosine": 0.9999997019767761, "max_abs": 0.01671743392944336},
+    "layers1_fp16": {"psnr_db": 59.752592521713, "cosine": 0.9999991655349731, "max_abs": 0.0234375},
+    "layers4_fp32": {"psnr_db": 58.350277048596546, "cosine": 0.9999990463256836, "max_abs": 0.012424468994140625},
+    "layers4_fp16": {"psnr_db": 56.093303636521526, "cosine": 0.9999983906745911, "max_abs": 0.046875}
+  },
+  "thresholds": {
+    "gate_a_min_psnr_db": 50.0,
+    "strict_psnr_db": 60.0,
+    "strict_cosine": 0.99999
+  },
+  "interpretation": {
+    "strict_60db_0_99999": "FAIL at 4 layers (fp16 56.09 dB, cos 0.99999839); 1L fp16 PSNR 59.75 dB also below 60 while cos passes",
+    "gate_a_min_50db": "PASS for 1L/4L fp16 and fp32",
+    "24_layers": "UNVERIFIED",
+    "parity_pass": false,
+    "note": "Layer emulation, not the #35 asset runtime, not dense CLS/sparse/ColBERT. Do not claim parity passed. Q-B vs F (implementation parity) is a separate baseline and still pending."
+  }
+}

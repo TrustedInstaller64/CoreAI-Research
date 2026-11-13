@@ -1,0 +1,85 @@
+{
+  "metadata_version": "0.2",
+  "kind": "embedding",
+  "name": "bge_m3_encoder_fp16",
+  "assets": {
+    "main": "bge_m3_encoder_fp16.aimodel"
+  },
+  "contract": {
+    "attention_query_mode": "full_8192",
+    "execution_contract": "single_call_full_context",
+    "runtime_query_len": 16,
+    "attention_key_block_size": 16,
+    "graph_granularity": "per_layer",
+    "mask": "key_only_additive_f16",
+    "dtype": "fp16",
+    "layers": 2,
+    "context_length": 16,
+    "token_type": "constant_row_nonzero",
+    "normalize_embeddings": true,
+    "embedding_table": "graph_input",
+    "embedding_table_dtype": "float16",
+    "mask_input_dtype": "fp16_additive",
+    "gelu": "reauthored",
+    "retrieval_chunk_size": 256,
+    "retrieval_chunk_scope": "application",
+    "hidden_size": 64,
+    "vocab_size": 100,
+    "entrypoints": {
+      "embed": [
+        "input_ids",
+        "position_ids",
+        "embedding_table"
+      ],
+      "mask": [
+        "attention_mask"
+      ],
+      "layer_NN": [
+        "hidden_states",
+        "attention_mask"
+      ],
+      "cls": [
+        "hidden_states"
+      ]
+    }
+  },
+  "weights": {
+    "label": "bge_m3_hf_fp16",
+    "distinct_layer_weights": true,
+    "usable_asset": true,
+    "source": {
+      "file": "research-evidence/bge-m3-2026-11-11/asset-build/selftest/pytorch_model.bin",
+      "bytes": 334012,
+      "sha256": "2b1c3b88ebd7e83a86ef78410121a66bebeac0473ce7966a4cdbe1170ebc8092",
+      "repository": "BAAI/bge-M3@5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "embedding_table": {
+      "file": "word_embeddings_fp16.bin",
+      "path": "research-evidence/bge-m3-2026-11-11/asset-build/selftest/tiny_build/word_embeddings_fp16.bin",
+      "bytes": 12800,
+      "sha256": "04b174557d5a5eb2fdf2aba7250781b2a6251fa73f1528b58edd85b030150ada",
+      "shape": [
+        100,
+        1,
+        64
+      ],
+      "source_shape": [
+        100,
+        64
+      ],
+      "dtype": "float16",
+      "layout": "row-major little-endian, (V,1,D)",
+      "chunk_rows": 16384,
+      "seconds": 0.0
+    },
+    "token_type": {
+      "sha256_fp16": "183a9e8a40e86ca72626457f3326e2c1021df59c9323275c0c18414fecd3124f",
+      "abs_max": 0.04926568269729614,
+      "folded_to_zero": false
+    },
+    "per_layer_sha256": {
+      "layer_00": "00d6c71b46378e4178bfc56bbf942c4d1635d15f30139d05a9f92a623bf6f86d",
+      "layer_01": "2452ff42fe8293904291e0c18a5ca3cf25f7206c6591f0b15ec28519cb74aaea"
+    }
+  }
+}

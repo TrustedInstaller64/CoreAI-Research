@@ -1,0 +1,75 @@
+{
+  "generated_at_unix": 1794403990,
+  "task": "#35",
+  "weights_label": "bge_m3_hf_fp16",
+  "weights_source": {
+    "file": "downloads/bge-m3/model/pytorch_model.bin",
+    "bytes": 2271145830,
+    "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+    "repository": "BAAI/bge-M3@5617a9f61b028005a4858fdac845db406aefb181"
+  },
+  "files": [
+    {
+      "path": "bge_m3_encoder_fp16.aimodel/main.hash",
+      "bytes": 32,
+      "sha256": "6be479fbf1205ec6deec9c685566c7c354c606a55691b7686ba4c4d5214a6519"
+    },
+    {
+      "path": "bge_m3_encoder_fp16.aimodel/main.mlirb",
+      "bytes": 612211650,
+      "sha256": "ba55af2cabdfd31010ae22c17d1354fc94c473ff0c8e143798f9893eb9a23e56"
+    },
+    {
+      "path": "bge_m3_encoder_fp16.aimodel/metadata.json",
+      "bytes": 1560,
+      "sha256": "939935398509cbe91cb56196cc94d2bc21ecdfa2608549f5c2eb80e449abce4f"
+    },
+    {
+      "path": "build_layers24.log",
+      "bytes": 13800,
+      "sha256": "b21303062dd82e131201337c18dfb9208a53f937db45d105512d8360a4a4b2cc"
+    },
+    {
+      "path": "logs/cold_asset_check/child.json",
+      "bytes": 8170,
+      "sha256": "cc5bc824b812338c658639d51c5d85fb76f3eeb523798f7c4aed6e3a6885224f"
+    },
+    {
+      "path": "logs/cold_asset_check/child.log",
+      "bytes": 10382,
+      "sha256": "e7b1301b1987bce510873229e0efe6e1f4f8fcae72ae7bd9f498a91d3392018d"
+    },
+    {
+      "path": "logs/cold_asset_check/cold_run.log",
+      "bytes": 1352,
+      "sha256": "4f5ff32163047b2c964f62638c83af995f3ecbb965004ae981e747e3c7cc7e39"
+    },
+    {
+      "path": "logs/cold_asset_check/cold_summary.json",
+      "bytes": 10808,
+      "sha256": "1fb025e9baabb9db2eb2d6f334cd9e9aa34746c891f7da22359942bfdfae1dba"
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 4406,
+      "sha256": "e01f8f50232780b100e5a5c4074bdb756d495b0f89e733e1a7f884de0d024dc5"
+    },
+    {
+      "path": "metadata.roles-draft.json",
+      "bytes": 3947,
+      "sha256": "40b03e6ddfa5a237aaf062c4c5b23e1dde0628125c3612de1c63060de236edf8"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 2194,
+      "sha256": "d9465823bcd79b0d87586dcdfa0dc4d6d7ffcc1267b04dafe10ddc3f0c5ed6a2"
+    },
+    {
+      "path": "word_embeddings_fp16.bin",
+      "bytes": 512004096,
+      "sha256": "5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f"
+    }
+  ],
+  "total_output_bytes": 1124272397,
+  "usable_asset": true
+}

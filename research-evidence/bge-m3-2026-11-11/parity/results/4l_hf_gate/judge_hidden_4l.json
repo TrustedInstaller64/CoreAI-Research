@@ -1,0 +1,25 @@
+{
+  "spec": "ANE asset hidden vs HF hidden (valid rows)",
+  "manifest": "results/4l_hf_gate/manifest.json",
+  "hf_dir": "results/4l_hf_gate/hf_ref",
+  "thresholds": {
+    "hidden_psnr_min_db": 50.0
+  },
+  "samples": [
+    {
+      "id": "zh_long",
+      "valid_tokens": 512,
+      "hidden": {
+        "psnr_db": 51.84037884516138,
+        "cosine_mean": 0.9999957084655762,
+        "cosine_min": 0.9999865293502808,
+        "max_abs": 0.046875,
+        "mean_abs": 0.0019726904574781656,
+        "finite": true
+      },
+      "verdict": {
+        "hidden_psnr_50db": "PASS"
+      }
+    }
+  ]
+}

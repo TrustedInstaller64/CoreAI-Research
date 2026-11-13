@@ -1,0 +1,25 @@
+# LayerNormReauthored(64, eps=1e-5) fp16 asset — Float32 storage localization (#17)
+# torch 2.9.0 / coreai-torch 0.4.3 / coreai-opt 0.3.0
+# asset storage_types: [('Float16', 129), ('UInt32', 6), ('Int32', 2), ('Float32', 1), ('UInt64', 1)]
+# f32 occurrences in MLIR: 0
+# Graph body contains only f16 tensors/constants; the single Float32
+# storage entry is not a graph compute tensor.
+
+module {
+  coreai.graph @main(%arg0: tensor<1x64x1x32xf16> {coreai.name = "x"}) -> (tensor<1x64x1x32xf16> {coreai.name = "add_1"}) attributes {__coreai_pure__} {
+    %0 = coreai.constant dense<1.000000e+00> : tensor<1x64x1x1xf16>
+    %1 = coreai.constant dense<0.000000e+00> : tensor<1x64x1x1xf16>
+    %2 = coreai.constant dense<1.001360e-05> : tensor<f16>
+    %3 = coreai.constant dense<1> : tensor<1xsi32>
+    %4 = coreai.reduce_mean %arg0, %3 : (tensor<1x64x1x32xf16>, tensor<1xsi32>) -> tensor<1x1x1x32xf16>
+    %5 = coreai.decomposable.broadcasting_sub %arg0, %4 : (tensor<1x64x1x32xf16>, tensor<1x1x1x32xf16>) -> tensor<1x64x1x32xf16>
+    %6 = coreai.decomposable.broadcasting_mul %5, %5 : (tensor<1x64x1x32xf16>, tensor<1x64x1x32xf16>) -> tensor<1x64x1x32xf16>
+    %7 = coreai.reduce_mean %6, %3 : (tensor<1x64x1x32xf16>, tensor<1xsi32>) -> tensor<1x1x1x32xf16>
+    %8 = coreai.decomposable.broadcasting_add %7, %2 : (tensor<1x1x1x32xf16>, tensor<f16>) -> tensor<1x1x1x32xf16>
+    %9 = coreai.rsqrt %8 : tensor<1x1x1x32xf16> -> tensor<1x1x1x32xf16>
+    %10 = coreai.decomposable.broadcasting_mul %5, %9 : (tensor<1x64x1x32xf16>, tensor<1x1x1x32xf16>) -> tensor<1x64x1x32xf16>
+    %11 = coreai.decomposable.broadcasting_mul %10, %0 : (tensor<1x64x1x32xf16>, tensor<1x64x1x1xf16>) -> tensor<1x64x1x32xf16>
+    %12 = coreai.decomposable.broadcasting_add %11, %1 : (tensor<1x64x1x32xf16>, tensor<1x64x1x1xf16>) -> tensor<1x64x1x32xf16>
+    coreai.output %12 : tensor<1x64x1x32xf16>
+  }
+}

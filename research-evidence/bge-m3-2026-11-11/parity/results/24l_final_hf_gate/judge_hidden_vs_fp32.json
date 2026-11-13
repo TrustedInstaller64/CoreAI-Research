@@ -1,0 +1,25 @@
+{
+  "spec": "ANE asset hidden vs HF hidden (valid rows)",
+  "manifest": "results/24l_final_hf_gate/roles4_mask/manifest.json",
+  "hf_dir": "results/layer_dumps/hf512fp32_gate",
+  "thresholds": {
+    "hidden_psnr_min_db": 50.0
+  },
+  "samples": [
+    {
+      "id": "zh_long",
+      "valid_tokens": 512,
+      "hidden": {
+        "psnr_db": 33.351604349492725,
+        "cosine_mean": 0.9997085928916931,
+        "cosine_min": 0.9650938510894775,
+        "max_abs": 1.5234375,
+        "mean_abs": 0.008490719832479954,
+        "finite": true
+      },
+      "verdict": {
+        "hidden_psnr_50db": "FAIL"
+      }
+    }
+  ]
+}

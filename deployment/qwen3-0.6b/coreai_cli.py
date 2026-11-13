@@ -5,10 +5,12 @@ This client talks directly to the OpenAI-compatible server on 127.0.0.1:8766.
 It uses only the Python standard library.
 
 Examples:
-  ./coreai serve --log-level info
-  ./coreai chat --log-level debug
+  ./coreai run qwen3-0.6b "用一句话介绍你自己"
+  ./coreai run qwen3-0.6b
   ./coreai run "用一句话介绍你自己"
-  ./coreai chat --auto-start --log-level info
+  ./coreai list
+  ./coreai ps
+  ./coreai stop
 """
 
 from __future__ import annotations
@@ -23,20 +25,205 @@ import subprocess
 import sys
 import time
 import uuid
+from dataclasses import dataclass
 from http.client import HTTPConnection, HTTPException
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_BINARY = ROOT / "cache/swift-build/out/Products/Release/llm-server"
-DEFAULT_MODEL_PATH = ROOT / "models/qwen3-0.6b-static-fp16-ctx256"
 DEFAULT_BASE_URL = "http://127.0.0.1:8766"
 DEFAULT_SERVER_LOG = ROOT / "logs/cli-server.log"
 DEFAULT_PID_FILE = ROOT / "logs/cli-server.pid"
 
 LEVELS = {"debug": 10, "info": 20, "warning": 30, "error": 40}
 LEVEL_NAMES = {10: "DEBUG", 20: "INFO", 30: "WARNING", 40: "ERROR"}
+HOST_ENV = "COREAI_HOST"
+DEFAULT_MODEL_ENV = "COREAI_MODEL"
+
+
+@dataclass(frozen=True)
+class ModelInfo:
+    name: str
+    path: Path
+    bundle: str
+    ctx: int
+    size_bytes: int
+    source: str | None
+    status: str
+    kind: str = "llm"
+
+
+def base_url() -> str:
+    return os.environ.get(HOST_ENV, DEFAULT_BASE_URL)
+
+
+def _model_roots() -> list[Path]:
+    roots: list[Path] = []
+    local = ROOT / "models"
+    if local.is_dir():
+        roots.append(local)
+    for child in sorted(ROOT.parent.iterdir()):
+        if child == ROOT or not child.is_dir():
+            continue
+        models = child / "models"
+        if models.is_dir():
+            roots.append(models)
+    return roots
+
+
+def discover_models(logger: Logger | None = None) -> list[ModelInfo]:
+    found: dict[str, ModelInfo] = {}
+    for root in _model_roots():
+        for metadata in sorted(root.glob("*/metadata.json")):
+            try:
+                data = json.loads(metadata.read_text(encoding="utf-8"))
+                kind = str(data.get("kind") or "llm")
+                if kind not in ("llm", "embedding"):
+                    continue
+                language = data.get("language") or {}
+                if "max_context_length" not in language:
+                    continue
+                bundle = data.get("name") or metadata.parent.name
+                source = (data.get("source") or {}).get("hf_model_id")
+                base = None
+                if source and "/" in source and not Path(source).is_absolute():
+                    base = source.split("/")[-1].lower()
+                if not base:
+                    base = bundle.lower()
+                    marker = base.find("-static")
+                    if marker > 0:
+                        base = base[:marker]
+                    if "-ctx" in base:
+                        base = base.split("-ctx", 1)[0]
+                ctx = int(language.get("max_context_length") or 0)
+                name = base if ctx == 256 else f"{base}-ctx{ctx}"
+                if kind == "embedding":
+                    status = "embedding"
+                elif ctx > 4096 or "exp" in bundle.lower():
+                    status = "experimental"
+                elif ctx == 256 and base == "qwen3-0.6b":
+                    status = "ready"
+                elif ctx == 256:
+                    status = "untested"
+                else:
+                    status = "unverified"
+                status_file = metadata.parent / "runtime-status.json"
+                if status_file.is_file():
+                    try:
+                        override = json.loads(
+                            status_file.read_text(encoding="utf-8")
+                        ).get("status")
+                        if override:
+                            status = str(override)
+                    except Exception as exc:
+                        if logger is not None:
+                            logger.debug(f"跳过状态文件 {status_file}: {exc}")
+                size = sum(
+                    path.stat().st_size
+                    for path in metadata.parent.rglob("*")
+                    if path.is_file()
+                )
+                info = ModelInfo(
+                    name=name,
+                    path=metadata.parent,
+                    bundle=bundle,
+                    ctx=ctx,
+                    size_bytes=size,
+                    source=source,
+                    status=status,
+                    kind=kind,
+                )
+                previous = found.get(name)
+                if previous is None or (
+                    info.ctx == 256 and previous.ctx != 256
+                ):
+                    found[name] = info
+            except Exception as exc:
+                if logger is not None:
+                    logger.debug(f"跳过模型 {metadata}: {exc}")
+    return sorted(found.values(), key=lambda item: (item.name, -item.ctx))
+
+
+def default_model(models: list[ModelInfo] | None = None) -> ModelInfo:
+    models = [
+        model for model in (models or discover_models()) if model.kind == "llm"
+    ]
+    if not models:
+        raise CLIError(f"没有找到可用的聊天模型 bundle（扫描 {ROOT.parent}/*/models）")
+    requested = os.environ.get(DEFAULT_MODEL_ENV)
+    if requested:
+        for model in models:
+            if requested.lower() in (model.name.lower(), model.bundle.lower()):
+                return model
+    for model in models:
+        if model.name == "qwen3-0.6b" and model.status == "ready":
+            return model
+    for model in models:
+        if model.status == "ready":
+            return model
+    return models[0]
+
+
+def resolve_model(name: str | None, *, kind: str = "llm") -> ModelInfo:
+    all_models = discover_models()
+    models = [
+        model
+        for model in all_models
+        if kind == "any" or model.kind == kind
+    ]
+    if not models:
+        raise CLIError(f"没有找到可用的模型 bundle（扫描 {ROOT.parent}/*/models）")
+    if not name or name.lower() in ("default", "latest"):
+        return default_model(all_models)
+    key = name.strip().lower()
+    if ":" in key:
+        base, tag = key.split(":", 1)
+        key = base if tag in ("latest", "256") else f"{base}-ctx{tag}"
+    for model in models:
+        if key in (model.name.lower(), model.bundle.lower()):
+            return model
+    suffix = [model for model in models if model.name.lower().endswith(key)]
+    if len(suffix) == 1:
+        return suffix[0]
+    if kind == "llm":
+        embedding = [
+            model
+            for model in all_models
+            if model.kind == "embedding"
+            and key in (model.name.lower(), model.bundle.lower())
+        ]
+        if embedding:
+            raise CLIError(
+                f"{name} 是 embedding 模型，不能作为聊天模型启动；"
+                "请用对应的 embed 流程。"
+            )
+    if "1.7b" in key:
+        raise CLIError(
+            "没有完整的 Qwen3-1.7B llm-server bundle。当前 1.7B 只有 "
+            "deployment/qwen3-1.7b/strata_blocks/ 下的分块实验资产，"
+            "不能直接作为聊天模型启动。"
+        )
+    names = ", ".join(model.name for model in models)
+    raise CLIError(f"未找到模型 {name}；可用: {names}")
+
+
+def _warn_model_status(model: ModelInfo, logger: Logger) -> None:
+    if model.status in ("runtime-failed", "experimental"):
+        logger.warning(
+            f"{model.name} 状态为 {model.status}；可能无法正常生成。"
+        )
+
+
+def _looks_like_model(name: str) -> bool:
+    low = name.lower()
+    if "/" in name or low.startswith(("qwen", "llama", "gemma", "mistral", "coreai")):
+        return True
+    return (
+        ":" in low
+        or (low.endswith("b") and any(ch.isdigit() for ch in low))
+    )
 
 
 class Logger:
@@ -168,13 +355,6 @@ def get_stats(base_url: str, logger: Logger) -> dict[str, Any] | None:
         return None
 
 
-def get_models(base_url: str, logger: Logger) -> dict[str, Any] | None:
-    try:
-        return _get_json(base_url, "/v1/models", logger, timeout=3.0)
-    except (CLIError, HTTPException):
-        return None
-
-
 def _tail(path: Path, lines: int = 30) -> str:
     try:
         content = path.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -199,6 +379,7 @@ class ServerManager:
         clear_cache: bool = False,
         max_tokens: int = 96,
         temperature: float = 0.7,
+        thinking: bool = False,
     ) -> None:
         self.base_url = base_url
         self.logger = logger
@@ -212,6 +393,7 @@ class ServerManager:
         self.clear_cache = clear_cache
         self.max_tokens = max_tokens
         self.temperature = temperature
+        self.thinking = thinking
         self.process: subprocess.Popen[bytes] | None = None
 
     def ready(self) -> dict[str, Any] | None:
@@ -258,11 +440,14 @@ class ServerManager:
             "--variant", "static-shape",
             "--port", str(_split_base(self.base_url)[1]),
             "--server-model-name", self.model_name,
-            "--no-thinking",
             "--max-tokens", str(self.max_tokens),
             "--temperature", str(self.temperature),
             "--max-queue-depth", "1",
         ]
+        if self.thinking:
+            cmd += ["--default-reasoning-effort", "medium"]
+        else:
+            cmd.append("--no-thinking")
         if self.clear_cache:
             cmd.append("--clear-coreai-cache")
         if self.server_verbose:
@@ -612,17 +797,27 @@ def _print_usage_and_warnings(
 def _ensure_server(
     manager: ServerManager,
     *,
-    auto_start: bool,
     logger: Logger,
 ) -> tuple[dict[str, Any], bool]:
     ready = manager.ready()
     if ready is not None:
+        running = ready.get("model")
+        if running and running != manager.model_name:
+            raise CLIError(
+                f"服务正在运行 {running}，请求的是 {manager.model_name}；"
+                "先运行 `coreai stop` 再切换模型。"
+            )
+        if manager.clear_cache:
+            logger.warning(
+                "服务已在运行，--clear-cache 不会生效；"
+                "先 `coreai stop` 再重新启动。"
+            )
         return ready, False
-    if not auto_start:
-        raise CLIError(
-            "模型服务未运行。先运行 `./coreai serve`，"
-            "或在 chat/run 上加 `--auto-start`。"
-        )
+    print(
+        f"正在启动 {manager.model_name}（首次特化可能需要几分钟）...",
+        file=sys.stderr,
+        flush=True,
+    )
     started = manager.start()
     ready = manager.ready()
     if ready is None:
@@ -635,21 +830,19 @@ def _ensure_server(
     return ready, started
 
 
-def _print_banner(ready: dict[str, Any], model_path: Path, logger: Logger) -> None:
+def _print_banner(
+    ready: dict[str, Any], model: ModelInfo, logger: Logger
+) -> None:
     cache = ready.get("cache") or {}
-    print("CoreAI CLI", flush=True)
-    print(f"  model: {ready.get('model')}", flush=True)
-    print(f"  bundle: {model_path}", flush=True)
     print(
-        f"  context: {ready.get('max_context_length')} | "
-        f"cache: {cache.get('used_tokens')}/{cache.get('max_tokens')} | "
-        f"busy: {ready.get('busy')}",
+        f"{model.name} | ctx {ready.get('max_context_length')} | "
+        f"cache {cache.get('used_tokens')}/{cache.get('max_tokens')}",
         flush=True,
     )
-    print("  输入 /help 查看命令，/exit 退出。", flush=True)
+    print("输入 /bye 退出，/help 查看命令。", flush=True)
 
 
-def _read_prompt(prompt: str = "You> ") -> str | None:
+def _read_prompt(prompt: str = "You>>> ") -> str | None:
     try:
         return input(prompt)
     except EOFError:
@@ -659,312 +852,419 @@ def _read_prompt(prompt: str = "You> ") -> str | None:
         return None
 
 
-def cmd_chat(args: argparse.Namespace, logger: Logger) -> int:
-    model_path = Path(args.model_path).expanduser().resolve()
+def _interactive(model: ModelInfo, args: argparse.Namespace, logger: Logger) -> int:
+    _warn_model_status(model, logger)
     manager = ServerManager(
-        args.base_url, logger,
-        model_path=model_path, model_name=args.model,
-        startup_timeout=args.startup_timeout,
-        server_verbose=args.server_verbose,
+        base_url(), logger,
+        model_path=model.path, model_name=model.name,
+        startup_timeout=float(os.environ.get("COREAI_STARTUP_TIMEOUT", "900")),
         clear_cache=args.clear_cache,
-        max_tokens=args.server_max_tokens,
-        temperature=args.server_temperature,
+        thinking=args.thinking,
     )
-    started = False
-    try:
-        ready, started = _ensure_server(manager, auto_start=args.auto_start, logger=logger)
-        _print_banner(ready, model_path, logger)
-        history: list[dict[str, str]] = []
-        system = args.system
-        session_id = args.session_id or str(uuid.uuid4())
-        logger.debug(f"session_id={session_id}")
-        while True:
-            text = _read_prompt()
-            if text is None:
-                break
-            text = text.strip()
-            if not text:
-                continue
-            if text in ("/exit", "/quit"):
-                break
-            if text == "/clear":
-                history.clear()
-                logger.info("已清空对话历史（未重置服务端缓存）")
-                continue
-            if text == "/stats":
-                stats = get_stats(args.base_url, logger)
-                if stats is None:
-                    logger.warning("无法读取 /v1/stats")
-                else:
-                    print(json.dumps(stats, ensure_ascii=False, indent=2), flush=True)
-                continue
-            if text == "/help":
-                print(
-                    "/clear  清空客户端历史\n"
-                    "/stats  显示服务端统计\n"
-                    "/system <text> 设置系统提示\n"
-                    "/exit   退出",
-                    flush=True,
-                )
-                continue
-            if text.startswith("/system "):
-                system = text[len("/system "):].strip() or None
-                logger.info("已更新系统提示（仅影响后续请求）")
-                continue
-
-            try:
-                content, reasoning, finish, messages, usage, saw_done = _chat_once_with_retry(
-                    base_url=args.base_url,
-                    model=ready.get("model") or args.model,
-                    system=system,
-                    history=history,
-                    user_text=text,
-                    history_turns=args.history_turns,
-                    stream=not args.no_stream,
-                    max_tokens=args.max_tokens,
-                    temperature=args.temperature,
-                    top_p=args.top_p,
-                    reasoning_effort=args.reasoning_effort,
-                    logger=logger,
-                    show_reasoning=args.show_reasoning,
-                    session_id=session_id,
-                )
-            except HTTPStatusError as exc:
-                if exc.status == 429:
-                    logger.warning("服务队列已满（queue_full）；稍后重试，避免并发请求")
-                else:
-                    logger.error(str(exc))
-                print()
-                continue
-            except CLIError as exc:
-                logger.error(str(exc))
-                print()
-                continue
-            history.append({"role": "user", "content": text})
-            history.append({"role": "assistant", "content": content})
-            _print_usage_and_warnings(
-                ready=ready, usage=usage, finish=finish,
-                max_tokens=args.max_tokens, logger=logger,
+    ready, started = _ensure_server(manager, logger=logger)
+    _print_banner(ready, model, logger)
+    history: list[dict[str, str]] = []
+    system = args.system
+    session_id = str(uuid.uuid4())
+    logger.debug(f"session_id={session_id}")
+    while True:
+        text = _read_prompt()
+        if text is None:
+            break
+        text = text.strip()
+        if not text:
+            continue
+        if text in ("/exit", "/quit", "/bye"):
+            break
+        if text == "/clear":
+            history.clear()
+            logger.info("已清空对话历史（未重置服务端缓存）")
+            continue
+        if text == "/stats":
+            stats = get_stats(base_url(), logger)
+            if stats is None:
+                logger.warning("无法读取 /v1/stats")
+            else:
+                print(json.dumps(stats, ensure_ascii=False, indent=2), flush=True)
+            continue
+        if text == "/model":
+            print(f"{model.name} | ctx {model.ctx} | {model.path}", flush=True)
+            continue
+        if text == "/help":
+            print(
+                "/bye    退出\n"
+                "/clear  清空客户端历史\n"
+                "/stats  显示服务端统计\n"
+                "/system <text> 设置系统提示\n"
+                "/model  显示当前模型",
+                flush=True,
             )
-            if not saw_done:
-                logger.warning("本次流未正常结束；历史仍已加入，若不希望保留请 /clear")
-    finally:
-        if started and not args.keep_server:
-            try:
-                manager.stop()
-            except CLIError as exc:
+            continue
+        if text.startswith("/system "):
+            system = text[len("/system "):].strip() or None
+            logger.info("已更新系统提示（仅影响后续请求）")
+            continue
+
+        try:
+            content, reasoning, finish, messages, usage, saw_done = _chat_once_with_retry(
+                base_url=base_url(),
+                model=ready.get("model") or model.name,
+                system=system,
+                history=history,
+                user_text=text,
+                history_turns=6,
+                stream=True,
+                max_tokens=args.max_tokens,
+                temperature=0.7,
+                top_p=None,
+                reasoning_effort="none",
+                logger=logger,
+                show_reasoning=False,
+                session_id=session_id,
+            )
+        except HTTPStatusError as exc:
+            if exc.status == 429:
+                logger.warning("服务队列已满（queue_full）；稍后重试，避免并发请求")
+            else:
                 logger.error(str(exc))
-    return 0
-
-
-def cmd_run(args: argparse.Namespace, logger: Logger) -> int:
-    model_path = Path(args.model_path).expanduser().resolve()
-    manager = ServerManager(
-        args.base_url, logger,
-        model_path=model_path, model_name=args.model,
-        startup_timeout=args.startup_timeout,
-        server_verbose=args.server_verbose,
-        clear_cache=args.clear_cache,
-        max_tokens=args.server_max_tokens,
-        temperature=args.server_temperature,
-    )
-    started = False
-    try:
-        ready, started = _ensure_server(manager, auto_start=args.auto_start, logger=logger)
-        if args.prompt_file:
-            prompt = Path(args.prompt_file).read_text(encoding="utf-8")
-        elif args.prompt is not None:
-            prompt = args.prompt
-        else:
-            prompt = sys.stdin.read()
-        if not prompt.strip():
-            raise CLIError("prompt 为空")
-        session_id = args.session_id or str(uuid.uuid4())
-        content, reasoning, finish, messages, usage, saw_done = _chat_once_with_retry(
-            base_url=args.base_url,
-            model=ready.get("model") or args.model,
-            system=args.system,
-            history=[],
-            user_text=prompt,
-            history_turns=1,
-            stream=not args.no_stream,
-            max_tokens=args.max_tokens,
-            temperature=args.temperature,
-            top_p=args.top_p,
-            reasoning_effort=args.reasoning_effort,
-            logger=logger,
-            show_reasoning=args.show_reasoning,
-            session_id=session_id,
-        )
+            print()
+            continue
+        except CLIError as exc:
+            logger.error(str(exc))
+            print()
+            continue
+        history.append({"role": "user", "content": text})
+        history.append({"role": "assistant", "content": content})
         _print_usage_and_warnings(
             ready=ready, usage=usage, finish=finish,
             max_tokens=args.max_tokens, logger=logger,
         )
         if not saw_done:
-            logger.warning("本次流未正常结束")
-        return 0
-    finally:
-        if started and not args.keep_server:
-            try:
-                manager.stop()
-            except CLIError as exc:
-                logger.error(str(exc))
+            logger.warning("本次流未正常结束；历史仍已加入，若不希望保留请 /clear")
+    if started:
+        print("模型服务保留在后台；coreai stop 停止。", file=sys.stderr, flush=True)
+    return 0
+
+
+def cmd_chat(args: argparse.Namespace, logger: Logger) -> int:
+    return _interactive(resolve_model(args.model), args, logger)
+
+
+def _run_target(args: argparse.Namespace) -> tuple[ModelInfo, str | None]:
+    tokens = ([args.target] if args.target else []) + list(args.prompt)
+    if not tokens:
+        return default_model(), None
+    first = tokens[0]
+    try:
+        model = resolve_model(first)
+        prompt = " ".join(tokens[1:]).strip() or None
+        return model, prompt
+    except CLIError:
+        if _looks_like_model(first):
+            raise
+        return default_model(), " ".join(tokens).strip() or None
+
+
+def _one_shot(
+    model: ModelInfo, prompt: str, args: argparse.Namespace, logger: Logger
+) -> int:
+    _warn_model_status(model, logger)
+    manager = ServerManager(
+        base_url(), logger,
+        model_path=model.path, model_name=model.name,
+        startup_timeout=float(os.environ.get("COREAI_STARTUP_TIMEOUT", "900")),
+        clear_cache=args.clear_cache,
+        thinking=args.thinking,
+    )
+    ready, started = _ensure_server(manager, logger=logger)
+    content, reasoning, finish, messages, usage, saw_done = _chat_once_with_retry(
+        base_url=base_url(),
+        model=ready.get("model") or model.name,
+        system=args.system,
+        history=[],
+        user_text=prompt,
+        history_turns=1,
+        stream=True,
+        max_tokens=args.max_tokens,
+        temperature=0.7,
+        top_p=None,
+        reasoning_effort="none",
+        logger=logger,
+        show_reasoning=False,
+        session_id=str(uuid.uuid4()),
+    )
+    _print_usage_and_warnings(
+        ready=ready, usage=usage, finish=finish,
+        max_tokens=args.max_tokens, logger=logger,
+    )
+    if not saw_done:
+        logger.warning("本次流未正常结束")
+    if started:
+        print("模型服务保留在后台；coreai stop 停止。", file=sys.stderr, flush=True)
+    return 0
+
+
+def cmd_run(args: argparse.Namespace, logger: Logger) -> int:
+    model, prompt = _run_target(args)
+    if prompt is None:
+        if sys.stdin.isatty():
+            return _interactive(model, args, logger)
+        prompt = sys.stdin.read()
+        if not prompt.strip():
+            raise CLIError("prompt 为空")
+    return _one_shot(model, prompt, args, logger)
 
 
 def cmd_serve(args: argparse.Namespace, logger: Logger) -> int:
-    model_path = Path(args.model_path).expanduser().resolve()
+    model = resolve_model(args.model)
+    _warn_model_status(model, logger)
     manager = ServerManager(
-        args.base_url, logger,
-        model_path=model_path, model_name=args.model,
-        startup_timeout=args.startup_timeout,
-        server_verbose=args.server_verbose,
+        base_url(), logger,
+        model_path=model.path, model_name=model.name,
+        startup_timeout=float(os.environ.get("COREAI_STARTUP_TIMEOUT", "900")),
         clear_cache=args.clear_cache,
-        max_tokens=args.server_max_tokens,
-        temperature=args.server_temperature,
+        thinking=args.thinking,
     )
-    started = manager.start()
-    if not started:
-        logger.info("已有服务在运行；serve 不启动第二份模型")
+    ready = manager.ready()
+    if ready is not None:
+        if ready.get("model") != model.name:
+            raise CLIError(
+                f"服务正在运行 {ready.get('model')}，请求的是 {model.name}；"
+                "先运行 `coreai stop`。"
+            )
+        print(f"{model.name} 已在运行。", flush=True)
         return 0
-    logger.info(f"服务日志: {manager.server_log}")
-    print("Ctrl+C 停止服务", flush=True)
+    if not manager.start():
+        print(f"{model.name} 已在运行。", flush=True)
+        return 0
+    print(f"{model.name} 服务已启动；Ctrl+C 停止。", flush=True)
     try:
         assert manager.process is not None
         manager.process.wait()
         return 0
     except KeyboardInterrupt:
-        logger.info("收到 Ctrl+C")
         manager.stop()
         return 0
 
 
-def cmd_status(args: argparse.Namespace, logger: Logger) -> int:
-    ready = get_ready(args.base_url, logger)
+def _pid_from_file() -> int | None:
+    try:
+        pid = int(DEFAULT_PID_FILE.read_text(encoding="utf-8").strip())
+        os.kill(pid, 0)
+        return pid
+    except (OSError, ValueError):
+        return None
+
+
+def cmd_ps(args: argparse.Namespace, logger: Logger) -> int:
+    ready = get_ready(base_url(), logger)
     if ready is None:
-        logger.error(f"服务未就绪: {args.base_url}")
-        return 1
-    logger.info(
-        f"status={ready.get('status')} model={ready.get('model')} "
-        f"ctx={ready.get('max_context_length')} busy={ready.get('busy')} "
-        f"cache={ready.get('cache', {}).get('used_tokens')}/"
-        f"{ready.get('cache', {}).get('max_tokens')}"
+        print("No model is running.", flush=True)
+        return 0
+    cache = ready.get("cache") or {}
+    pid = _pid_from_file()
+    print(
+        f"{'NAME':<26}{'STATUS':<10}{'CTX':>6}  {'CACHE':>11}  {'PID':>7}",
+        flush=True,
     )
-    models = get_models(args.base_url, logger)
-    if models:
-        print(json.dumps(models, ensure_ascii=False, indent=2), flush=True)
-    stats = get_stats(args.base_url, logger)
-    if stats:
-        print(json.dumps(stats, ensure_ascii=False, indent=2), flush=True)
+    print(
+        f"{str(ready.get('model')):<26}{str(ready.get('status', 'ready')):<10}"
+        f"{str(ready.get('max_context_length')):>6}  "
+        f"{str(cache.get('used_tokens')) + '/' + str(cache.get('max_tokens')):>11}  "
+        f"{(str(pid) if pid else '-'):>7}",
+        flush=True,
+    )
     return 0
 
 
 def cmd_stop(args: argparse.Namespace, logger: Logger) -> int:
-    manager = ServerManager(
-        args.base_url, logger,
-        model_path=Path(args.model_path).expanduser().resolve(),
-        model_name=args.model,
+    models = discover_models()
+    model = (
+        resolve_model(args.model)
+        if args.model
+        else (default_model(models) if models else None)
     )
-    try:
-        manager.stop()
-    except CLIError as exc:
-        logger.error(str(exc))
-        return 1
+    if args.model and model is not None:
+        ready = get_ready(base_url(), logger)
+        if ready is not None and ready.get("model") not in (None, model.name):
+            raise CLIError(
+                f"服务正在运行 {ready.get('model')}，不是 {model.name}；"
+                "直接运行 `coreai stop` 停止当前服务。"
+            )
+    manager = ServerManager(
+        base_url(), logger,
+        model_path=model.path if model else ROOT / "models",
+        model_name=model.name if model else "",
+    )
+    had_pid = DEFAULT_PID_FILE.exists()
+    manager.stop()
+    print(
+        "已停止模型服务。" if had_pid else "没有正在运行的 CLI 服务。",
+        flush=True,
+    )
     return 0
 
 
 def cmd_list(args: argparse.Namespace, logger: Logger) -> int:
-    models_dir = ROOT / "models"
-    rows: list[tuple[str, int, int]] = []
-    for metadata in sorted(models_dir.glob("*/metadata.json")):
-        try:
-            data = json.loads(metadata.read_text(encoding="utf-8"))
-            name = data.get("name") or metadata.parent.name
-            ctx = int((data.get("language") or {}).get("max_context_length") or 0)
-            size = sum(p.stat().st_size for p in metadata.parent.rglob("*") if p.is_file())
-            rows.append((name, ctx, size))
-        except Exception as exc:
-            logger.warning(f"跳过 {metadata}: {exc}")
-    if not rows:
-        logger.warning(f"没有找到本地模型: {models_dir}")
+    models = discover_models(logger)
+    if not models:
+        logger.error(f"没有找到可用的模型 bundle（扫描 {ROOT.parent}/*/models）")
         return 1
-    print(f"{'NAME':<58} {'CTX':>6} {'SIZE':>12}", flush=True)
-    for name, ctx, size in rows:
-        print(f"{name:<58} {ctx:>6} {size / (1024**3):>9.2f} GiB", flush=True)
+    current = default_model(models)
+    print(f"{'NAME':<32}{'CTX':>6}  {'SIZE':>9}  STATUS", flush=True)
+    for model in models:
+        marker = " *" if model.path == current.path else "  "
+        print(
+            f"{model.name + marker:<32}{model.ctx:>6}  "
+            f"{model.size_bytes / (1024**3):>7.2f}G  {model.status}",
+            flush=True,
+        )
+    print("  * = 默认模型", flush=True)
     return 0
 
 
-def _add_common_server_args(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--base-url", default=DEFAULT_BASE_URL, help="模型服务地址，默认 127.0.0.1:8766")
-    parser.add_argument("--model", default="qwen3-0.6b", help="服务模型名/请求 model 字段")
-    parser.add_argument("--model-path", default=str(DEFAULT_MODEL_PATH), help="启动服务时使用的模型 bundle")
-    parser.add_argument("--startup-timeout", type=float, default=900.0, help="等待 /ready 的秒数，默认 900")
-    parser.add_argument("--server-max-tokens", type=int, default=96, help="启动服务时的默认 max-tokens")
-    parser.add_argument("--server-temperature", type=float, default=0.7, help="启动服务时的默认 temperature")
-    parser.add_argument("--clear-cache", action="store_true", help="启动服务前清除该模型 Core AI 特化缓存（强制重新特化）")
-    parser.add_argument("--server-verbose", action="store_true", help="给 llm-server 加 --verbose（日志含 token IDs）")
-    parser.add_argument("--log-level", choices=["debug", "info", "warning", "error"], default="info")
-    parser.add_argument("--log-file", default=None, help="额外把日志追加到文件")
+def cmd_show(args: argparse.Namespace, logger: Logger) -> int:
+    model = resolve_model(args.model, kind="any")
+    print(f"name:    {model.name}", flush=True)
+    print(f"kind:    {model.kind}", flush=True)
+    print(f"bundle:  {model.bundle}", flush=True)
+    print(f"context: {model.ctx}", flush=True)
+    print(f"size:    {model.size_bytes / (1024**3):.2f} GiB", flush=True)
+    print(f"status:  {model.status}", flush=True)
+    print(f"source:  {model.source or 'unknown'}", flush=True)
+    print(f"path:    {model.path}", flush=True)
+    return 0
 
 
-def _add_chat_args(parser: argparse.ArgumentParser, *, one_shot: bool) -> None:
-    _add_common_server_args(parser)
-    parser.add_argument("--system", default=None, help="system prompt")
-    if one_shot:
-        parser.add_argument("prompt", nargs="?", help="一次性 prompt；省略时读 stdin")
-        parser.add_argument("--prompt-file", default=None, help="从文件读取 prompt")
-    else:
-        parser.add_argument("--history-turns", type=int, default=6, help="最多携带的历史轮数，默认 6")
-    parser.add_argument("--max-tokens", type=int, default=96, help="本次生成上限，默认 96")
-    parser.add_argument("--temperature", type=float, default=0.7, help="采样温度，默认 0.7")
-    parser.add_argument("--top-p", type=float, default=None, help="top_p")
-    parser.add_argument(
-        "--reasoning-effort", choices=["none", "low", "medium", "high"], default="none",
-        help="thinking 控制，默认 none",
+def cmd_build(args: argparse.Namespace, logger: Logger) -> int:
+    try:
+        from coreai_build import run_build
+    except Exception as exc:
+        logger.error(f"无法加载构建模块 coreai_build.py: {exc}")
+        return 1
+    return run_build(
+        args.target,
+        ctx=args.ctx,
+        dry_run=args.dry_run,
+        thinking=args.thinking,
+        log_file=getattr(args, "log_file", None),
     )
-    parser.add_argument("--show-reasoning", action="store_true", help="把 reasoning_content 打到 stderr")
-    parser.add_argument("--no-stream", action="store_true", help="非流式完整回复")
-    parser.add_argument("--auto-start", action="store_true", help="服务未运行时自动启动")
-    parser.add_argument("--keep-server", action="store_true", help="退出后保留自动启动的服务")
-    parser.add_argument("--session-id", default=None, help="X-Session-ID，仅用于统计/前缀复用标签")
+
+
+def _ui_parent() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument(
+        "-v", "--verbose", action="store_const", const="info", dest="log_level"
+    )
+    parser.add_argument(
+        "--debug", action="store_const", const="debug", dest="log_level"
+    )
+    parser.add_argument(
+        "-q", "--quiet", action="store_const", const="error", dest="log_level"
+    )
+    parser.set_defaults(log_level="warning")
+    parser.add_argument("--log-file", default=None, help="把日志追加到文件")
+    return parser
+
+
+def _add_chat_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--system", default=None, help="system prompt")
+    parser.add_argument(
+        "--max-tokens", type=int, default=96, help="生成上限，默认 96"
+    )
+    parser.add_argument(
+        "--clear-cache",
+        action="store_true",
+        help="启动时清除 Core AI 特化缓存（修复 nilError）",
+    )
+    parser.add_argument(
+        "--thinking",
+        action="store_true",
+        help="启用聊天模型的 thinking（Qwen3-0.6B chat；embedding 不支持）",
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:
+    ui = _ui_parent()
     parser = argparse.ArgumentParser(
         prog="coreai",
-        description="Ollama-like CLI for the local Core AI llm-server (stdlib only).",
+        description="Ollama-style CLI for the local Core AI llm-server.",
     )
-    sub = parser.add_subparsers(dest="command", required=True)
+    parser.add_argument("--version", action="version", version="coreai 0.2")
+    sub = parser.add_subparsers(dest="command")
 
-    p_chat = sub.add_parser("chat", help="交互式多轮聊天")
-    _add_chat_args(p_chat, one_shot=False)
-    p_chat.set_defaults(func=cmd_chat)
-
-    p_run = sub.add_parser("run", help="一次性 prompt")
-    _add_chat_args(p_run, one_shot=True)
+    p_run = sub.add_parser("run", parents=[ui], help="聊天或执行一次 prompt")
+    p_run.add_argument(
+        "target", nargs="?", help="模型名；省略时把第一个参数当 prompt"
+    )
+    p_run.add_argument("prompt", nargs="*", help=argparse.SUPPRESS)
+    _add_chat_options(p_run)
     p_run.set_defaults(func=cmd_run)
 
-    p_serve = sub.add_parser("serve", help="前台启动 llm-server（Ctrl+C 停止）")
-    _add_common_server_args(p_serve)
+    p_chat = sub.add_parser("chat", parents=[ui], help="交互式多轮聊天")
+    p_chat.add_argument("model", nargs="?", help="模型名，默认 qwen3-0.6b")
+    _add_chat_options(p_chat)
+    p_chat.set_defaults(func=cmd_chat)
+
+    p_build = sub.add_parser(
+        "build", parents=[ui], help="构建本地 Core AI 模型（含实时 debug/资源面板）"
+    )
+    p_build.add_argument(
+        "target",
+        help="构建目标，例如 qwen3-embedding-0.6b",
+    )
+    p_build.add_argument(
+        "--ctx",
+        type=int,
+        default=1024,
+        help="静态上下文/序列长度，默认 1024",
+    )
+    p_build.add_argument(
+        "--thinking",
+        action="store_true",
+        help="仅聊天模型；Qwen3-Embedding 不支持 thinking",
+    )
+    p_build.add_argument(
+        "--dry-run", action="store_true", help="只显示构建计划，不下载/加载"
+    )
+    p_build.set_defaults(func=cmd_build)
+
+    p_serve = sub.add_parser("serve", parents=[ui], help="前台启动模型服务")
+    p_serve.add_argument("model", nargs="?", help="模型名")
+    p_serve.add_argument(
+        "--clear-cache", action="store_true", help="清除特化缓存后启动"
+    )
+    p_serve.add_argument(
+        "--thinking", action="store_true", help="启用聊天模型的 thinking"
+    )
     p_serve.set_defaults(func=cmd_serve)
 
-    p_status = sub.add_parser("status", help="查看服务状态和统计")
-    _add_common_server_args(p_status)
-    p_status.set_defaults(func=cmd_status)
+    p_ps = sub.add_parser("ps", parents=[ui], help="查看正在运行的模型")
+    p_ps.set_defaults(func=cmd_ps)
 
-    p_stop = sub.add_parser("stop", help="停止本 CLI 启动的 llm-server")
-    _add_common_server_args(p_stop)
-    p_stop.set_defaults(func=cmd_stop)
-
-    p_list = sub.add_parser("list", help="列出本地模型 bundle")
-    _add_common_server_args(p_list)
+    p_list = sub.add_parser("list", parents=[ui], help="列出本地模型")
     p_list.set_defaults(func=cmd_list)
+
+    p_show = sub.add_parser("show", parents=[ui], help="显示模型详情")
+    p_show.add_argument("model", nargs="?")
+    p_show.set_defaults(func=cmd_show)
+
+    p_stop = sub.add_parser("stop", parents=[ui], help="停止模型服务")
+    p_stop.add_argument("model", nargs="?")
+    p_stop.set_defaults(func=cmd_stop)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    logger = Logger(args.log_level, args.log_file)
+    if not getattr(args, "command", None):
+        parser.print_help()
+        return 0
+    logger = Logger(
+        getattr(args, "log_level", "warning"),
+        getattr(args, "log_file", None),
+    )
     try:
         return int(args.func(args, logger))
     except CLIError as exc:

@@ -1,0 +1,45 @@
+{
+  "comparison": "4-role (external mask asset) vs 3-role (layers mask entrypoint)",
+  "sample": "zh_long",
+  "valid_tokens": 512,
+  "padded_length": 8192,
+  "date": "2026-11-12",
+  "verified_by": "shasum -a 256 + cmp",
+  "files": {
+    "dense": {
+      "a": "roles4_mask/dense_zh_long.f16",
+      "b": "python/dense_zh_long.f16",
+      "sha256_a": "4c088ead0ae1ee3b3eda4e8f364744a0588bfe524af0e7c1b09473ac5d558637",
+      "sha256_b": "4c088ead0ae1ee3b3eda4e8f364744a0588bfe524af0e7c1b09473ac5d558637",
+      "byte_identical": true
+    },
+    "hidden": {
+      "a": "roles4_mask/hidden_zh_long.f16",
+      "b": "python/hidden_zh_long.f16",
+      "sha256_a": "159ae137d7efd6a00edbb375bda257c4ab41a51660a28a6460cfc22aac832376",
+      "sha256_b": "159ae137d7efd6a00edbb375bda257c4ab41a51660a28a6460cfc22aac832376",
+      "byte_identical": true
+    }
+  },
+  "mask_role": {
+    "asset": "assets/mask.aimodel",
+    "asset_sha256_prefix": "defe278a",
+    "input": "attention_mask_f16",
+    "output_shape": [1, 8192, 1, 1],
+    "max_abs_vs_cpu_additive": 0.0,
+    "ane_manifest": "fullyPlacedOnANE=1 / noGPUActivity=1 / region non-empty"
+  },
+  "runtime": {
+    "dense_norm_4role": 0.9997297525405884,
+    "dense_norm_3role": 0.9997297525405884,
+    "total_s": 534.21,
+    "layer_00_done_s": 521.31,
+    "layer_23_done_s": 533.58,
+    "peak_rss_bytes": 1807810560
+  },
+  "conclusion": "External mask role is numerically exact: additive mask max_abs 0.0 vs CPU and the full 24L pipeline output is bit-identical to the 3-role (layers-embedded mask) path. Judge/host-head results for zh_long therefore carry over unchanged (dense PASS, sparse PASS, ColBERT FAIL min 0.9313).",
+  "notes": [
+    "The mask asset specialization cache entry defe278a... was archived before this run because the first load raised Foundation._GenericObjCError; after a clean specialization, load took 0.01 s.",
+    "layer_00 wall includes one lazy specialization (~520 s) because the layers cache was cold in this run; 3-role warm-cache layer total was 13.6 s."
+  ]
+}

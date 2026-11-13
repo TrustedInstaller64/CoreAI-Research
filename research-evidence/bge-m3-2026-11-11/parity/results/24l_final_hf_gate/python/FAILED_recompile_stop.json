@@ -1,0 +1,34 @@
+{
+  "status": "SUPERSEDED - non-conclusion",
+  "do_not_use_as_failure": true,
+  "superseded_by": {
+    "note": "team-lead's completed 24L run (run_final_roles_sample.py) at 23:20-23:26; layers specialization 585.9 s, 24-layer inference 13.6 s; 7-sample judge matrix in this directory and REPORT section 3a",
+    "evidence": "judge_24l.json + per-sample judge.json/judge_en_short.json"
+  },
+  "original_status": "STOPPED_BY_RECOMPILE_GUARD",
+  "date": "2026-11-11",
+  "scope": "24L final HF parity via Python runtime roles (prepost embed/cls + layers mask/24 layers), zh_long S=8192",
+  "bundle": "research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16",
+  "command": "USE_OS_COREAI=1 python parity/run_roles_asset.py --samples zh_long --compute ane",
+  "observed": {
+    "loaded_contexts_seconds": 0.02,
+    "python_rss_after_load_mb": 578,
+    "python_blocked_seconds": 72,
+    "ANECompilerService_pid": 49910,
+    "ANECompilerService_cpu_percent": "90.6-96.2",
+    "ANECompilerService_elapsed_seconds": 260,
+    "disk_free_before_mb": 6888,
+    "disk_free_at_stop_mb": 5610,
+    "swap_free_at_stop_mb": 1028,
+    "sample_output": "none; python dir had only this marker"
+  },
+  "action": "Killed the Python runner (SIGTERM/SIGKILL) per team-lead stop rule: ANECompilerService started recompiling and disk decreased. Did not signal ANECompilerService.",
+  "after_stop": {
+    "disk_free_gib": 6.1,
+    "swap_free_mb": 844.5,
+    "ANECompilerService_cpu_percent": 96.2,
+    "ANECompilerService_state": "still compiling in background; left untouched"
+  },
+  "interpretation": "Warm-cache hit was not observed for this Python run: contexts entered in 0.02 s, then the runner blocked while ANECompilerService compiled for minutes with disk decrease. This is an environment/cache-identity stop, not a parity result. The claimed org.python.python 592 MB 24/24 warm cache did not prevent recompilation.",
+  "next_step": "Do not retry until team-lead verifies the Python runtime cache identity/path and confirms no ANECompiler background compile; then run in a clean window with disk >=3 GiB and swap free >=200 MB. Keep caches."
+}

@@ -1,0 +1,125 @@
+{
+ "seq": 8192,
+ "tile": 256,
+ "runs": [
+  {
+   "dtype": "fp16",
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/probe/fp32_assets/bidi_layer_fp16_s8192_t256.aimodel",
+   "graph": {
+    "nodes": 11739,
+    "max_rank": 4,
+    "view_like_ops": 8484,
+    "ops_top": {
+     "permute": 3136,
+     "view": 3072,
+     "<built-in function getitem>": 2048,
+     "expand": 2048,
+     "bmm": 1024,
+     "split_with_sizes": 128,
+     "cat": 65,
+     "mul": 43,
+     "add": 39,
+     "slice": 35,
+     "_assert_tensor_metadata": 34,
+     "_softmax": 32,
+     "mean": 4,
+     "convolution": 4,
+     "clone": 2,
+     "sub": 2,
+     "rsqrt": 2,
+     "sigmoid": 1
+    },
+    "ops_total_kinds": 18,
+    "unfused_liveness_peak_mb": 252.8,
+    "residual_named_ops": {},
+    "nodes_raw_export": 6655,
+    "nodes_after_cast": "n/a (coreai_torch 0.4.3 exposes no cast_to_16_bit_precision; exported directly in fp16)"
+   },
+   "cold_load": {
+    "load_s": 29.88,
+    "inputs": [
+     "hidden_states",
+     "attention_mask"
+    ],
+    "outputs": [
+     "out"
+    ],
+    "rss_mb": 976.6
+   },
+   "load_error": null,
+   "manifest": {
+    "found": true,
+    "sha": "1de58495cb76cfcd76dc3e46a733aa44d98874b5588ff85ac8209ccd495ec81d",
+    "manifest": "/Volumes/ExternalCoreLibrary/CoreAI/coreai-cache/26A434/org.python.python/1de58495cb76cfcd76dc3e46a733aa44d98874b5588ff85ac8209ccd495ec81d/6C51FA6919A4F15EAE6B61542CD93C721749E1FF8027D62A8EFB22E6C74D4BC0/model.aimodelx/main-this-delegates/MPSGraph/mpsExecutable.mpsgraphpackage/manifest.plist",
+    "aner": {
+     "h13g": "2986F663E9C24DDA6CF8FEBA67E21A82CF18949D121194CDC9C70D462AB5527A_8E7D06DB923399D20E119C8571B4125352BFB638CEBBD756021FBE7E5ABACCAD"
+    },
+    "aner_nonempty": true,
+    "fully": 1,
+    "nogpu": 1,
+    "callee": 1,
+    "region": 1
+   }
+  },
+  {
+   "dtype": "fp32",
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/probe/fp32_assets/bidi_layer_fp32_s8192_t256.aimodel",
+   "graph": {
+    "nodes": 11741,
+    "max_rank": 4,
+    "view_like_ops": 8484,
+    "ops_top": {
+     "permute": 3136,
+     "view": 3072,
+     "<built-in function getitem>": 2048,
+     "expand": 2048,
+     "bmm": 1024,
+     "split_with_sizes": 128,
+     "cat": 65,
+     "mul": 43,
+     "add": 39,
+     "slice": 35,
+     "_assert_tensor_metadata": 34,
+     "_softmax": 32,
+     "mean": 4,
+     "convolution": 4,
+     "clone": 2,
+     "sub": 2,
+     "rsqrt": 2,
+     "_to_copy": 2,
+     "sigmoid": 1
+    },
+    "ops_total_kinds": 19,
+    "unfused_liveness_peak_mb": 505.5,
+    "residual_named_ops": {},
+    "nodes_raw_export": 6655,
+    "nodes_after_cast": "n/a (coreai_torch 0.4.3 exposes no cast_to_16_bit_precision; exported directly in fp16)"
+   },
+   "cold_load": {
+    "load_s": 1.48,
+    "inputs": [
+     "hidden_states",
+     "attention_mask"
+    ],
+    "outputs": [
+     "out"
+    ],
+    "rss_mb": 1152.2
+   },
+   "load_error": null,
+   "manifest": {
+    "found": true,
+    "sha": "adc72c9712dcd6dd4d08e0ac790e54dcbc65ae0078d165a4dbaf07c731b4cf31",
+    "manifest": "/Volumes/ExternalCoreLibrary/CoreAI/coreai-cache/26A434/org.python.python/adc72c9712dcd6dd4d08e0ac790e54dcbc65ae0078d165a4dbaf07c731b4cf31/6C51FA6919A4F15EAE6B61542CD93C721749E1FF8027D62A8EFB22E6C74D4BC0/model.aimodelx/main-this-delegates/MPSGraph/mpsExecutable.mpsgraphpackage/manifest.plist",
+    "aner": {
+     "h13g": "BDE3DCBCBE3FF29F9670AFE5BAD7BEB25F4D1B3ACA8BF56ADA19126AB1565DBA_E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "aner_nonempty": false,
+    "fully": 0,
+    "nogpu": 0,
+    "callee": 0,
+    "region": 0
+   }
+  }
+ ]
+}

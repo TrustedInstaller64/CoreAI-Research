@@ -574,6 +574,7 @@ CoreAI/
 ├─ PROJECT_HANDOFF.md                本文：当前状态、结论、复现、限制
 ├─ Apple-Core-AI-Research.md          框架与三个官方项目研究
 ├─ CoreAI-LLM-Bonsai2-Feasibility.md   Bonsai2 / AirLLM / Strata / SSD 研究
+├─ CoreAI-Strata-Integration-Feasibility.md  Strata 结合可行性静态复核（2026-11-10）
 ├─ CoreAI-ANE-Feasibility.md          ANE 接口、源码与验证方法
 ├─ research-evidence/                原始环境、Bonsai 元数据、ANE 探针
 ├─ coreai-torch/                     官方克隆，未修改
@@ -680,7 +681,7 @@ venv、Swift build cache、已编译二进制和系统 ANE 编译缓存都不应
 2. [部署 README](deployment/qwen3-0.6b/README.md) 与 [网页 README](deployment/qwen3-0.6b/web/README.md)：实际操作。
 3. [Core AI 总览](Apple-Core-AI-Research.md)：Apple 官方框架、转换、压缩和开源边界。
 4. [ANE 专项研究](CoreAI-ANE-Feasibility.md)：公共 API、静态路径、CPU 工作及未来归因方法。
-5. [Bonsai2 / Strata / AirLLM 可行性](CoreAI-LLM-Bonsai2-Feasibility.md)：完整来源、兼容性和容量算术。
+5. [Bonsai2 / Strata / AirLLM 可行性](CoreAI-LLM-Bonsai2-Feasibility.md)：完整来源、兼容性和容量算术。2026-11-10 另有 [Strata 结合可行性静态复核](CoreAI-Strata-Integration-Feasibility.md)：以本地固定提交 `504b1433…` 复核，未运行 Strata，未接入 Core AI；与本节旧提交 `5e8a4cca…` 的行号不可互套。
 6. [下载阶段记录](downloads/qwen3-0.6b/README.md) 与 [当前状态 JSON](deployment/qwen3-0.6b/evidence/handoff-state-2026-11-04.json)：预算和原始证据。
 7. [16 GiB 容量补充研究](Mac-16GiB-Model-Capacity.md)：2026-11-04 系统内存快照、wired limit/swap 边界、日常与 Agent 并用预算；仅容量估计，未新增模型验证。
 8. [Coding API 降费研究](CoreAI-Coding-API-Cost-Reduction.md)：用户进一步明确 Coding 能力需求；4B 容量建议不作为复杂编码主力推荐，后续优先研究强模型 + 本地 ANE 检索/筛选，以及缓存保持的降费路线。

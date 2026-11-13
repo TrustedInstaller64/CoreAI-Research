@@ -1,0 +1,247 @@
+{
+ "spec": "Core AI vs HF/FlagEmbedding BGE-M3 parity judge",
+ "mode": "cross-pad",
+ "thresholds": {
+  "dense_cosine_min": 0.9999,
+  "dense_max_abs_max": 0.06,
+  "colbert_cosine_min": 0.999,
+  "colbert_cosine_mean_min": 0.9995,
+  "colbert_max_abs_max": 0.06,
+  "sparse_cosine_min": 0.999,
+  "sparse_jaccard_min": 0.98,
+  "sparse_common_max_abs_max": 0.01,
+  "sparse_score_ratio_min": 0.99,
+  "sparse_score_ratio_max": 1.01,
+  "sparse_self_ratio_min": 0.98,
+  "sparse_self_ratio_max": 1.02,
+  "dense_psnr_min": 50.0,
+  "colbert_psnr_min": 50.0,
+  "sparse_psnr_min": 50.0
+ },
+ "reference": "../ref-impl/results/bge_m3_reference_fp16.json",
+ "candidate": "results/24l_final_hf_gate/python/candidate_full.json",
+ "candidate_meta": {
+  "spec": "Core AI ANE hidden states + host-side official FP16 heads",
+  "source_manifest": "results/24l_final_hf_gate/python/manifest.json",
+  "reference": "../ref-impl/results/bge_m3_reference_fp16.json",
+  "heads_dir": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/hf-config",
+  "dtype": "float16",
+  "heads_sha256": {
+   "colbert_linear.pt": "19bfbae397c2b7524158c919d0e9b19393c5639d098f0a66932c91ed8f5f9abb",
+   "sparse_linear.pt": "45c93804d2142b8f6d7ec6914ae23a1eee9c6a1d27d83d908a20d2afb3595ad9"
+  },
+  "caveat": "Sparse/ColBERT are NOT implemented in the Core AI asset or runtime. This candidate only proves the ANE encoder hidden states reproduce the official head outputs; it is not an ANE-head parity claim."
+ },
+ "exact_parity": "UNVERIFIED",
+ "exact_parity_note": "Candidate runs at S=8192; same-pad mode requires a reference generated at S=8192. Cross-pad mode only supports the declared tolerance corridor.",
+ "samples": [
+  {
+   "id": "empty",
+   "status": "UNVERIFIED",
+   "heads": {
+    "dense": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    },
+    "sparse": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    },
+    "colbert": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    }
+   }
+  },
+  {
+   "id": "en_short",
+   "status": "UNVERIFIED",
+   "heads": {
+    "dense": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    },
+    "sparse": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    },
+    "colbert": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    }
+   }
+  },
+  {
+   "id": "zh_short",
+   "status": "UNVERIFIED",
+   "heads": {
+    "dense": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    },
+    "sparse": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    },
+    "colbert": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    }
+   }
+  },
+  {
+   "id": "control_chars",
+   "status": "UNVERIFIED",
+   "heads": {
+    "dense": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    },
+    "sparse": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    },
+    "colbert": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    }
+   }
+  },
+  {
+   "id": "rare_han",
+   "status": "UNVERIFIED",
+   "heads": {
+    "dense": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    },
+    "sparse": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    },
+    "colbert": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    }
+   }
+  },
+  {
+   "id": "mixed",
+   "status": "UNVERIFIED",
+   "heads": {
+    "dense": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    },
+    "sparse": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    },
+    "colbert": {
+     "status": "UNVERIFIED",
+     "reason": "sample missing from candidate"
+    }
+   }
+  },
+  {
+   "id": "zh_long",
+   "heads": {
+    "dense": {
+     "status": "PASS",
+     "metrics": {
+      "cosine": 0.9999611377716064,
+      "max_abs": 0.0009613037109375,
+      "psnr_db": 71.1879859731697,
+      "norm_ref": 0.9997249245643616,
+      "norm_candidate": 0.9997297525405884
+     },
+     "failures": []
+    },
+    "sparse": {
+     "status": "PASS",
+     "metrics": {
+      "keys_ref": 99,
+      "keys_candidate": 99,
+      "missing_keys": [],
+      "missing_key_count": 0,
+      "extra_keys": [],
+      "extra_key_count": 0,
+      "jaccard": 1.0,
+      "cosine": 0.9999778634327604,
+      "dot": 1.7848939301911741,
+      "self_ref": 1.7819072942365892,
+      "self_candidate": 1.78796472994145,
+      "score_ratio": 1.0016760894151142,
+      "self_ratio": 1.0033994112513334,
+      "common_max_abs": 0.0036468505859375,
+      "full_cosine": 0.9999779462814331,
+      "full_max_abs": 0.0036468505859375,
+      "full_psnr_db": 94.72818169577941,
+      "psnr_peak": 1.0,
+      "psnr_note": "sparse weights are unnormalized; PSNR(peak=1) is scale-sensitive"
+     },
+     "failures": []
+    },
+    "colbert": {
+     "status": "FAIL",
+     "metrics": {
+      "rows": [
+       [
+        8191,
+        1024
+       ],
+       [
+        511,
+        1024
+       ]
+      ],
+      "expected_valid_rows": 511,
+      "token_cosine_min": 0.9313445091247559,
+      "token_cosine_mean": 0.9994116505997989,
+      "max_abs": 0.039493441581726074,
+      "psnr_db": 59.39547974497,
+      "maxsim_ref_candidate": 0.999779999256134,
+      "maxsim_ref_ref": 1.000075101852417,
+      "maxsim_abs_diff": 0.000295102596282959,
+      "row_norm_ref_minmax": [
+       0.9996774792671204,
+       1.0003399848937988
+      ],
+      "row_norm_candidate_minmax": [
+       0.9996610879898071,
+       1.000305414199829
+      ],
+      "finite": true
+     },
+     "failures": [
+      "token cosine min 0.93134451 < 0.999",
+      "token cosine mean 0.99941165 < 0.9995"
+     ]
+    }
+   },
+   "status": "FAIL"
+  }
+ ],
+ "summary": {
+  "dense": {
+   "PASS": 1,
+   "FAIL": 0,
+   "UNVERIFIED": 6
+  },
+  "sparse": {
+   "PASS": 1,
+   "FAIL": 0,
+   "UNVERIFIED": 6
+  },
+  "colbert": {
+   "PASS": 0,
+   "FAIL": 1,
+   "UNVERIFIED": 6
+  },
+  "overall": {
+   "PASS": 0,
+   "FAIL": 1,
+   "UNVERIFIED": 6
+  }
+ }
+}

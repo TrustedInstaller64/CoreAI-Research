@@ -1,0 +1,278 @@
+{
+  "date": "2026-11-11",
+  "task": "#19 full FP16 asset build",
+  "status": "ok",
+  "environment": {
+    "torch": "2.9.0",
+    "seq": 8192,
+    "layers": 0,
+    "block_size": 1024,
+    "gelu": "reauthored",
+    "mask_mode": "int32",
+    "attention_mode": "blocked",
+    "query_tile_size": 256,
+    "weights": "bge_m3_hf_fp16",
+    "weights_file": "downloads/bge-m3/model/pytorch_model.bin",
+    "distinct_layer_weights": true
+  },
+  "config": {
+    "_name_or_path": "",
+    "architectures": [
+      "XLMRobertaModel"
+    ],
+    "attention_probs_dropout_prob": 0.1,
+    "bos_token_id": 0,
+    "classifier_dropout": null,
+    "eos_token_id": 2,
+    "hidden_act": "gelu",
+    "hidden_dropout_prob": 0.1,
+    "hidden_size": 1024,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "layer_norm_eps": 1e-05,
+    "max_position_embeddings": 8194,
+    "model_type": "xlm-roberta",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 24,
+    "output_past": true,
+    "pad_token_id": 1,
+    "position_embedding_type": "absolute",
+    "torch_dtype": "float32",
+    "transformers_version": "4.33.0",
+    "type_vocab_size": 1,
+    "use_cache": true,
+    "vocab_size": 250002
+  },
+  "graphs": {
+    "embed": {
+      "nodes": 27,
+      "max_rank": 4,
+      "dtypes": {
+        "torch.int8": 1,
+        "torch.float16": 23,
+        "torch.int32": 2
+      },
+      "forbidden_ops": {},
+      "unfused_liveness_peak_mb": 50.4,
+      "raw_export_nodes": 28,
+      "int8_placeholders": [
+        {
+          "name": "p_gather_embeddings_zero_point",
+          "shape": [],
+          "users": 0
+        }
+      ],
+      "embedding_table_input_dtype": "float16",
+      "int8_note": "int8 entries are the dead scalar p_gather_embeddings_zero_point parameter from GatherEmbeddings (0 users), not the word table; the embedding_table graph input is Float16.",
+      "rss_mb_after": 1495.9375
+    }
+  },
+  "start_rss_mb": 346.078125,
+  "backups": [],
+  "weights": {
+    "checkpoint_file": "downloads/bge-m3/model/pytorch_model.bin",
+    "checkpoint_bytes": 2271145830,
+    "checkpoint_sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+    "checkpoint_source": "BAAI/bge-M3@5617a9f61b028005a4858fdac845db406aefb181",
+    "inventory": {
+      "prefix": "<none>",
+      "checkpoint_keys": 391,
+      "expected_keys": 389,
+      "missing": [],
+      "unexpected": [],
+      "ignored_unused": [
+        "pooler.dense.weight",
+        "pooler.dense.bias"
+      ],
+      "anchor_shapes": {
+        "embeddings.word_embeddings.weight": [
+          [
+            250002,
+            1024
+          ],
+          "torch.float32"
+        ],
+        "embeddings.position_embeddings.weight": [
+          [
+            8194,
+            1024
+          ],
+          "torch.float32"
+        ],
+        "embeddings.token_type_embeddings.weight": [
+          [
+            1,
+            1024
+          ],
+          "torch.float32"
+        ],
+        "embeddings.LayerNorm.weight": [
+          [
+            1024
+          ],
+          "torch.float32"
+        ],
+        "encoder.layer.0.attention.self.query.weight": [
+          [
+            1024,
+            1024
+          ],
+          "torch.float32"
+        ],
+        "encoder.layer.23.output.dense.weight": [
+          [
+            1024,
+            4096
+          ],
+          "torch.float32"
+        ]
+      },
+      "complete": true
+    },
+    "facts": {
+      "token_type_shape": [
+        1,
+        1024
+      ],
+      "token_type_abs_max": 0.1995849609375,
+      "token_type_mean": 0.0006509539089165628,
+      "token_type_std": 0.015893103554844856,
+      "token_type_sha256_fp16": "4f32d9dddd93ef85a6bc37db9451bf44d04cde8d3e33ccf097544c40fa01cbd7",
+      "token_type_nonzero": true,
+      "position_shape": [
+        8194,
+        1024
+      ],
+      "position_pad_row1_all_zero": true,
+      "position_row0_abs_max": 0.06640625,
+      "word_shape": [
+        250002,
+        1024
+      ],
+      "word_pad_row1_abs_max": 0.015380859375
+    },
+    "table": {
+      "file": "word_embeddings_fp16.bin",
+      "path": "research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16_bidi_tiled_embed_verify/word_embeddings_fp16.bin",
+      "bytes": 512004096,
+      "sha256": "5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f",
+      "shape": [
+        250002,
+        1,
+        1024
+      ],
+      "source_shape": [
+        250002,
+        1024
+      ],
+      "dtype": "float16",
+      "layout": "row-major little-endian, (V,1,D)",
+      "chunk_rows": 16384,
+      "seconds": 2.85
+    },
+    "seconds_load_and_table": 4.25,
+    "per_layer_sha256": {}
+  },
+  "rss_mb_after_table": 1400.328125,
+  "embed_weights": {
+    "sha256": "5410f768d73bfa33cd6b760489672eef22f76125cf8ae1e450dfed4719941f97",
+    "tensors": 5,
+    "numel": 8392706,
+    "token_type_sha256": "4f32d9dddd93ef85a6bc37db9451bf44d04cde8d3e33ccf097544c40fa01cbd7"
+  },
+  "convert_seconds": 0.07,
+  "save_asset_seconds": 0.05,
+  "asset": "research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16_bidi_tiled_embed_verify/bge_m3_encoder_fp16.aimodel",
+  "asset_bytes": 16792712,
+  "asset_sha256_files": {
+    "main.hash": "44665832b4b68c29e035bb3b1dd9d7795ebfcb66be480906eb0256b0c5656a46",
+    "main.mlirb": "c6b0982b95ef21a3558cf88a4d2235a4131e59c87cb6356705b613384f820026",
+    "metadata.json": "1a4f40e4f23fbc7b9ec48aba9d0d1c5992ac39c9f8b807eed8508ed0aa3cb692"
+  },
+  "asset_storage_types": [
+    [
+      "Float16",
+      8393729
+    ],
+    [
+      "UInt32",
+      17
+    ],
+    [
+      "Int32",
+      2
+    ],
+    [
+      "Float32",
+      1
+    ],
+    [
+      "UInt64",
+      1
+    ]
+  ],
+  "inputs": {
+    "embed": {
+      "input_ids": [
+        1,
+        8192
+      ],
+      "position_ids": [
+        1,
+        8192
+      ],
+      "embedding_table": [
+        250002,
+        1,
+        1024
+      ]
+    },
+    "layer_NN": {
+      "hidden_states": [
+        1,
+        1024,
+        1,
+        8192
+      ],
+      "attention_mask": [
+        1,
+        8192
+      ]
+    }
+  },
+  "metadata_custom": {
+    "distinct_layer_weights": "true",
+    "execution_contract": "single_call_full_context",
+    "graph_granularity": "per_layer",
+    "vocab_size": "250002",
+    "mask_input_dtype": "int32",
+    "weights_sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+    "weights": "bge_m3_hf_fp16",
+    "token_type_sha256": "4f32d9dddd93ef85a6bc37db9451bf44d04cde8d3e33ccf097544c40fa01cbd7",
+    "word_table_shape": "250002x1x1024",
+    "normalize_embeddings": "true",
+    "runtime_query_len": "8192",
+    "dtype": "fp16",
+    "gelu": "reauthored",
+    "mask": "key_only_additive_f16",
+    "word_table_bytes": "512004096",
+    "embedding_table": "graph_input",
+    "mask_entrypoint": "none",
+    "attention_key_block_size": "1024",
+    "word_table_file": "word_embeddings_fp16.bin",
+    "layers": "0",
+    "embedding_table_dtype": "float16",
+    "token_type_abs_max": "0.199584961",
+    "attention_query_mode": "full_8192",
+    "hidden_size": "1024",
+    "weights_source": "BAAI/bge-M3@5617a9f61b028005a4858fdac845db406aefb181",
+    "token_type": "constant_row_nonzero",
+    "word_table_sha256": "5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f",
+    "context_length": "8192"
+  },
+  "per_layer_weights": [],
+  "end_rss_mb": 1511.984375,
+  "bundle_manifest": "research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16_bidi_tiled_embed_verify/bundle_manifest.json",
+  "bundle_manifest_sha256": "d5d5cb7415e8f236fcc8310d6f9ca98c2185b742019cdbe2216e53bb3094f67c",
+  "total_output_bytes": 528799907
+}

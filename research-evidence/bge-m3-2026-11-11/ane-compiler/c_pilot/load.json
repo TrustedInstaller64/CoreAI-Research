@@ -1,0 +1,25 @@
+{
+  "load_s": 103.51,
+  "inputs": [
+    "hidden_states",
+    "attention_mask"
+  ],
+  "functions": [
+    "load_function"
+  ],
+  "rss_mb": 543.2,
+  "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/layer00_vec_b256_s8192.aimodel",
+  "max_rss_mb": 543.2,
+  "main_hash": "c6b3198302714adc86f6b05d48c38e35ba4afc779b21f41dca5bb7e54c825b22",
+  "manifest": "/Volumes/ExternalCoreLibrary/CoreAI/coreai-cache/26A434/org.python.python/c6b3198302714adc86f6b05d48c38e35ba4afc779b21f41dca5bb7e54c825b22/6C51FA6919A4F15EAE6B61542CD93C721749E1FF8027D62A8EFB22E6C74D4BC0/model.aimodelx/main-this-delegates/MPSGraph/mpsExecutable.mpsgraphpackage/manifest.plist",
+  "manifest_flags": [
+    "fullyPlacedOnANE",
+    "noGPUActivity",
+    "ane.calleeName",
+    "ANE_region"
+  ],
+  "aner_regions_hash": {
+    "h13g": "75D2FC57F4D36746A8B11E6028BD01730F814DA758AEBDE389DB23504284F916_800653A62063E7FC5A15EC3E074D3ADCC0E3C8673D112F8AC56F69784F6FD7F5"
+  },
+  "aner_nonempty": true
+}

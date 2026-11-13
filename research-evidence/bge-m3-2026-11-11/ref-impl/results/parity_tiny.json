@@ -1,0 +1,798 @@
+{
+ "description": "Task #10 tiny-config HF parity for BGE-M3 reference encoder",
+ "torch": "2.9.0",
+ "transformers": "5.12.1",
+ "position_ids": {
+  "no_pad": {
+   "input_ids": [
+    0,
+    100,
+    2
+   ],
+   "ours": [
+    2,
+    3,
+    4
+   ],
+   "hf": [
+    2,
+    3,
+    4
+   ],
+   "match": true
+  },
+  "right_pad": {
+   "input_ids": [
+    0,
+    100,
+    2,
+    1,
+    1
+   ],
+   "ours": [
+    2,
+    3,
+    4,
+    1,
+    1
+   ],
+   "hf": [
+    2,
+    3,
+    4,
+    1,
+    1
+   ],
+   "match": true
+  },
+  "left_pad": {
+   "input_ids": [
+    1,
+    1,
+    0,
+    100,
+    2
+   ],
+   "ours": [
+    1,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hf": [
+    1,
+    1,
+    2,
+    3,
+    4
+   ],
+   "match": true
+  },
+  "single": {
+   "input_ids": [
+    0,
+    2
+   ],
+   "ours": [
+    2,
+    3
+   ],
+   "hf": [
+    2,
+    3
+   ],
+   "match": true
+  },
+  "pad_middle": {
+   "input_ids": [
+    0,
+    5,
+    1,
+    6,
+    2,
+    1
+   ],
+   "ours": [
+    2,
+    3,
+    1,
+    4,
+    5,
+    1
+   ],
+   "hf": [
+    2,
+    3,
+    1,
+    4,
+    5,
+    1
+   ],
+   "match": true
+  },
+  "full_8192_canonical": {
+   "shape": [
+    1,
+    8192
+   ],
+   "min": 2,
+   "max": 8193,
+   "first3": [
+    2,
+    3,
+    4
+   ],
+   "last3": [
+    8191,
+    8192,
+    8193
+   ],
+   "match_hf": true
+  }
+ },
+ "fp32": {
+  "state_dict_missing": [],
+  "state_dict_unexpected": [],
+  "embeddings": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0,
+   "max_rel": 0.0,
+   "cosine": 1.0000001192092896
+  },
+  "layer0": {
+   "q": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 0.9999998807907104
+   },
+   "k": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 1.0
+   },
+   "v": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 1.0
+   },
+   "attn_dense": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 1.000000238418579
+   },
+   "attn_ln": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 1.0
+   },
+   "ffn_dense": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 1.0000001192092896
+   },
+   "ffn_gelu": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 0.9999997615814209
+   },
+   "ffn_out_dense": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 0.9999999403953552
+   },
+   "ffn_ln": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 0.9999999403953552
+   }
+  },
+  "layer0_probs": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0,
+   "max_rel": 0.0,
+   "cosine": 1.0
+  },
+  "hidden_states": [
+   {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 1.0000001192092896
+   },
+   {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 0.9999999403953552
+   },
+   {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 0.9999997615814209
+   }
+  ],
+  "last_hidden_state": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0,
+   "max_rel": 0.0,
+   "cosine": 0.9999997615814209
+  },
+  "pad_key_prob_hf_max": 0.0,
+  "mask_fill_value": -3.4028234663852886e+38,
+  "mask_expected_fill": -3.4028234663852886e+38,
+  "wrong_arange_position_control": {
+   "max_abs": 2.096073865890503,
+   "mean_abs": 0.6159071326255798,
+   "max_rel": 688.2840576171875,
+   "cosine": 0.7184206247329712
+  },
+  "padding_length_invariance_cls": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0,
+   "max_rel": 0.0,
+   "cosine": 0.9999998807907104
+  }
+ },
+ "fp16": {
+  "state_dict_missing": [],
+  "state_dict_unexpected": [],
+  "embeddings": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0,
+   "max_rel": 0.0,
+   "cosine": 1.0
+  },
+  "layer0": {
+   "q": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 0.9999997019767761
+   },
+   "k": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 1.0
+   },
+   "v": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 0.9999999403953552
+   },
+   "attn_dense": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 1.000000238418579
+   },
+   "attn_ln": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 1.0
+   },
+   "ffn_dense": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 0.9999999403953552
+   },
+   "ffn_gelu": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 1.0
+   },
+   "ffn_out_dense": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 1.0
+   },
+   "ffn_ln": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 0.9999997615814209
+   }
+  },
+  "layer0_probs": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0,
+   "max_rel": 0.0,
+   "cosine": 1.0000001192092896
+  },
+  "hidden_states": [
+   {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 1.0
+   },
+   {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 0.9999997615814209
+   },
+   {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "max_rel": 0.0,
+    "cosine": 1.000000238418579
+   }
+  ],
+  "last_hidden_state": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0,
+   "max_rel": 0.0,
+   "cosine": 1.000000238418579
+  },
+  "pad_key_prob_hf_max": 0.0,
+  "mask_fill_value": -65504.0,
+  "mask_expected_fill": -65504.0,
+  "wrong_arange_position_control": {
+   "max_abs": 2.095458984375,
+   "mean_abs": 0.6159058809280396,
+   "max_rel": 800.5781860351562,
+   "cosine": 0.7183927297592163
+  },
+  "padding_length_invariance_cls": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0,
+   "max_rel": 0.0,
+   "cosine": 1.0
+  }
+ },
+ "tokenizer": {
+  "class": "XLMRobertaTokenizer",
+  "is_fast": true,
+  "samples": [
+   {
+    "text": "",
+    "expected_ids": [
+     0,
+     2
+    ],
+    "fast_ids": [
+     0,
+     2
+    ],
+    "fast_match": true,
+    "slow_ids": [
+     0,
+     2
+    ],
+    "slow_match": true
+   },
+   {
+    "text": " ",
+    "expected_ids": [
+     0,
+     2
+    ],
+    "fast_ids": [
+     0,
+     2
+    ],
+    "fast_match": true,
+    "slow_ids": [
+     0,
+     2
+    ],
+    "slow_match": true
+   },
+   {
+    "text": "Hello world",
+    "expected_ids": [
+     0,
+     35378,
+     8999,
+     2
+    ],
+    "fast_ids": [
+     0,
+     35378,
+     8999,
+     2
+    ],
+    "fast_match": true,
+    "slow_ids": [
+     0,
+     3,
+     3,
+     2
+    ],
+    "slow_match": false
+   },
+   {
+    "text": "你好，世界",
+    "expected_ids": [
+     0,
+     6,
+     124084,
+     4,
+     3221,
+     2
+    ],
+    "fast_ids": [
+     0,
+     6,
+     124084,
+     4,
+     3221,
+     2
+    ],
+    "fast_match": true,
+    "slow_ids": [
+     0,
+     3,
+     2
+    ],
+    "slow_match": false
+   },
+   {
+    "text": "🙂 emoji",
+    "expected_ids": [
+     0,
+     3143,
+     28,
+     121505,
+     2
+    ],
+    "fast_ids": [
+     0,
+     3143,
+     28,
+     121505,
+     2
+    ],
+    "fast_match": true,
+    "slow_ids": [
+     0,
+     3,
+     3,
+     2
+    ],
+    "slow_match": false
+   },
+   {
+    "text": "a\nb\tc",
+    "expected_ids": [
+     0,
+     10,
+     876,
+     501,
+     2
+    ],
+    "fast_ids": [
+     0,
+     10,
+     876,
+     501,
+     2
+    ],
+    "fast_match": true,
+    "slow_ids": [
+     0,
+     3,
+     3,
+     3,
+     2
+    ],
+    "slow_match": false
+   },
+   {
+    "text": "ſ",
+    "expected_ids": [
+     0,
+     91,
+     2
+    ],
+    "fast_ids": [
+     0,
+     91,
+     2
+    ],
+    "fast_match": true,
+    "slow_ids": [
+     0,
+     3,
+     2
+    ],
+    "slow_match": false
+   },
+   {
+    "text": "①",
+    "expected_ids": [
+     0,
+     106,
+     2
+    ],
+    "fast_ids": [
+     0,
+     106,
+     2
+    ],
+    "fast_match": true,
+    "slow_ids": [
+     0,
+     3,
+     2
+    ],
+    "slow_match": false
+   },
+   {
+    "text": "…",
+    "expected_ids": [
+     0,
+     153,
+     2
+    ],
+    "fast_ids": [
+     0,
+     153,
+     2
+    ],
+    "fast_match": true,
+    "slow_ids": [
+     0,
+     3,
+     2
+    ],
+    "slow_match": false
+   },
+   {
+    "text": "  multiple   spaces ",
+    "expected_ids": [
+     0,
+     48716,
+     32628,
+     7,
+     2
+    ],
+    "fast_ids": [
+     0,
+     48716,
+     32628,
+     7,
+     2
+    ],
+    "fast_match": true,
+    "slow_ids": [
+     0,
+     3,
+     3,
+     2
+    ],
+    "slow_match": false
+   },
+   {
+    "text": "𠀀",
+    "expected_ids": [
+     0,
+     6,
+     3,
+     2
+    ],
+    "fast_ids": [
+     0,
+     6,
+     3,
+     2
+    ],
+    "fast_match": true,
+    "slow_ids": [
+     0,
+     3,
+     2
+    ],
+    "slow_match": false
+   },
+   {
+    "text": "a<mask>b",
+    "expected_ids": [
+     0,
+     10,
+     250001,
+     876,
+     2
+    ],
+    "fast_ids": [
+     0,
+     10,
+     250001,
+     876,
+     2
+    ],
+    "fast_match": true,
+    "slow_ids": [
+     0,
+     3,
+     4,
+     3,
+     2
+    ],
+    "slow_match": false
+   },
+   {
+    "text": "a <mask> b",
+    "expected_ids": [
+     0,
+     10,
+     250001,
+     876,
+     2
+    ],
+    "fast_ids": [
+     0,
+     10,
+     250001,
+     876,
+     2
+    ],
+    "fast_match": true,
+    "slow_ids": [
+     0,
+     3,
+     4,
+     3,
+     2
+    ],
+    "slow_match": false
+   },
+   {
+    "text": "<s> raw",
+    "expected_ids": [
+     0,
+     0,
+     49649,
+     2
+    ],
+    "fast_ids": [
+     0,
+     0,
+     49649,
+     2
+    ],
+    "fast_match": true,
+    "slow_ids": [
+     0,
+     0,
+     3,
+     2
+    ],
+    "slow_match": false
+   },
+   {
+    "text": "</s> raw",
+    "expected_ids": [
+     0,
+     2,
+     49649,
+     2
+    ],
+    "fast_ids": [
+     0,
+     2,
+     49649,
+     2
+    ],
+    "fast_match": true,
+    "slow_ids": [
+     0,
+     2,
+     3,
+     2
+    ],
+    "slow_match": false
+   }
+  ],
+  "slow_available": true,
+  "note": "transformers 5.12.1 no longer ships a pure-Python SentencePiece slow tokenizer: XLMRobertaTokenizer subclasses TokenizersBackend. Loading sentencepiece.bpe.model through it yields <unk> for every piece (checked below), so it is not a usable slow path in this environment. FlagEmbedding's AutoTokenizer default (fast, tokenizer.json) is the authoritative path and matches the probe.",
+  "slow_plaintext_all_unk": true,
+  "padded_batch": {
+   "input_ids": [
+    [
+     0,
+     35378,
+     8999,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     6,
+     124084,
+     4,
+     3221,
+     2,
+     1,
+     1
+    ]
+   ],
+   "attention_mask": [
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   ],
+   "position_ids": [
+    [
+     2,
+     3,
+     4,
+     5,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     1,
+     1
+    ]
+   ],
+   "match_hf": true,
+   "cls_position_is_2": true,
+   "pad_positions_are_1": true
+  }
+ },
+ "checks": {
+  "pos_ids_all_match": true,
+  "fp32_embeddings_lt_1e-5": true,
+  "fp32_hidden_lt_1e-4": true,
+  "fp32_layer0_probs_lt_1e-6": true,
+  "fp32_layer0_intermediates_lt_1e-4": true,
+  "fp16_hidden_lt_2e-2": true,
+  "fp16_cosine_gt_0.999": true,
+  "mask_is_dtype_finfo_min_fp32": true,
+  "mask_is_dtype_finfo_min_fp16": true,
+  "pad_key_probs_zero_fp32": true,
+  "pad_key_probs_zero_fp16": true,
+  "wrong_arange_control_detects": true,
+  "padding_length_invariance_cls": true,
+  "tokenizer_fast_match": true,
+  "tokenizer_slow_ok_or_documented_broken": true,
+  "tokenizer_padded_positions_match": true
+ },
+ "all_pass": true
+}

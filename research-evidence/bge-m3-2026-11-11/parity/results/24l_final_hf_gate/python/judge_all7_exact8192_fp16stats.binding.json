@@ -1,0 +1,45 @@
+{
+ "spec": "Gate C candidate/judge SHA-256 binding",
+ "candidate": {
+  "path": "research-evidence/bge-m3-2026-11-11/parity/results/24l_final_hf_gate/python/candidate_all7.json",
+  "sha256": "bb16b981ea5c0e89e90cb57608b1618379815b72f142b75252f27ae85e3e5def",
+  "bytes": 156594279,
+  "mtime_ns": 1794451586036450865
+ },
+ "judge": {
+  "path": "research-evidence/bge-m3-2026-11-11/parity/results/24l_final_hf_gate/python/judge_all7_exact8192_fp16stats.json",
+  "sha256": "bccedd6463805f49965f41a7f15dd6cca5251ec80e5b0cc2d078da87f8ec420c",
+  "bytes": 3752,
+  "mtime_ns": 1794452491085938923,
+  "mode": "fp16-stats",
+  "exact_parity": "UNVERIFIED",
+  "summary": {
+   "dense": {
+    "PASS": 1,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+   },
+   "sparse": {
+    "PASS": 1,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+   },
+   "colbert": {
+    "PASS": 1,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+   },
+   "overall": {
+    "PASS": 1,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+   }
+  }
+ },
+ "checks": {
+  "expected_candidate_sha256": "bb16b981ea5c0e89e90cb57608b1618379815b72f142b75252f27ae85e3e5def",
+  "candidate_matches_expected": true,
+  "judge_embedded_candidate_sha256_matches": true
+ },
+ "note": "judge_sha256 is computed after the judge file is written; the judge itself embeds candidate_sha256. Re-run the binder after any judge regeneration."
+}

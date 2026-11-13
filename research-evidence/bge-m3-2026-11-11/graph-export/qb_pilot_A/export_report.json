@@ -1,0 +1,264 @@
+{
+  "date": "2026-11-11",
+  "task": "#19 full FP16 asset build",
+  "status": "ok",
+  "environment": {
+    "torch": "2.9.0",
+    "seq": 8192,
+    "layers": 1,
+    "block_size": 1024,
+    "gelu": "reauthored",
+    "mask_mode": "additive_f16",
+    "attention_mode": "bidi_tiled",
+    "query_tile_size": 256,
+    "weights": "bge_m3_hf_fp16",
+    "weights_file": "downloads/bge-m3/model/pytorch_model.bin",
+    "distinct_layer_weights": true
+  },
+  "config": {
+    "_name_or_path": "",
+    "architectures": [
+      "XLMRobertaModel"
+    ],
+    "attention_probs_dropout_prob": 0.1,
+    "bos_token_id": 0,
+    "classifier_dropout": null,
+    "eos_token_id": 2,
+    "hidden_act": "gelu",
+    "hidden_dropout_prob": 0.1,
+    "hidden_size": 1024,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "layer_norm_eps": 1e-05,
+    "max_position_embeddings": 8194,
+    "model_type": "xlm-roberta",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 24,
+    "output_past": true,
+    "pad_token_id": 1,
+    "position_embedding_type": "absolute",
+    "torch_dtype": "float32",
+    "transformers_version": "4.33.0",
+    "type_vocab_size": 1,
+    "use_cache": true,
+    "vocab_size": 250002
+  },
+  "graphs": {
+    "mask": {
+      "nodes": 11,
+      "max_rank": 4,
+      "dtypes": {
+        "torch.float16": 7,
+        "torch.int32": 1
+      },
+      "forbidden_ops": {},
+      "unfused_liveness_peak_mb": 0.0,
+      "raw_export_nodes": 12,
+      "rss_mb_after": 1170.734375
+    },
+    "layer": {
+      "nodes": 11744,
+      "max_rank": 4,
+      "dtypes": {
+        "torch.float16": 13629
+      },
+      "forbidden_ops": {},
+      "unfused_liveness_peak_mb": 252.8,
+      "raw_export_nodes": 6660,
+      "rss_mb_after": 1175.671875
+    }
+  },
+  "start_rss_mb": 317.375,
+  "backups": [],
+  "weights": {
+    "checkpoint_file": "downloads/bge-m3/model/pytorch_model.bin",
+    "checkpoint_bytes": 2271145830,
+    "checkpoint_sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+    "checkpoint_source": "BAAI/bge-M3@5617a9f61b028005a4858fdac845db406aefb181",
+    "inventory": {
+      "prefix": "<none>",
+      "checkpoint_keys": 391,
+      "expected_keys": 389,
+      "missing": [],
+      "unexpected": [],
+      "ignored_unused": [
+        "pooler.dense.weight",
+        "pooler.dense.bias"
+      ],
+      "anchor_shapes": {
+        "embeddings.word_embeddings.weight": [
+          [
+            250002,
+            1024
+          ],
+          "torch.float32"
+        ],
+        "embeddings.position_embeddings.weight": [
+          [
+            8194,
+            1024
+          ],
+          "torch.float32"
+        ],
+        "embeddings.token_type_embeddings.weight": [
+          [
+            1,
+            1024
+          ],
+          "torch.float32"
+        ],
+        "embeddings.LayerNorm.weight": [
+          [
+            1024
+          ],
+          "torch.float32"
+        ],
+        "encoder.layer.0.attention.self.query.weight": [
+          [
+            1024,
+            1024
+          ],
+          "torch.float32"
+        ],
+        "encoder.layer.23.output.dense.weight": [
+          [
+            1024,
+            4096
+          ],
+          "torch.float32"
+        ]
+      },
+      "complete": true
+    },
+    "facts": {
+      "token_type_shape": [
+        1,
+        1024
+      ],
+      "token_type_abs_max": 0.1995849609375,
+      "token_type_mean": 0.0006509539089165628,
+      "token_type_std": 0.015893103554844856,
+      "token_type_sha256_fp16": "4f32d9dddd93ef85a6bc37db9451bf44d04cde8d3e33ccf097544c40fa01cbd7",
+      "token_type_nonzero": true,
+      "position_shape": [
+        8194,
+        1024
+      ],
+      "position_pad_row1_all_zero": true,
+      "position_row0_abs_max": 0.06640625,
+      "word_shape": [
+        250002,
+        1024
+      ],
+      "word_pad_row1_abs_max": 0.015380859375
+    },
+    "table": {
+      "file": "word_embeddings_fp16.bin",
+      "path": "research-evidence/bge-m3-2026-11-11/graph-export/qb_pilot_A/word_embeddings_fp16.bin",
+      "bytes": 512004096,
+      "sha256": "5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f",
+      "shape": [
+        250002,
+        1,
+        1024
+      ],
+      "source_shape": [
+        250002,
+        1024
+      ],
+      "dtype": "float16",
+      "layout": "row-major little-endian, (V,1,D)",
+      "chunk_rows": 16384,
+      "seconds": 3.95
+    },
+    "seconds_load_and_table": 5.83,
+    "per_layer_sha256": {
+      "layer_00": "7956f5c1762a02eef03b7069f221795d10217df7e3a33e4dfd66618c0b9fa64f"
+    }
+  },
+  "rss_mb_after_table": 1170.734375,
+  "convert_seconds": 3.22,
+  "save_asset_seconds": 0.2,
+  "asset": "research-evidence/bge-m3-2026-11-11/graph-export/qb_pilot_A/bge_m3_encoder_fp16.aimodel",
+  "asset_bytes": 25488635,
+  "asset_sha256_files": {
+    "main.hash": "0e2a08522cdd798f46d2b497d876a440e21d054a7a3080bbcd52afca918011e5",
+    "main.mlirb": "2190a05f34a8d8843fc248f0ff64473aed981987d64625ef095d0d5e4466e0f7",
+    "metadata.json": "ee921036702a85d90ec549d2410ca20acb5d4e922688c7d1b002bc1c4f89ab82"
+  },
+  "asset_storage_types": [
+    [
+      "Float16",
+      12604422
+    ],
+    [
+      "Int32",
+      267
+    ],
+    [
+      "UInt32",
+      45
+    ],
+    [
+      "UInt64",
+      1
+    ]
+  ],
+  "inputs": {
+    "layer_NN": {
+      "hidden_states": [
+        1,
+        1024,
+        1,
+        8192
+      ],
+      "attention_mask": [
+        1,
+        8192,
+        1,
+        1
+      ]
+    }
+  },
+  "metadata_custom": {
+    "embedding_table": "graph_input",
+    "token_type_abs_max": "0.199584961",
+    "word_table_sha256": "5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f",
+    "context_length": "8192",
+    "dtype": "fp16",
+    "word_table_shape": "250002x1x1024",
+    "token_type_sha256": "4f32d9dddd93ef85a6bc37db9451bf44d04cde8d3e33ccf097544c40fa01cbd7",
+    "mask_input_dtype": "fp16_additive",
+    "runtime_query_len": "8192",
+    "gelu": "reauthored",
+    "word_table_bytes": "512004096",
+    "weights_source": "BAAI/bge-M3@5617a9f61b028005a4858fdac845db406aefb181",
+    "normalize_embeddings": "true",
+    "word_table_file": "word_embeddings_fp16.bin",
+    "hidden_size": "1024",
+    "mask_entrypoint": "mask",
+    "attention_query_mode": "full_8192",
+    "embedding_table_dtype": "float16",
+    "mask": "key_only_additive_f16",
+    "distinct_layer_weights": "true",
+    "token_type": "constant_row_nonzero",
+    "layers": "1",
+    "graph_granularity": "per_layer",
+    "execution_contract": "single_call_full_context",
+    "weights": "bge_m3_hf_fp16",
+    "vocab_size": "250002",
+    "weights_sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"
+  },
+  "per_layer_weights": [
+    {
+      "index": 0,
+      "sha256": "7956f5c1762a02eef03b7069f221795d10217df7e3a33e4dfd66618c0b9fa64f",
+      "tensors": 17,
+      "numel": 12596225
+    }
+  ],
+  "end_rss_mb": 1175.671875,
+  "bundle_manifest": "research-evidence/bge-m3-2026-11-11/graph-export/qb_pilot_A/bundle_manifest.json",
+  "bundle_manifest_sha256": "5eb9de8ad8f43b32e3c550aa6f32ea36220462770c66fc8cc0e766b2e55168ba",
+  "total_output_bytes": 537496112
+}

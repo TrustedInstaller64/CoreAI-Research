@@ -1,0 +1,55 @@
+{
+  "spec": "final multi-asset (roles) dump - Python Core AI runtime",
+  "compute": "ANE (AIModelAsset.executable; no residency claim)",
+  "padded_length": 8192,
+  "hidden_size": 1024,
+  "bundle": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16",
+  "embedding_table": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16/word_embeddings_fp16.bin",
+  "reference": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ref-impl/results/bge_m3_reference_fp16.json",
+  "hidden_layout": "row-major float16 little-endian, shape (1,1024,1,8192)",
+  "dense_layout": "float16 little-endian, shape (1024)",
+  "mask_mode": "external mask role f16 (1,S) -> additive (1,S,1,1)",
+  "mask_role": {
+    "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16/assets/mask.aimodel",
+    "input": "attention_mask_f16",
+    "shape": [
+      1,
+      8192,
+      1,
+      1
+    ],
+    "max_abs_vs_cpu": 0.0
+  },
+  "tokenizer_all_match": true,
+  "evidence_boundary": "asset-level Python runtime; sparse/ColBERT host CPU heads",
+  "roles": {
+    "embed": "assets/prepost.aimodel",
+    "layers": "assets/layers.aimodel",
+    "cls": "assets/prepost.aimodel",
+    "mask": "assets/mask.aimodel"
+  },
+  "samples": [
+    {
+      "id": "zh_long",
+      "kind": "reference",
+      "valid_tokens": 512,
+      "max_length": 512,
+      "token_count": 512,
+      "truncated": false,
+      "position_max": 513,
+      "dense_file": "dense_zh_long.f16",
+      "hidden_file": "hidden_zh_long.f16",
+      "dense_shape": [
+        1024
+      ],
+      "hidden_shape": [
+        1,
+        1024,
+        1,
+        8192
+      ],
+      "dense_norm": 0.9997297525405884,
+      "infer_seconds": 24.942234992980957
+    }
+  ]
+}

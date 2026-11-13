@@ -23,7 +23,18 @@ swift-deps/
 __pycache__/
 *.py[cod]
 
+# 指向外置卷/错名目录的本地链接与大文件仓
+/deployment/qwen3-0.6b/cache
+/deployment/qwen3-0.6b/models
+/deployment/qwen3-0.6b/cache 2/
+/downloads 2
+/research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_c_fp16/tokenizer/
+/deployment/qwen3-1.7b/models/
+/deployment/qwen3-1.7b/logs/
+/deployment/qwen3-1.7b/strata_blocks/
+
 # --- 构建/导出产物与模型权重 ---
+.build/
 *.aimodel
 *.mlirb
 *.safetensors
@@ -33,6 +44,14 @@ __pycache__/
 *.ckpt
 *.pt
 *.pth
+*.f16
+*.npy
+*.npz
+
+# 大型参考/候选向量与 tokenizer 模型数据（保留小型 judge/manifest/摘要）
+/research-evidence/bge-m3-2026-11-11/parity/results/**/candidate*.json
+/research-evidence/bge-m3-2026-11-11/parity/results/exact8192_gate/ref_exact8192.json
+/research-evidence/bge-m3-2026-11-11/**/tokenizer.json
 
 # --- 归档与安装包 ---
 *.whl

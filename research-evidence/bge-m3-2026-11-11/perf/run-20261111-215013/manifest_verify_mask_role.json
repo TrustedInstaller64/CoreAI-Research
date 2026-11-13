@@ -1,0 +1,120 @@
+{
+ "bundle": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16",
+ "manifest_ok": true,
+ "files_checked": 14,
+ "total_expected": 1158117487,
+ "rows": [
+  {
+   "path": "assets/layers.aimodel/main.hash",
+   "bytes_expected": 32,
+   "bytes_actual": 32,
+   "sha256_expected": "6be479fbf1205ec6deec9c685566c7c354c606a55691b7686ba4c4d5214a6519",
+   "sha256_actual": "6be479fbf1205ec6deec9c685566c7c354c606a55691b7686ba4c4d5214a6519",
+   "ok": true
+  },
+  {
+   "path": "assets/layers.aimodel/main.mlirb",
+   "bytes_expected": 612211650,
+   "bytes_actual": 612211650,
+   "sha256_expected": "ba55af2cabdfd31010ae22c17d1354fc94c473ff0c8e143798f9893eb9a23e56",
+   "sha256_actual": "ba55af2cabdfd31010ae22c17d1354fc94c473ff0c8e143798f9893eb9a23e56",
+   "ok": true
+  },
+  {
+   "path": "assets/layers.aimodel/metadata.json",
+   "bytes_expected": 1560,
+   "bytes_actual": 1560,
+   "sha256_expected": "939935398509cbe91cb56196cc94d2bc21ecdfa2608549f5c2eb80e449abce4f",
+   "sha256_actual": "939935398509cbe91cb56196cc94d2bc21ecdfa2608549f5c2eb80e449abce4f",
+   "ok": true
+  },
+  {
+   "path": "assets/mask.aimodel/main.hash",
+   "bytes_expected": 32,
+   "bytes_actual": 32,
+   "sha256_expected": "701d8a3f2645cccd0b931eac6a9a96bf5ad83901e5eefcfa55450ea96c6c42d9",
+   "sha256_actual": "701d8a3f2645cccd0b931eac6a9a96bf5ad83901e5eefcfa55450ea96c6c42d9",
+   "ok": true
+  },
+  {
+   "path": "assets/mask.aimodel/main.mlirb",
+   "bytes_expected": 1052,
+   "bytes_actual": 1052,
+   "sha256_expected": "defe278a6217b80855583712a1e23bba93b09787b21a1a84876243c1055be95c",
+   "sha256_actual": "defe278a6217b80855583712a1e23bba93b09787b21a1a84876243c1055be95c",
+   "ok": true
+  },
+  {
+   "path": "assets/mask.aimodel/metadata.json",
+   "bytes_expected": 105,
+   "bytes_actual": 105,
+   "sha256_expected": "829254a87f2756d0f353bb27eb636ca1cbd26c2a6c6199b32510be93611ac0a3",
+   "sha256_actual": "829254a87f2756d0f353bb27eb636ca1cbd26c2a6c6199b32510be93611ac0a3",
+   "ok": true
+  },
+  {
+   "path": "assets/prepost.aimodel/main.hash",
+   "bytes_expected": 32,
+   "bytes_actual": 32,
+   "sha256_expected": "c83c9fa5cc4a36fcc7dbd1ad4db71a29ee4190bf4489b74370c2fcc06819621d",
+   "sha256_actual": "c83c9fa5cc4a36fcc7dbd1ad4db71a29ee4190bf4489b74370c2fcc06819621d",
+   "ok": true
+  },
+  {
+   "path": "assets/prepost.aimodel/main.mlirb",
+   "bytes_expected": 16792160,
+   "bytes_actual": 16792160,
+   "sha256_expected": "076960b03ee4317b068d09daf5a9ab202d1c26a7696d13facc1dbe1a073e1490",
+   "sha256_actual": "076960b03ee4317b068d09daf5a9ab202d1c26a7696d13facc1dbe1a073e1490",
+   "ok": true
+  },
+  {
+   "path": "assets/prepost.aimodel/metadata.json",
+   "bytes_expected": 1592,
+   "bytes_actual": 1592,
+   "sha256_expected": "bcda270743b63e8adb39edf8558cc7fced62f2d624aabe2b886bf5ed0c091696",
+   "sha256_actual": "bcda270743b63e8adb39edf8558cc7fced62f2d624aabe2b886bf5ed0c091696",
+   "ok": true
+  },
+  {
+   "path": "metadata.json",
+   "bytes_expected": 5660,
+   "bytes_actual": 5660,
+   "sha256_expected": "1db1aa7bc6e2232765f5b9fc7763d6d92d434d21978fad2eeacc935431ae85e8",
+   "sha256_actual": "1db1aa7bc6e2232765f5b9fc7763d6d92d434d21978fad2eeacc935431ae85e8",
+   "ok": true
+  },
+  {
+   "path": "tokenizer/special_tokens_map.json",
+   "bytes_expected": 964,
+   "bytes_actual": 964,
+   "sha256_expected": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+   "sha256_actual": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+   "ok": true
+  },
+  {
+   "path": "tokenizer/tokenizer.json",
+   "bytes_expected": 17098108,
+   "bytes_actual": 17098108,
+   "sha256_expected": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+   "sha256_actual": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+   "ok": true
+  },
+  {
+   "path": "tokenizer/tokenizer_config.json",
+   "bytes_expected": 444,
+   "bytes_actual": 444,
+   "sha256_expected": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4",
+   "sha256_actual": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4",
+   "ok": true
+  },
+  {
+   "path": "word_embeddings_fp16.bin",
+   "bytes_expected": 512004096,
+   "bytes_actual": 512004096,
+   "sha256_expected": "5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f",
+   "sha256_actual": "5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f",
+   "ok": true
+  }
+ ]
+}

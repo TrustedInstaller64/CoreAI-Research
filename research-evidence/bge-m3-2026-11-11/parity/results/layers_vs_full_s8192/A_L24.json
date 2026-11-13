@@ -1,0 +1,138 @@
+{
+  "side": "layers",
+  "bundle": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16_bidi_tiled_layers24_verify",
+  "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16_bidi_tiled_layers24_verify/bge_m3_encoder_fp16.aimodel",
+  "asset_main_sha256": "ba55af2cabdfd31010ae22c17d1354fc94c473ff0c8e143798f9893eb9a23e56",
+  "seq": 8192,
+  "valid": 7168,
+  "seed": 0,
+  "max_layers": 24,
+  "mask_max_abs_vs_local": 0.0,
+  "seconds_total": 561.642187833786,
+  "timings": [
+    {
+      "layer": "layer_00",
+      "seconds": 0.5545752048492432,
+      "norm": 2498.941162109375
+    },
+    {
+      "layer": "layer_01",
+      "seconds": 0.5327610969543457,
+      "norm": 2478.3447265625
+    },
+    {
+      "layer": "layer_02",
+      "seconds": 0.5351822376251221,
+      "norm": 2347.735595703125
+    },
+    {
+      "layer": "layer_03",
+      "seconds": 0.5327112674713135,
+      "norm": 2603.28076171875
+    },
+    {
+      "layer": "layer_04",
+      "seconds": 0.5335507392883301,
+      "norm": 2590.18408203125
+    },
+    {
+      "layer": "layer_05",
+      "seconds": 0.5315797328948975,
+      "norm": 2590.640380859375
+    },
+    {
+      "layer": "layer_06",
+      "seconds": 0.5331442356109619,
+      "norm": 2656.98046875
+    },
+    {
+      "layer": "layer_07",
+      "seconds": 0.5288567543029785,
+      "norm": 2630.2294921875
+    },
+    {
+      "layer": "layer_08",
+      "seconds": 0.5288548469543457,
+      "norm": 2657.59033203125
+    },
+    {
+      "layer": "layer_09",
+      "seconds": 0.5254580974578857,
+      "norm": 2634.935791015625
+    },
+    {
+      "layer": "layer_10",
+      "seconds": 0.5208268165588379,
+      "norm": 2643.275390625
+    },
+    {
+      "layer": "layer_11",
+      "seconds": 0.519589900970459,
+      "norm": 2663.510498046875
+    },
+    {
+      "layer": "layer_12",
+      "seconds": 0.5250530242919922,
+      "norm": 2586.38232421875
+    },
+    {
+      "layer": "layer_13",
+      "seconds": 0.5232429504394531,
+      "norm": 2604.09619140625
+    },
+    {
+      "layer": "layer_14",
+      "seconds": 0.5279927253723145,
+      "norm": 2672.52685546875
+    },
+    {
+      "layer": "layer_15",
+      "seconds": 0.5243451595306396,
+      "norm": 2639.082763671875
+    },
+    {
+      "layer": "layer_16",
+      "seconds": 0.5268728733062744,
+      "norm": 2595.158935546875
+    },
+    {
+      "layer": "layer_17",
+      "seconds": 0.5535860061645508,
+      "norm": 2637.69384765625
+    },
+    {
+      "layer": "layer_18",
+      "seconds": 0.5356307029724121,
+      "norm": 2683.970947265625
+    },
+    {
+      "layer": "layer_19",
+      "seconds": 0.5168130397796631,
+      "norm": 2680.569580078125
+    },
+    {
+      "layer": "layer_20",
+      "seconds": 0.5181980133056641,
+      "norm": 2680.052734375
+    },
+    {
+      "layer": "layer_21",
+      "seconds": 0.5326340198516846,
+      "norm": 2559.147216796875
+    },
+    {
+      "layer": "layer_22",
+      "seconds": 0.5245440006256104,
+      "norm": 2618.843505859375
+    },
+    {
+      "layer": "layer_23",
+      "seconds": 0.5253798961639404,
+      "norm": 2421.1875
+    }
+  ],
+  "rss_mb_max": 1301.2,
+  "output": "research-evidence/bge-m3-2026-11-11/parity/results/layers_vs_full_s8192/A_L24.f16",
+  "output_sha256": "0c23e410697200922d1e49606f6c875b373743f26582fa987b535ba24777c801",
+  "note": "layers-only asset"
+}

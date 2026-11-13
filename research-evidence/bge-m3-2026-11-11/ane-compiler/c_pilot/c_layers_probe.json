@@ -1,0 +1,68 @@
+{
+ "S": 8192,
+ "block": 256,
+ "rows": [
+  {
+   "layer": 0,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets/layer00_vec_b256_s8192.aimodel",
+   "asset_sha256": "b90236996aed8335e19f3cd100604e62afb38a1e2ece326d859984a13dcb92ac",
+   "nodes": 1098,
+   "liveness_mb": 238.1,
+   "cold_load_s": 129.66,
+   "manifest": {
+    "fully": 1,
+    "nogpu": 1,
+    "aner_nonempty": true
+   },
+   "c_vs_hf": {
+    "psnr_db": 58.84778877648414,
+    "cos_mean": 0.9999988079071045,
+    "cos_min": 0.9999949932098389,
+    "max_abs": 0.0625
+   },
+   "current_bidi_vs_hf": {
+    "psnr_db": 52.34814357764683,
+    "cos_mean": 0.9999960064888,
+    "cos_min": 0.9999911785125732,
+    "max_abs": 0.078125
+   },
+   "c_vs_current_bidi": {
+    "psnr_db": 52.97721184770762,
+    "cos_mean": 0.9999961853027344,
+    "cos_min": 0.9999864101409912,
+    "max_abs": 0.1015625
+   }
+  },
+  {
+   "layer": 11,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets/layer11_vec_b256_s8192.aimodel",
+   "asset_sha256": "bca686b87d4eef336bacafb921468bb03d1226b649a3dc733c3e6f205001c9db",
+   "nodes": 1098,
+   "liveness_mb": 238.1,
+   "cold_load_s": 84.16,
+   "manifest": {
+    "fully": 1,
+    "nogpu": 1,
+    "aner_nonempty": true
+   },
+   "c_vs_hf": {
+    "psnr_db": 57.804502043509736,
+    "cos_mean": 0.9999985694885254,
+    "cos_min": 0.9999809265136719,
+    "max_abs": 0.0859375
+   },
+   "current_bidi_vs_hf": {
+    "psnr_db": 54.24616330134577,
+    "cos_mean": 0.9999977350234985,
+    "cos_min": 0.9999825954437256,
+    "max_abs": 0.0703125
+   },
+   "c_vs_current_bidi": {
+    "psnr_db": 55.793139240419656,
+    "cos_mean": 0.9999979734420776,
+    "cos_min": 0.9999726414680481,
+    "max_abs": 0.0703125
+   }
+  }
+ ]
+}

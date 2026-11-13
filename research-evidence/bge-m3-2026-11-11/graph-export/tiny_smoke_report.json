@@ -1,0 +1,513 @@
+{
+  "date": "2026-11-11",
+  "task": "#17 tiny XLM-R export smoke",
+  "environment": {
+    "torch": "2.9.0",
+    "python": "3.12.5",
+    "use_os_coreai": "1",
+    "device": "Apple M1 (macOS)"
+  },
+  "cast_segment": {
+    "raw_export_nodes": 282,
+    "fp32_decomp": {
+      "nodes": 311,
+      "max_rank": 4,
+      "dtypes": {
+        "torch.float32": 302,
+        "torch.float16": 4,
+        "torch.int32": 3,
+        "torch.int64": 4
+      },
+      "forbidden": {},
+      "call_function_total": 278,
+      "unfused_liveness_peak_mb": 0.2
+    },
+    "after_cast": {
+      "nodes": 308,
+      "max_rank": 4,
+      "dtypes": {
+        "torch.float16": 303,
+        "torch.int32": 3,
+        "torch.int64": 4
+      },
+      "forbidden": {},
+      "call_function_total": 275,
+      "unfused_liveness_peak_mb": 0.1
+    },
+    "fp16_main": {
+      "raw_export_nodes": 282,
+      "nodes": 308,
+      "max_rank": 4,
+      "dtypes": {
+        "torch.float16": 303,
+        "torch.int32": 3,
+        "torch.int64": 4
+      },
+      "forbidden": {},
+      "call_function_total": 275,
+      "unfused_liveness_peak_mb": 0.1
+    },
+    "entrypoint_liveness": {
+      "embed": {
+        "nodes": 25,
+        "max_rank": 4,
+        "dtypes": {
+          "torch.float16": 22,
+          "torch.int32": 2
+        },
+        "forbidden": {},
+        "call_function_total": 16,
+        "unfused_liveness_peak_mb": 0.0,
+        "raw_export_nodes": 26
+      },
+      "layer_00": {
+        "nodes": 284,
+        "max_rank": 4,
+        "dtypes": {
+          "torch.float16": 281,
+          "torch.int32": 1,
+          "torch.int64": 4
+        },
+        "forbidden": {},
+        "call_function_total": 259,
+        "unfused_liveness_peak_mb": 0.1,
+        "raw_export_nodes": 257
+      },
+      "cls": {
+        "nodes": 12,
+        "max_rank": 4,
+        "dtypes": {
+          "torch.float16": 10
+        },
+        "forbidden": {},
+        "call_function_total": 9,
+        "unfused_liveness_peak_mb": 0.0,
+        "raw_export_nodes": 13
+      }
+    },
+    "max_rss_mb": 489.171875
+  },
+  "failed_ops": [],
+  "notes": [
+    "Tiny config only; no BGE-M3 weights loaded.",
+    "No 24-layer / 8192 graph.",
+    "Runtime preferred-compute evidence not inspected (no powermetrics/Instruments).",
+    "Real-weight feature-variance distribution deferred to #18/#25 per current no-full-weights scope."
+  ],
+  "runtime_round_trip": {
+    "raw_nodes": 282,
+    "decomp": {
+      "nodes": 308,
+      "max_rank": 4,
+      "dtypes": {
+        "torch.float16": 303,
+        "torch.int32": 3,
+        "torch.int64": 4
+      },
+      "forbidden": {},
+      "call_function_total": 275
+    },
+    "description": {
+      "asset": "<coreai.authoring.asset.AIModelAsset object at 0x131f8bfe0>",
+      "functions": {
+        "main": {
+          "inputs": [
+            [
+              "input_ids",
+              "NDArray (Int32, 1 \u00d7 32)"
+            ],
+            [
+              "position_ids",
+              "NDArray (Int32, 1 \u00d7 32)"
+            ],
+            [
+              "attention_mask",
+              "NDArray (Int32, 1 \u00d7 32)"
+            ]
+          ],
+          "outputs": [
+            [
+              "add_22",
+              "NDArray (Float16, 1 \u00d7 64 \u00d7 1 \u00d7 32)"
+            ]
+          ],
+          "states": []
+        }
+      },
+      "storage_types": [
+        [
+          "Float16",
+          43910
+        ],
+        [
+          "Int32",
+          46
+        ],
+        [
+          "UInt32",
+          42
+        ],
+        [
+          "UInt64",
+          1
+        ]
+      ],
+      "operation_distribution": [
+        [
+          "constant",
+          279
+        ],
+        [
+          "broadcast_in_dims",
+          52
+        ],
+        [
+          "reshape",
+          46
+        ],
+        [
+          "add",
+          40
+        ],
+        [
+          "mul",
+          37
+        ],
+        [
+          "slice",
+          32
+        ],
+        [
+          "broadcasting_mul",
+          31
+        ],
+        [
+          "broadcasting_add",
+          30
+        ],
+        [
+          "cast",
+          29
+        ],
+        [
+          "broadcast_to",
+          20
+        ],
+        [
+          "reduce",
+          20
+        ],
+        [
+          "broadcast_shapes",
+          14
+        ],
+        [
+          "broadcasting_sub",
+          13
+        ],
+        [
+          "sub",
+          13
+        ],
+        [
+          "transpose",
+          13
+        ],
+        [
+          "broadcasting_divide",
+          11
+        ],
+        [
+          "divide",
+          11
+        ],
+        [
+          "reduce_sum",
+          10
+        ],
+        [
+          "concat",
+          9
+        ],
+        [
+          "exp",
+          9
+        ],
+        [
+          "batch_matmul",
+          8
+        ],
+        [
+          "broadcasting_batch_matmul",
+          8
+        ],
+        [
+          "gather_nd",
+          8
+        ],
+        [
+          "maximum",
+          8
+        ],
+        [
+          "conv2d",
+          6
+        ],
+        [
+          "get_shape",
+          6
+        ],
+        [
+          "reduce_mean",
+          6
+        ],
+        [
+          "reduce_product",
+          6
+        ],
+        [
+          "broadcasting_maximum",
+          4
+        ],
+        [
+          "reduce_max",
+          4
+        ],
+        [
+          "rsqrt",
+          3
+        ],
+        [
+          "sigmoid",
+          1
+        ],
+        [
+          "split",
+          1
+        ]
+      ]
+    },
+    "runtime": {
+      "output_names": [
+        "add_22"
+      ],
+      "compute": "neural_engine",
+      "cpu_fallback_after_ane_oom": false,
+      "descriptor": {
+        "input_names": [
+          "input_ids",
+          "position_ids",
+          "attention_mask"
+        ],
+        "output_names": [
+          "add_22"
+        ],
+        "dir": [
+          "input_descriptor",
+          "input_names",
+          "name",
+          "output_descriptor",
+          "output_names",
+          "state_descriptor",
+          "state_names"
+        ]
+      },
+      "load_s": 0.37395850000029895,
+      "run_s": 0.027783875004388392,
+      "attempt": 1,
+      "oom_retries": 0
+    },
+    "compare": {
+      "psnr_db": 62.37253210591541,
+      "max_abs": 0.005859375,
+      "mean_abs": 0.000481494702398777,
+      "nan": false,
+      "inf": false
+    },
+    "max_rss_mb": 540.203125
+  },
+  "architecture": {
+    "embeddings": "word + position + token_type sum -> permute to BC1S -> LayerNormReauthored(eps=1e-5); embeddings LN is present",
+    "encoder_layers": "24 x post-LN: x = LN1(x + out_proj(BlockedSDPA(qkv(x)))); x = LN2(x + fc2(GELU(fc1(x))))",
+    "final_layer_norm": false,
+    "cls": "last_hidden_state row 0, then L2 normalize max(norm, 1e-6)"
+  },
+  "layer_norm_eps_sweep": {
+    "raw_nodes": 16,
+    "description": {
+      "asset": "<coreai.authoring.asset.AIModelAsset object at 0x116f57440>",
+      "functions": {
+        "main": {
+          "inputs": [
+            [
+              "x",
+              "NDArray (Float16, 1 \u00d7 64 \u00d7 1 \u00d7 32)"
+            ]
+          ],
+          "outputs": [
+            [
+              "add_1",
+              "NDArray (Float16, 1 \u00d7 64 \u00d7 1 \u00d7 32)"
+            ]
+          ],
+          "states": []
+        }
+      },
+      "storage_types": [
+        [
+          "Float16",
+          129
+        ],
+        [
+          "UInt32",
+          6
+        ],
+        [
+          "Int32",
+          2
+        ],
+        [
+          "Float32",
+          1
+        ],
+        [
+          "UInt64",
+          1
+        ]
+      ],
+      "operation_distribution": [
+        [
+          "constant",
+          27
+        ],
+        [
+          "cast",
+          8
+        ],
+        [
+          "broadcast_in_dims",
+          5
+        ],
+        [
+          "mul",
+          5
+        ],
+        [
+          "add",
+          4
+        ],
+        [
+          "broadcast_to",
+          4
+        ],
+        [
+          "reduce",
+          4
+        ],
+        [
+          "broadcasting_mul",
+          3
+        ],
+        [
+          "reshape",
+          3
+        ],
+        [
+          "broadcast_shapes",
+          2
+        ],
+        [
+          "broadcasting_add",
+          2
+        ],
+        [
+          "broadcasting_divide",
+          2
+        ],
+        [
+          "divide",
+          2
+        ],
+        [
+          "gather_nd",
+          2
+        ],
+        [
+          "get_shape",
+          2
+        ],
+        [
+          "reduce_mean",
+          2
+        ],
+        [
+          "reduce_product",
+          2
+        ],
+        [
+          "reduce_sum",
+          2
+        ],
+        [
+          "broadcasting_sub",
+          1
+        ],
+        [
+          "rsqrt",
+          1
+        ],
+        [
+          "sub",
+          1
+        ]
+      ]
+    },
+    "eps_fp16_bits": 168,
+    "eps_fp16_value": 1.0013580322265625e-05,
+    "cases": [
+      {
+        "target_var": 0.0001,
+        "actual_channel_var_fp64": 9.999999999999996e-05,
+        "runtime_compute": "neural_engine",
+        "cpu_fallback_after_ane_oom": false,
+        "vs_eps1e-5": {
+          "psnr_db": 50.26939732561725,
+          "max_abs": 0.012014031410217285,
+          "mean_abs": 0.0022213428746908903,
+          "nan": false,
+          "inf": false
+        },
+        "vs_eps0": {
+          "psnr_db": 26.477756626036278,
+          "max_abs": 0.08898472785949707,
+          "mean_abs": 0.04105696827173233,
+          "nan": false,
+          "inf": false
+        },
+        "nan": false
+      },
+      {
+        "target_var": 1e-06,
+        "actual_channel_var_fp64": 1.0000000000000804e-06,
+        "runtime_compute": "neural_engine",
+        "cpu_fallback_after_ane_oom": false,
+        "vs_eps1e-5": {
+          "psnr_db": 39.326663816480234,
+          "max_abs": 0.034731704741716385,
+          "mean_abs": 0.007465806324034929,
+          "nan": false,
+          "inf": false
+        },
+        "vs_eps0": {
+          "psnr_db": 3.1120793015335084,
+          "max_abs": 1.209101915359497,
+          "mean_abs": 0.6052725911140442,
+          "nan": false,
+          "inf": false
+        },
+        "nan": false
+      }
+    ],
+    "max_rss_mb": 507.0625
+  }
+}

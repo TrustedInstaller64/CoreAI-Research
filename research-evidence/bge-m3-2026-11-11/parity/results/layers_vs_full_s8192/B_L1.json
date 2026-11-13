@@ -1,0 +1,23 @@
+{
+  "side": "full",
+  "bundle": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16_bidi_tiled",
+  "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16_bidi_tiled/bge_m3_encoder_fp16.aimodel",
+  "asset_main_sha256": "bae130bc2cfb26cd01ff0dbdf1e1246a578bdf765c45a41b688319929dd3efa1",
+  "seq": 8192,
+  "valid": 7168,
+  "seed": 0,
+  "max_layers": 1,
+  "mask_max_abs_vs_local": 0.0,
+  "seconds_total": 9.065453052520752,
+  "timings": [
+    {
+      "layer": "layer_00",
+      "seconds": 1.1747550964355469,
+      "norm": 2499.17333984375
+    }
+  ],
+  "rss_mb_max": 1331.3,
+  "output": "research-evidence/bge-m3-2026-11-11/parity/results/layers_vs_full_s8192/B_L1.f16",
+  "output_sha256": "c3e0a73cabbb13401ef4b8869bb9b4e388987ffbf62deb1b491c9c5247c44dd9",
+  "note": "24L full asset (MPSGraph fallback; no ANE regions)"
+}

@@ -1,0 +1,136 @@
+{
+ "spec": "Core AI vs HF/FlagEmbedding BGE-M3 parity judge",
+ "mode": "cross-pad",
+ "thresholds": {
+  "dense_cosine_min": 0.9999,
+  "dense_max_abs_max": 0.06,
+  "colbert_cosine_min": 0.999,
+  "colbert_cosine_mean_min": 0.9995,
+  "colbert_max_abs_max": 0.06,
+  "sparse_cosine_min": 0.999,
+  "sparse_jaccard_min": 0.98,
+  "sparse_common_max_abs_max": 0.01,
+  "sparse_score_ratio_min": 0.99,
+  "sparse_score_ratio_max": 1.01,
+  "sparse_self_ratio_min": 0.98,
+  "sparse_self_ratio_max": 1.02,
+  "dense_psnr_min": 50.0,
+  "colbert_psnr_min": 50.0,
+  "sparse_psnr_min": 50.0
+ },
+ "reference": "results/24l_final_hf_gate/ref_mixed.json",
+ "candidate": "results/24l_final_hf_gate/python/mixed/candidate.json",
+ "candidate_meta": {
+  "spec": "Core AI ANE hidden states + host-side official FP16 heads",
+  "source_manifest": "results/24l_final_hf_gate/python/mixed/manifest.json",
+  "reference": "results/24l_final_hf_gate/ref_mixed.json",
+  "heads_dir": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/hf-config",
+  "dtype": "float16",
+  "heads_sha256": {
+   "colbert_linear.pt": "19bfbae397c2b7524158c919d0e9b19393c5639d098f0a66932c91ed8f5f9abb",
+   "sparse_linear.pt": "45c93804d2142b8f6d7ec6914ae23a1eee9c6a1d27d83d908a20d2afb3595ad9"
+  },
+  "caveat": "Sparse/ColBERT are NOT implemented in the Core AI asset or runtime. This candidate only proves the ANE encoder hidden states reproduce the official head outputs; it is not an ANE-head parity claim."
+ },
+ "exact_parity": "UNVERIFIED",
+ "exact_parity_note": "Candidate runs at S=8192; same-pad mode requires a reference generated at S=8192. Cross-pad mode only supports the declared tolerance corridor.",
+ "samples": [
+  {
+   "id": "mixed",
+   "heads": {
+    "dense": {
+     "status": "PASS",
+     "metrics": {
+      "cosine": 0.9999781847000122,
+      "max_abs": 0.0013427734375,
+      "psnr_db": 73.65949939300975,
+      "norm_ref": 0.9998100399971008,
+      "norm_candidate": 1.0004005432128906
+     },
+     "failures": []
+    },
+    "sparse": {
+     "status": "PASS",
+     "metrics": {
+      "keys_ref": 29,
+      "keys_candidate": 29,
+      "missing_keys": [],
+      "missing_key_count": 0,
+      "extra_keys": [],
+      "extra_key_count": 0,
+      "jaccard": 1.0,
+      "cosine": 0.9999982233481731,
+      "dot": 0.856830408796668,
+      "self_ref": 0.8578312154859304,
+      "self_candidate": 0.8558338107541203,
+      "score_ratio": 0.9988333291314242,
+      "self_ratio": 0.9976715644106299,
+      "common_max_abs": 0.0008544921875,
+      "full_cosine": 0.9999980926513672,
+      "full_max_abs": 0.0008544921875,
+      "full_psnr_db": 107.7380101160223,
+      "psnr_peak": 1.0,
+      "psnr_note": "sparse weights are unnormalized; PSNR(peak=1) is scale-sensitive"
+     },
+     "failures": []
+    },
+    "colbert": {
+     "status": "PASS",
+     "metrics": {
+      "rows": [
+       [
+        8191,
+        1024
+       ],
+       [
+        63,
+        1024
+       ]
+      ],
+      "expected_valid_rows": 32,
+      "token_cosine_min": 0.9999593496322632,
+      "token_cosine_mean": 0.9999719709157944,
+      "max_abs": 0.00103759765625,
+      "psnr_db": 72.59530096170091,
+      "maxsim_ref_candidate": 0.9999880790710449,
+      "maxsim_ref_ref": 0.9999716281890869,
+      "maxsim_abs_diff": 1.6450881958007812e-05,
+      "row_norm_ref_minmax": [
+       0.9997105598449707,
+       1.0002460479736328
+      ],
+      "row_norm_candidate_minmax": [
+       0.9997193813323975,
+       1.0002890825271606
+      ],
+      "finite": true
+     },
+     "failures": []
+    }
+   },
+   "status": "PASS"
+  }
+ ],
+ "summary": {
+  "dense": {
+   "PASS": 1,
+   "FAIL": 0,
+   "UNVERIFIED": 0
+  },
+  "sparse": {
+   "PASS": 1,
+   "FAIL": 0,
+   "UNVERIFIED": 0
+  },
+  "colbert": {
+   "PASS": 1,
+   "FAIL": 0,
+   "UNVERIFIED": 0
+  },
+  "overall": {
+   "PASS": 1,
+   "FAIL": 0,
+   "UNVERIFIED": 0
+  }
+ }
+}

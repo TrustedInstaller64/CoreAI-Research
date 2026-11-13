@@ -1,0 +1,46 @@
+{
+  "spec": "F production layer emulation vs HF calibration (team-lead request)",
+  "checkpoint": "downloads/bge-m3/model/pytorch_model.bin",
+  "prefix": "",
+  "seq": 1024,
+  "valid": 896,
+  "dtype": "fp16",
+  "thresholds": {
+    "gate_a_min_psnr_db": 50.0,
+    "strict_psnr_db": 60.0,
+    "strict_cosine": 0.99999
+  },
+  "note": "Layer emulation, not the asset runtime. Compare with the Q-B vs HF report at the same S=1024/valid=896 to separate FP16 accumulation from implementation error.",
+  "cases": {
+    "layers1_fp16": {
+      "all": {
+        "psnr_db": 59.66990469700139,
+        "max_abs": 0.0390625,
+        "mean_abs": 0.0007347312057390809,
+        "cosine": 0.9999991655349731
+      },
+      "valid": {
+        "psnr_db": 59.654988821559044,
+        "max_abs": 0.0390625,
+        "mean_abs": 0.0007361390744335949,
+        "cosine": 0.9999991655349731
+      },
+      "baseline": "F blocked/int32 vs HF eager"
+    },
+    "layers4_fp16": {
+      "all": {
+        "psnr_db": 55.89843140783654,
+        "max_abs": 0.046875,
+        "mean_abs": 0.0011867342982441187,
+        "cosine": 0.9999982714653015
+      },
+      "valid": {
+        "psnr_db": 55.91453643589183,
+        "max_abs": 0.046875,
+        "mean_abs": 0.001185139873996377,
+        "cosine": 0.9999982714653015
+      },
+      "baseline": "F blocked/int32 vs HF eager"
+    }
+  }
+}

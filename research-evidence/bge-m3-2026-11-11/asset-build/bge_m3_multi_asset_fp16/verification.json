@@ -1,0 +1,66 @@
+{
+ "date": "2026-11-12",
+ "task": "#42 multi-asset bundle",
+ "revision": "mask_f16_role_added+prepost_ane_claim_corrected",
+ "bundle": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16",
+ "metadata_sha256": "8fb081fbda5d7b6e170c611fcfa9df612faedf6bd2b25449fa4dfed60501b0c1",
+ "roles": {
+  "embed": "assets/prepost.aimodel",
+  "layers": "assets/layers.aimodel",
+  "cls": "assets/prepost.aimodel",
+  "mask": "assets/mask.aimodel"
+ },
+ "assets_main_absent": true,
+ "layers": {
+  "main_sha256": "ba55af2cabdfd31010ae22c17d1354fc94c473ff0c8e143798f9893eb9a23e56",
+  "expected": "ba55af2cabdfd31010ae22c17d1354fc94c473ff0c8e143798f9893eb9a23e56"
+ },
+ "prepost": {
+  "main_sha256": "076960b03ee4317b068d09daf5a9ab202d1c26a7696d13facc1dbe1a073e1490",
+  "expected": "076960b03ee4317b068d09daf5a9ab202d1c26a7696d13facc1dbe1a073e1490"
+ },
+ "mask": {
+  "main_sha256": "defe278a6217b80855583712a1e23bba93b09787b21a1a84876243c1055be95c",
+  "expected": "defe278a6217b80855583712a1e23bba93b09787b21a1a84876243c1055be95c",
+  "entrypoints": [
+   "attention_mask_f16"
+  ],
+  "fully_placed_on_ane_evidence": true
+ },
+ "tokenizer": {
+  "tokenizer.json": {
+   "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+   "expected": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+  },
+  "tokenizer_config.json": {
+   "sha256": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4",
+   "expected": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4"
+  },
+  "special_tokens_map.json": {
+   "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+   "expected": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+  }
+ },
+ "word_table": {
+  "bytes": 512004096,
+  "sha256": "5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f",
+  "expected": "5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f"
+ },
+ "manifest_sha256": "c951970e965b61e33d562b9657f1d7433e9cacb7f4dc6da687ea647b80d8855a",
+ "manifest_files": 14,
+ "manifest_total_bytes": 1158117781,
+ "manifest_ok": true,
+ "checks": {
+  "layers_sha": true,
+  "prepost_sha": true,
+  "mask_sha": true,
+  "mask_entrypoint": true,
+  "tokenizer_sha": true,
+  "table_sha": true,
+  "table_bytes": true,
+  "roles_exact": true,
+  "no_assets_main": true,
+  "manifest_ok": true
+ },
+ "correction": "2026-11-12: prepost role_assets.fully_placed_on_ane changed true->false; per-function manifest: cls fully/noGPU, embed partial. Assets unchanged."
+}

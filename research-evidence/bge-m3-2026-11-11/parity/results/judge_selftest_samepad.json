@@ -1,0 +1,628 @@
+{
+ "spec": "Core AI vs HF/FlagEmbedding BGE-M3 parity judge",
+ "mode": "same-pad",
+ "thresholds": {
+  "dense_cosine_min": 0.9999,
+  "dense_max_abs_max": 0.01,
+  "colbert_cosine_min": 0.9999,
+  "colbert_cosine_mean_min": 0.99995,
+  "colbert_max_abs_max": 0.01,
+  "sparse_cosine_min": 0.999,
+  "sparse_jaccard_min": 0.98,
+  "sparse_common_max_abs_max": 0.01,
+  "sparse_score_ratio_min": 0.99,
+  "sparse_score_ratio_max": 1.01,
+  "sparse_self_ratio_min": 0.98,
+  "sparse_self_ratio_max": 1.02,
+  "dense_psnr_min": 50.0,
+  "colbert_psnr_min": 50.0,
+  "sparse_psnr_min": 50.0
+ },
+ "reference": "research-evidence/bge-m3-2026-11-11/ref-impl/results/bge_m3_reference_fp16.json",
+ "candidate": "research-evidence/bge-m3-2026-11-11/ref-impl/results/bge_m3_reference_fp16.json",
+ "candidate_meta": {
+  "spec": "BGE-M3 reference vectors, official FP16 inference convention",
+  "generated_by": "parity_harness.py generate",
+  "torch": "2.9.0",
+  "transformers": "5.12.1",
+  "device": "cpu",
+  "dtype": "fp16",
+  "normalize": true,
+  "pooling": "cls(last_hidden_state[:,0])",
+  "colbert_rule": "hidden[:,1:] * mask[:,1:], per-token L2, includes EOS, excludes CLS/pad",
+  "sparse_rule": "relu(Linear(hidden)) per token, max over duplicate id, specials {0,1,2,3} dropped",
+  "elapsed_seconds": 9.8,
+  "model": {
+   "model_dir": "/Users/TrustedInstaller/Documents/CoreAI/downloads/bge-m3/model",
+   "weights_file": "pytorch_model.bin",
+   "weights_bytes": 2271145830,
+   "weights_sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+   "config_sha256": "26159e7ad065073448460117eb24b7a4572f6f4e78eadff65dc0a11c052449fa"
+  },
+  "weight_parity_points": {
+   "token_type_embeddings": {
+    "shape": [
+     1,
+     1024
+    ],
+    "all_zero": false,
+    "abs_max": 0.1995849609375,
+    "mean": 0.0006509539089165628,
+    "std": 0.015893103554844856
+   },
+   "position_padding_row_1": {
+    "all_zero": true,
+    "abs_max": 0.0
+   },
+   "word_padding_row_1": {
+    "all_zero": false,
+    "abs_max": 0.015380859375
+   },
+   "position_rows_used_by_valid_tokens": "2..8193 (row 0 and padding row 1 unused by valid tokens)"
+  },
+  "heads": {
+   "colbert_linear_sha256": "19bfbae397c2b7524158c919d0e9b19393c5639d098f0a66932c91ed8f5f9abb",
+   "sparse_linear_sha256": "45c93804d2142b8f6d7ec6914ae23a1eee9c6a1d27d83d908a20d2afb3595ad9"
+  },
+  "tokenizer": {
+   "class": "XLMRobertaTokenizer",
+   "files": {
+    "tokenizer.json": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+    "tokenizer_config.json": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4",
+    "special_tokens_map.json": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+   },
+   "max_length": 8192
+  }
+ },
+ "exact_parity": "PASS",
+ "exact_parity_note": "Same-pad mode: candidate padded to the reference sequence length.",
+ "samples": [
+  {
+   "id": "empty",
+   "heads": {
+    "dense": {
+     "status": "PASS",
+     "metrics": {
+      "cosine": 1.0,
+      "max_abs": 0.0,
+      "psnr_db": Infinity,
+      "norm_ref": 1.0003111362457275,
+      "norm_candidate": 1.0003111362457275
+     },
+     "failures": []
+    },
+    "sparse": {
+     "status": "PASS",
+     "metrics": {
+      "keys_ref": 0,
+      "keys_candidate": 0,
+      "missing_keys": [],
+      "missing_key_count": 0,
+      "extra_keys": [],
+      "extra_key_count": 0,
+      "jaccard": 1.0,
+      "cosine": 1.0,
+      "dot": 0,
+      "self_ref": 0,
+      "self_candidate": 0,
+      "score_ratio": 1.0,
+      "self_ratio": 1.0,
+      "common_max_abs": 0.0,
+      "full_cosine": 1.0,
+      "full_max_abs": 0.0,
+      "full_psnr_db": Infinity,
+      "psnr_peak": 1.0,
+      "psnr_note": "sparse weights are unnormalized; PSNR(peak=1) is scale-sensitive"
+     },
+     "failures": []
+    },
+    "colbert": {
+     "status": "PASS",
+     "metrics": {
+      "rows": [
+       [
+        1,
+        1024
+       ],
+       [
+        1,
+        1024
+       ]
+      ],
+      "expected_valid_rows": 1,
+      "token_cosine_min": 1.0,
+      "token_cosine_mean": 1.0,
+      "max_abs": 0.0,
+      "psnr_db": Infinity,
+      "maxsim_ref_candidate": 1.000555157661438,
+      "maxsim_ref_ref": 1.000555157661438,
+      "maxsim_abs_diff": 0.0,
+      "row_norm_ref_minmax": [
+       1.0002775192260742,
+       1.0002775192260742
+      ],
+      "row_norm_candidate_minmax": [
+       1.0002775192260742,
+       1.0002775192260742
+      ],
+      "finite": true
+     },
+     "failures": []
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "en_short",
+   "heads": {
+    "dense": {
+     "status": "PASS",
+     "metrics": {
+      "cosine": 0.9999999403953552,
+      "max_abs": 0.0,
+      "psnr_db": Infinity,
+      "norm_ref": 0.9997813105583191,
+      "norm_candidate": 0.9997813105583191
+     },
+     "failures": []
+    },
+    "sparse": {
+     "status": "PASS",
+     "metrics": {
+      "keys_ref": 2,
+      "keys_candidate": 2,
+      "missing_keys": [],
+      "missing_key_count": 0,
+      "extra_keys": [],
+      "extra_key_count": 0,
+      "jaccard": 1.0,
+      "cosine": 1.0,
+      "dot": 0.1564229130744934,
+      "self_ref": 0.1564229130744934,
+      "self_candidate": 0.1564229130744934,
+      "score_ratio": 1.0,
+      "self_ratio": 1.0,
+      "common_max_abs": 0.0,
+      "full_cosine": 1.0,
+      "full_max_abs": 0.0,
+      "full_psnr_db": Infinity,
+      "psnr_peak": 1.0,
+      "psnr_note": "sparse weights are unnormalized; PSNR(peak=1) is scale-sensitive"
+     },
+     "failures": []
+    },
+    "colbert": {
+     "status": "PASS",
+     "metrics": {
+      "rows": [
+       [
+        3,
+        1024
+       ],
+       [
+        3,
+        1024
+       ]
+      ],
+      "expected_valid_rows": 3,
+      "token_cosine_min": 1.0,
+      "token_cosine_mean": 1.0,
+      "max_abs": 0.0,
+      "psnr_db": Infinity,
+      "maxsim_ref_candidate": 0.999906063079834,
+      "maxsim_ref_ref": 0.9999052882194519,
+      "maxsim_abs_diff": 7.748603820800781e-07,
+      "row_norm_ref_minmax": [
+       0.9996857643127441,
+       1.0001364946365356
+      ],
+      "row_norm_candidate_minmax": [
+       0.9996857643127441,
+       1.0001364946365356
+      ],
+      "finite": true
+     },
+     "failures": []
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "zh_short",
+   "heads": {
+    "dense": {
+     "status": "PASS",
+     "metrics": {
+      "cosine": 1.0000001192092896,
+      "max_abs": 0.0,
+      "psnr_db": Infinity,
+      "norm_ref": 0.9999179244041443,
+      "norm_candidate": 0.9999179244041443
+     },
+     "failures": []
+    },
+    "sparse": {
+     "status": "PASS",
+     "metrics": {
+      "keys_ref": 4,
+      "keys_candidate": 4,
+      "missing_keys": [],
+      "missing_key_count": 0,
+      "extra_keys": [],
+      "extra_key_count": 0,
+      "jaccard": 1.0,
+      "cosine": 1.0,
+      "dot": 0.1634085476398468,
+      "self_ref": 0.1634085476398468,
+      "self_candidate": 0.1634085476398468,
+      "score_ratio": 1.0,
+      "self_ratio": 1.0,
+      "common_max_abs": 0.0,
+      "full_cosine": 1.0,
+      "full_max_abs": 0.0,
+      "full_psnr_db": Infinity,
+      "psnr_peak": 1.0,
+      "psnr_note": "sparse weights are unnormalized; PSNR(peak=1) is scale-sensitive"
+     },
+     "failures": []
+    },
+    "colbert": {
+     "status": "PASS",
+     "metrics": {
+      "rows": [
+       [
+        31,
+        1024
+       ],
+       [
+        31,
+        1024
+       ]
+      ],
+      "expected_valid_rows": 5,
+      "token_cosine_min": 0.9999998807907104,
+      "token_cosine_mean": 0.9999999761581421,
+      "max_abs": 0.0,
+      "psnr_db": Infinity,
+      "maxsim_ref_candidate": 1.0002686977386475,
+      "maxsim_ref_ref": 1.0002679824829102,
+      "maxsim_abs_diff": 7.152557373046875e-07,
+      "row_norm_ref_minmax": [
+       0.9999204277992249,
+       1.0003209114074707
+      ],
+      "row_norm_candidate_minmax": [
+       0.9999204277992249,
+       1.0003209114074707
+      ],
+      "finite": true
+     },
+     "failures": []
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "control_chars",
+   "heads": {
+    "dense": {
+     "status": "PASS",
+     "metrics": {
+      "cosine": 1.0000001192092896,
+      "max_abs": 0.0,
+      "psnr_db": Infinity,
+      "norm_ref": 0.9998573064804077,
+      "norm_candidate": 0.9998573064804077
+     },
+     "failures": []
+    },
+    "sparse": {
+     "status": "PASS",
+     "metrics": {
+      "keys_ref": 3,
+      "keys_candidate": 3,
+      "missing_keys": [],
+      "missing_key_count": 0,
+      "extra_keys": [],
+      "extra_key_count": 0,
+      "jaccard": 1.0,
+      "cosine": 1.0,
+      "dot": 0.09038335084915161,
+      "self_ref": 0.09038335084915161,
+      "self_candidate": 0.09038335084915161,
+      "score_ratio": 1.0,
+      "self_ratio": 1.0,
+      "common_max_abs": 0.0,
+      "full_cosine": 1.0000001192092896,
+      "full_max_abs": 0.0,
+      "full_psnr_db": Infinity,
+      "psnr_peak": 1.0,
+      "psnr_note": "sparse weights are unnormalized; PSNR(peak=1) is scale-sensitive"
+     },
+     "failures": []
+    },
+    "colbert": {
+     "status": "PASS",
+     "metrics": {
+      "rows": [
+       [
+        4,
+        1024
+       ],
+       [
+        4,
+        1024
+       ]
+      ],
+      "expected_valid_rows": 4,
+      "token_cosine_min": 1.0,
+      "token_cosine_mean": 1.0,
+      "max_abs": 0.0,
+      "psnr_db": Infinity,
+      "maxsim_ref_candidate": 1.0004717111587524,
+      "maxsim_ref_ref": 1.0004714727401733,
+      "maxsim_abs_diff": 2.384185791015625e-07,
+      "row_norm_ref_minmax": [
+       1.000200867652893,
+       1.000284194946289
+      ],
+      "row_norm_candidate_minmax": [
+       1.000200867652893,
+       1.000284194946289
+      ],
+      "finite": true
+     },
+     "failures": []
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "rare_han",
+   "heads": {
+    "dense": {
+     "status": "PASS",
+     "metrics": {
+      "cosine": 0.9999998807907104,
+      "max_abs": 0.0,
+      "psnr_db": Infinity,
+      "norm_ref": 1.0003095865249634,
+      "norm_candidate": 1.0003095865249634
+     },
+     "failures": []
+    },
+    "sparse": {
+     "status": "PASS",
+     "metrics": {
+      "keys_ref": 0,
+      "keys_candidate": 0,
+      "missing_keys": [],
+      "missing_key_count": 0,
+      "extra_keys": [],
+      "extra_key_count": 0,
+      "jaccard": 1.0,
+      "cosine": 1.0,
+      "dot": 0,
+      "self_ref": 0,
+      "self_candidate": 0,
+      "score_ratio": 1.0,
+      "self_ratio": 1.0,
+      "common_max_abs": 0.0,
+      "full_cosine": 1.0,
+      "full_max_abs": 0.0,
+      "full_psnr_db": Infinity,
+      "psnr_peak": 1.0,
+      "psnr_note": "sparse weights are unnormalized; PSNR(peak=1) is scale-sensitive"
+     },
+     "failures": []
+    },
+    "colbert": {
+     "status": "PASS",
+     "metrics": {
+      "rows": [
+       [
+        3,
+        1024
+       ],
+       [
+        3,
+        1024
+       ]
+      ],
+      "expected_valid_rows": 3,
+      "token_cosine_min": 1.0,
+      "token_cosine_mean": 1.00000003973643,
+      "max_abs": 0.0,
+      "psnr_db": Infinity,
+      "maxsim_ref_candidate": 1.0000473260879517,
+      "maxsim_ref_ref": 1.0000468492507935,
+      "maxsim_abs_diff": 4.76837158203125e-07,
+      "row_norm_ref_minmax": [
+       0.9999016523361206,
+       1.0001189708709717
+      ],
+      "row_norm_candidate_minmax": [
+       0.9999016523361206,
+       1.0001189708709717
+      ],
+      "finite": true
+     },
+     "failures": []
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "mixed",
+   "heads": {
+    "dense": {
+     "status": "PASS",
+     "metrics": {
+      "cosine": 1.0,
+      "max_abs": 0.0,
+      "psnr_db": Infinity,
+      "norm_ref": 0.9998100399971008,
+      "norm_candidate": 0.9998100399971008
+     },
+     "failures": []
+    },
+    "sparse": {
+     "status": "PASS",
+     "metrics": {
+      "keys_ref": 29,
+      "keys_candidate": 29,
+      "missing_keys": [],
+      "missing_key_count": 0,
+      "extra_keys": [],
+      "extra_key_count": 0,
+      "jaccard": 1.0,
+      "cosine": 1.0,
+      "dot": 0.8578312154859304,
+      "self_ref": 0.8578312154859304,
+      "self_candidate": 0.8578312154859304,
+      "score_ratio": 1.0,
+      "self_ratio": 1.0,
+      "common_max_abs": 0.0,
+      "full_cosine": 1.0,
+      "full_max_abs": 0.0,
+      "full_psnr_db": Infinity,
+      "psnr_peak": 1.0,
+      "psnr_note": "sparse weights are unnormalized; PSNR(peak=1) is scale-sensitive"
+     },
+     "failures": []
+    },
+    "colbert": {
+     "status": "PASS",
+     "metrics": {
+      "rows": [
+       [
+        63,
+        1024
+       ],
+       [
+        63,
+        1024
+       ]
+      ],
+      "expected_valid_rows": 32,
+      "token_cosine_min": 0.9999999403953552,
+      "token_cosine_mean": 1.000000013038516,
+      "max_abs": 0.0,
+      "psnr_db": Infinity,
+      "maxsim_ref_candidate": 0.9999725818634033,
+      "maxsim_ref_ref": 0.9999716281890869,
+      "maxsim_abs_diff": 9.5367431640625e-07,
+      "row_norm_ref_minmax": [
+       0.9997105598449707,
+       1.0002460479736328
+      ],
+      "row_norm_candidate_minmax": [
+       0.9997105598449707,
+       1.0002460479736328
+      ],
+      "finite": true
+     },
+     "failures": []
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "zh_long",
+   "heads": {
+    "dense": {
+     "status": "PASS",
+     "metrics": {
+      "cosine": 1.0000001192092896,
+      "max_abs": 0.0,
+      "psnr_db": Infinity,
+      "norm_ref": 0.9997249245643616,
+      "norm_candidate": 0.9997249245643616
+     },
+     "failures": []
+    },
+    "sparse": {
+     "status": "PASS",
+     "metrics": {
+      "keys_ref": 99,
+      "keys_candidate": 99,
+      "missing_keys": [],
+      "missing_key_count": 0,
+      "extra_keys": [],
+      "extra_key_count": 0,
+      "jaccard": 1.0,
+      "cosine": 1.0,
+      "dot": 1.7819072942365892,
+      "self_ref": 1.7819072942365892,
+      "self_candidate": 1.7819072942365892,
+      "score_ratio": 1.0,
+      "self_ratio": 1.0,
+      "common_max_abs": 0.0,
+      "full_cosine": 1.0,
+      "full_max_abs": 0.0,
+      "full_psnr_db": Infinity,
+      "psnr_peak": 1.0,
+      "psnr_note": "sparse weights are unnormalized; PSNR(peak=1) is scale-sensitive"
+     },
+     "failures": []
+    },
+    "colbert": {
+     "status": "PASS",
+     "metrics": {
+      "rows": [
+       [
+        511,
+        1024
+       ],
+       [
+        511,
+        1024
+       ]
+      ],
+      "expected_valid_rows": 511,
+      "token_cosine_min": 0.9999998807907104,
+      "token_cosine_mean": 1.0000000213456948,
+      "max_abs": 0.0,
+      "psnr_db": Infinity,
+      "maxsim_ref_candidate": 1.0000756978988647,
+      "maxsim_ref_ref": 1.000075101852417,
+      "maxsim_abs_diff": 5.960464477539062e-07,
+      "row_norm_ref_minmax": [
+       0.9996774792671204,
+       1.0003399848937988
+      ],
+      "row_norm_candidate_minmax": [
+       0.9996774792671204,
+       1.0003399848937988
+      ],
+      "finite": true
+     },
+     "failures": []
+    }
+   },
+   "status": "PASS"
+  }
+ ],
+ "summary": {
+  "dense": {
+   "PASS": 7,
+   "FAIL": 0,
+   "UNVERIFIED": 0
+  },
+  "sparse": {
+   "PASS": 7,
+   "FAIL": 0,
+   "UNVERIFIED": 0
+  },
+  "colbert": {
+   "PASS": 7,
+   "FAIL": 0,
+   "UNVERIFIED": 0
+  },
+  "overall": {
+   "PASS": 7,
+   "FAIL": 0,
+   "UNVERIFIED": 0
+  }
+ }
+}

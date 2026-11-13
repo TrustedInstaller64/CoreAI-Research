@@ -1,0 +1,62 @@
+{
+  "spec": "C chain phased (6 x 4 single-layer vec-blocked assets) - Python Core AI runtime",
+  "compute": "ANE preferred (AIModelAsset.executable; no residency claim)",
+  "padded_length": 8192,
+  "hidden_size": 1024,
+  "embedding_table": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16/word_embeddings_fp16.bin",
+  "reference": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/parity/results/exact8192_gate/ref_exact8192.json",
+  "hidden_layout": "row-major float16 little-endian, shape (1,1024,1,8192)",
+  "dense_layout": "float16 little-endian, shape (1024)",
+  "mask_mode": "cpu-host additive f16 (1,S,1,1)",
+  "evidence_boundary": "6 phases x 4 single-layer C assets; sparse/ColBERT host CPU heads",
+  "phases": [
+    [
+      0,
+      4
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      12,
+      16
+    ],
+    [
+      16,
+      20
+    ],
+    [
+      20,
+      24
+    ]
+  ],
+  "samples": [
+    {
+      "id": "zh_exact8192",
+      "kind": "reference",
+      "valid_tokens": 8192,
+      "max_length": 8192,
+      "token_count": 8192,
+      "truncated": false,
+      "position_max": 8193,
+      "dense_file": "dense_zh_exact8192.f16",
+      "hidden_file": "hidden_zh_exact8192.f16",
+      "dense_shape": [
+        1024
+      ],
+      "hidden_shape": [
+        1,
+        1024,
+        1,
+        8192
+      ],
+      "dense_norm": 1.000781774520874,
+      "infer_seconds": 2074.369199037552
+    }
+  ]
+}

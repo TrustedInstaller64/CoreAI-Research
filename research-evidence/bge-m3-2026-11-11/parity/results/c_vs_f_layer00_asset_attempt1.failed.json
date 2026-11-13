@@ -1,0 +1,17 @@
+{
+  "status": "FAILED_TO_RUN",
+  "date": "2026-11-11",
+  "scope": "C standalone vec-blocked layer_00 asset vs F blocked layer_00 (attempt 1)",
+  "asset": "research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/layer00_vec_b256_s8192.aimodel",
+  "asset_main_sha256": "c6b3198302714adc86f6b05d48c38e35ba4afc779b21f41dca5bb7e54c825b22",
+  "command": "USE_OS_COREAI=1 PYTHONPATH=coreai-models/python/src venv/bin/python c_vs_f_asset_parity.py --acknowledge-memory --out results/c_vs_f_layer00_asset_report.json",
+  "error": "RuntimeError: 未能完成操作。（Foundation._GenericObjCError 错误0。） at model.load_function('main')",
+  "elapsed_seconds": 390.79,
+  "max_rss_bytes": 523665408,
+  "peak_memory_footprint_bytes": 786302584,
+  "output_written": false,
+  "hypothesis": "AIModel.load(path, opts) wrapper path failed at load_function; ane-compiler's known-working path is AIModelAsset.load(asset).executable(opts) (c_pilot_check.py). Script updated to that path, not yet rerun.",
+  "memory_context": "Attempt was made in an agent session; team-lead/architect subsequently required bare-Terminal low-memory windows. Current swap reported 4703.5/5120 MiB, free ~416 MB. Do not retry until memory recovers and GO is given; do not run concurrently with ANECompiler.",
+  "next_step": "Bare Terminal only: USE_OS_COREAI=1 ... c_vs_f_asset_parity.py --acknowledge-memory; revised script uses AIModelAsset.executable. Report PSNR/cos/max_abs, same underlying int_mask, elapsed/RSS; no final parity pass claim.",
+  "evidence_log": "research-evidence/bge-m3-2026-11-11/parity/results/logs/c_vs_f_asset.log"
+}

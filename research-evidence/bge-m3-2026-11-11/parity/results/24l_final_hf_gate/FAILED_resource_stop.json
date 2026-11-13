@@ -1,0 +1,23 @@
+{
+  "status": "STOPPED_BY_RESOURCE_GUARD",
+  "date": "2026-11-11",
+  "scope": "Final #42 multi-asset 24L zh_long end-to-end HF parity (Swift runtime roles)",
+  "bundle": "research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16",
+  "sample": "zh_long",
+  "command": "swift test --skip-build --filter BgeParityDumpTests (COREAI_BGE_PARITY_BUNDLE=#42, SAMPLE_IDS=zh_long, COMPUTE=ane)",
+  "observed_at_start": {
+    "disk_free_mb": 142,
+    "swap_free_mb": 202.5,
+    "ANECompilerService_cpu_percent": 49.1
+  },
+  "action": "Killed swiftpm-xctest-helper per team-lead stop conditions (disk collapse + ANECompiler recompilation). No output samples; 24l_final_hf_gate is empty except this marker.",
+  "after_stop": {
+    "disk_free_gib": 1.7,
+    "swap_used_gib": 3.96,
+    "swap_free_mb": 136.19,
+    "ANECompilerService_cpu_percent": 0.0
+  },
+  "interpretation": "Environment/cache-pressure stop, not a parity result. The #42 test target compiled successfully after the Int32 positionMax fix; the runtime load triggered ANECompiler activity and disk collapse before any sample output.",
+  "next_step": "Retry only in a clean window with adequate internal disk (>=3 GiB free), swap free >=200 MB, no other loads; preserve caches. Architect note: A-side file-backing failure requires sufficient space for a clean recompile. Do not run 24L torch/HF CPU references concurrently.",
+  "evidence_log": "research-evidence/bge-m3-2026-11-11/parity/results/logs/24l_final_hf_gate_run.log"
+}

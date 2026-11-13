@@ -1,0 +1,159 @@
+{
+  "metadata_version": "0.2",
+  "kind": "embedding",
+  "name": "bge_m3_encoder_fp16",
+  "assets": {
+    "roles": {
+      "embed": "assets/prepost.aimodel",
+      "layers": "assets/layers.aimodel",
+      "cls": "assets/prepost.aimodel",
+      "mask": "assets/mask.aimodel"
+    }
+  },
+  "contract": {
+    "attention_impl": "bidi_tiled",
+    "attention_query_mode": "query_tile",
+    "query_tile_size": 256,
+    "query_tile_scope": "in_graph",
+    "query_tiling": 32,
+    "mask_layout": "boundary_f16_(1,S,1,1); internal_bidi_(1,1,1,S)",
+    "attention_key_block_size": "n.a.",
+    "execution_contract": "single_call_full_context",
+    "runtime_query_len": 8192,
+    "graph_granularity": "per_layer",
+    "mask": "key_only_additive_f16",
+    "dtype": "fp16",
+    "layers": 24,
+    "context_length": 8192,
+    "token_type": "constant_row_nonzero",
+    "normalize_embeddings": true,
+    "embedding_table": "graph_input",
+    "embedding_table_dtype": "float16",
+    "mask_input_dtype": "fp16_additive",
+    "gelu": "reauthored",
+    "retrieval_chunk_size": 256,
+    "retrieval_chunk_scope": "application",
+    "hidden_size": 1024,
+    "vocab_size": 250002,
+    "entrypoints": {
+      "mask": [
+        "attention_mask"
+      ],
+      "layer_NN": [
+        "hidden_states",
+        "attention_mask"
+      ]
+    },
+    "mask_entrypoint_input_dtype": "int32",
+    "layer_mask_input_dtype": "fp16_additive"
+  },
+  "weights": {
+    "label": "bge_m3_hf_fp16",
+    "distinct_layer_weights": true,
+    "usable_asset": true,
+    "source": {
+      "file": "downloads/bge-m3/model/pytorch_model.bin",
+      "bytes": 2271145830,
+      "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+      "repository": "BAAI/bge-M3@5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "embedding_table": {
+      "file": "word_embeddings_fp16.bin",
+      "path": "word_embeddings_fp16.bin",
+      "bytes": 512004096,
+      "sha256": "5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f",
+      "shape": [
+        250002,
+        1,
+        1024
+      ],
+      "source_shape": [
+        250002,
+        1024
+      ],
+      "dtype": "float16",
+      "layout": "row-major little-endian, (V,1,D)",
+      "chunk_rows": 16384,
+      "seconds": 2.54
+    },
+    "token_type": {
+      "sha256_fp16": "4f32d9dddd93ef85a6bc37db9451bf44d04cde8d3e33ccf097544c40fa01cbd7",
+      "abs_max": 0.1995849609375,
+      "folded_to_zero": false
+    },
+    "per_layer_sha256": {
+      "layer_00": "7956f5c1762a02eef03b7069f221795d10217df7e3a33e4dfd66618c0b9fa64f",
+      "layer_01": "95865775cc81244de09e511e5c413e19e6d1c4c46936191acea3c403588955c5",
+      "layer_02": "a4586ba9ec3a785d98c66d69871e5fc0133d8167c1cc66957c2fc86248e02c37",
+      "layer_03": "62661e750ae8457aef5f85ec95ea76323ae2fdc8742206b83d07423597e05eed",
+      "layer_04": "5da37c8ccf57d78a14a1234542d9c154a3e1fdd1fb2631496f976d97d4414033",
+      "layer_05": "fa8fbdb985e324052849934c22a1be3aee1c91edb0efdb1dcb88a3e69b9097a7",
+      "layer_06": "723ce3e3cdb0541109d70d367d1d9f4104bdebf581271b3e4e5b142c2ef57525",
+      "layer_07": "d6c1c37eb9ff9effe908404435f251d0e1034bbaf783c4d18d8d123b6efd0694",
+      "layer_08": "d1c68a504302cd6c7992b9ed132f7a57f5c858c031eacee4f017a184c97c24b1",
+      "layer_09": "c67636ee49565a55eaf6af8dd462dbc3ff2eafe7e4f27025cc939983b0a0e83b",
+      "layer_10": "5e5fc3fbcf46930f7211e8b80ce771ce076affcb8199b3d280445907853a57ed",
+      "layer_11": "860137ce03b3f099ba088387b8e0314b13ae1f12682dad2261fa14a01a61d7cd",
+      "layer_12": "3fe42b3c08df03fd0c45b3a9fa770de3b94207d32c39297a18b519f060a08c4a",
+      "layer_13": "e141ce1dc33548d3de27f6ac786506cee467588238f57b8fc4e768b08a44a7b4",
+      "layer_14": "e1834a5943922b11b8792005e5c52159374c307d10a3e57d4b2e8c0efbe3dfef",
+      "layer_15": "fc785f97ec39fc5176c360789c05bf30e603c59cbcb1581267150e528fc41ea5",
+      "layer_16": "42a1412551adcfd7b5a448aa3f70395732e376076d5a0fed2a80ebf75f237650",
+      "layer_17": "e965d95bfd55ddd64c93d60efe38d0fa0cae99906bd89cef8a5075fa900803df",
+      "layer_18": "99076563eb29d22951f5707fcdbf9646b5d769ea057f1fb192a7bead618d2b47",
+      "layer_19": "9405ae965655ab8337c4ee97e92039d0059ded67baca4c2aa4b052fe17441773",
+      "layer_20": "de360f6dd85f3bfe01000c10b12758dffa93d49cada398db5b309a4a262d9734",
+      "layer_21": "b1609424295d2debe1d525aadeb34b2925787272bad09cf4533e631c7cc1a323",
+      "layer_22": "a745174446c4b8a8d6248dcbb16a2a812f4a709e51ec45b497e597b4da93e14f",
+      "layer_23": "9bc5dc5fcea46c8fe0c6ae813374e319c9bc66a203dfbd3ffbd3cdd411b01f76"
+    }
+  },
+  "role_assets": {
+    "layers": {
+      "path": "assets/layers.aimodel",
+      "main_sha256": "C24_VEC_BLOCKED",
+      "entrypoints": [
+        "mask",
+        "layer_00..layer_23"
+      ],
+      "function_count": 25
+    },
+    "prepost": {
+      "path": "assets/prepost.aimodel",
+      "main_sha256": "076960b03ee4317b068d09daf5a9ab202d1c26a7696d13facc1dbe1a073e1490",
+      "entrypoints": [
+        "embed",
+        "cls"
+      ],
+      "function_count": 2,
+      "fully_placed_on_ane": false,
+      "fully_placed_functions": [
+        "cls"
+      ],
+      "non_fully_placed_functions": [
+        "embed"
+      ]
+    },
+    "mask": {
+      "path": "assets/mask.aimodel",
+      "main_sha256": "defe278a6217b80855583712a1e23bba93b09787b21a1a84876243c1055be95c",
+      "entrypoints": [
+        "attention_mask_f16"
+      ],
+      "function_count": 1,
+      "outputs": [
+        "additive_mask"
+      ],
+      "fully_placed_on_ane": true,
+      "load_s": 0.53,
+      "rss_mb": 408.6
+    }
+  },
+  "notes": [
+    "assets.main is intentionally absent; roles are authoritative paths",
+    "cls reuses assets/prepost.aimodel (no host CLS)",
+    "contract fields follow the layers-only sidecar",
+    "role_assets.prepost.fully_placed_on_ane corrected to false on 2026-11-12: the per-function manifest shows cls fully/noGPU and embed partial; see ane-full-ceiling.md",
+    "C24 test bundle: layers replaced by 24-layer vec-blocked exact online softmax (attention_mode=blocked path, sdpa patched)."
+  ]
+}

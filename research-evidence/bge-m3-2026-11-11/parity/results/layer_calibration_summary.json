@@ -1,0 +1,50 @@
+{
+  "spec": "Layer-level quality calibrations for Q-B/C vs F vs HF (S=1024, valid=896, fp16 unless noted)",
+  "date": "2026-11-11",
+  "baselines_are_separate": true,
+  "strict_thresholds": {"psnr_db": 60.0, "cosine": 0.99999},
+  "gate_a_minimum": {"psnr_db": 50.0},
+  "inputs": {
+    "q_b_vs_hf": {
+      "path": "research-evidence/bge-m3-2026-11-11/parity/results/inputs/qb_parity_report_vs_hf_s1024.json",
+      "source": "graph-export/qb_parity_report.json",
+      "sha256": "b5e8c34c7f78aedddbab8883dc196d23dbe4e5dd92b5716ef8f078f896513b41"
+    },
+    "q_b_vs_f": {
+      "path": "research-evidence/bge-m3-2026-11-11/parity/results/inputs/qb_vs_f_layer_report_graph_export.json",
+      "source": "graph-export/qb_vs_f_report.json",
+      "sha256": "1c1bc49ed626c1e2bc7235c3a0c30d8265af35b6369335b2ecb202af7177600a"
+    },
+    "f_vs_hf": {
+      "path": "research-evidence/bge-m3-2026-11-11/parity/results/f_vs_hf_layer_report.json",
+      "method": "f_vs_hf_parity.py (F blocked/int32 vs HF eager, same hidden/mask)"
+    }
+  },
+  "metrics_valid_rows": {
+    "f_vs_hf": {
+      "layers1_fp16": {"psnr_db": 59.65, "cosine": 0.99999917, "max_abs": 0.039062},
+      "layers4_fp16": {"psnr_db": 55.91, "cosine": 0.99999827, "max_abs": 0.046875}
+    },
+    "q_b_vs_hf": {
+      "layers1_fp16": {"psnr_db": 59.75, "cosine": 0.99999917, "max_abs": 0.0234375},
+      "layers4_fp16": {"psnr_db": 56.09, "cosine": 0.99999839, "max_abs": 0.046875}
+    },
+    "q_b_vs_f": {
+      "layers1_fp16": {"psnr_db": 69.48, "cosine": 1.0, "max_abs": 0.015625},
+      "layers4_fp16": {"psnr_db": 62.82, "cosine": 0.9999990463256836, "max_abs": 0.046875},
+      "layers1_fp32": {"psnr_db": 134.12, "cosine": 1.0},
+      "layers4_fp32": {"psnr_db": 127.98, "cosine": 1.0}
+    },
+    "c_vs_hf_reported": {
+      "layers1_fp32": {"psnr_db": 62.98, "cosine": 0.99999976, "status": "PASS strict"},
+      "layers1_fp16": {"psnr_db": 59.70, "cosine": 0.99999917, "status": "strict PSNR short by 0.3 dB; Gate A min PASS; not eliminated"}
+    },
+    "c_vs_f": "UNVERIFIED: current coreai_models source rejects attention_mode=vec_blocked; wait for graph-export C implementation/new SHA"
+  },
+  "conclusions": {
+    "fp16_accumulation": "F vs HF (59.65/55.91 dB) and Q-B vs HF (59.75/56.09 dB) are within ~0.2 dB at 1L/4L; the 56-59 dB vs HF is inherent FP16 accumulation, not a Q-B implementation defect.",
+    "implementation_parity": "Q-B vs F at same weights/hidden/mask is 69.48 dB/1L and 62.82 dB/4L with cos 0.99999905, meeting the strict 60 dB/0.99999 implementation-parity criterion at 1L/4L.",
+    "scope": "Layer emulation, not asset runtime; 24L and full 8192 remain UNVERIFIED until #35 asset run. C vs F blocked on source availability.",
+    "no_parity_pass_claim": "No final asset-level parity pass is claimed; these are calibration inputs for Gate C."
+  }
+}

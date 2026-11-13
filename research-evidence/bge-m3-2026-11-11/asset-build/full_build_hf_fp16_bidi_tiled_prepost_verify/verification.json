@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-11",
+  "task": "#35 Q-B prepost (embed+cls)",
+  "bundle": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16_bidi_tiled_prepost_verify",
+  "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16_bidi_tiled_prepost_verify/bge_m3_encoder_fp16.aimodel",
+  "asset_main_sha256": "076960b03ee4317b068d09daf5a9ab202d1c26a7696d13facc1dbe1a073e1490",
+  "asset_main_bytes": 16792160,
+  "main_hash_hex": "076960b03ee4317b068d09daf5a9ab202d1c26a7696d13facc1dbe1a073e1490",
+  "main_hash_matches_main_mlirb": true,
+  "sidecar_metadata_sha256": "b0093d895ec7da67ba226ebd4001d86ffd350fc24cbd8adc76d33f49174c6264",
+  "asset_metadata_sha256": "bcda270743b63e8adb39edf8558cc7fced62f2d624aabe2b886bf5ed0c091696",
+  "word_table": {
+    "present": true,
+    "bytes": 512004096,
+    "sha256": "5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f"
+  },
+  "entrypoints": {
+    "embed": [
+      "input_ids",
+      "position_ids",
+      "embedding_table"
+    ],
+    "cls": [
+      "hidden_states"
+    ]
+  },
+  "function_count": 2,
+  "cold_summary": {
+    "context_open_s": 0.784,
+    "rss_mb": [
+      51.84375,
+      103.5
+    ],
+    "all_functions_load": true,
+    "stderr_markers": {
+      "f32_io_warnings": 0,
+      "topological_sort": 0,
+      "anecompile_failed_blocks": 0
+    },
+    "manifest": [
+      {
+        "any_ane_region": true,
+        "fully_placed_on_ane": true,
+        "no_gpu_activity": true,
+        "ane_callee": true,
+        "ane_region_markers": true,
+        "marker_counts": {
+          "mps.fullyPlacedOnANE": 1,
+          "mps.noGPUActivity": 1,
+          "mps.ane.calleeName": 2,
+          "ANE_region": 2,
+          "aneAlignedIO": 2
+        }
+      }
+    ]
+  },
+  "manifest_sha256": "c10c5be36191247491c0534c4a26d06d7f31040c333cbe476308f9910b644dcc",
+  "manifest_files": 11,
+  "manifest_total_bytes": 528816128,
+  "manifest_ok": true,
+  "checks": {
+    "main_hash_matches": true,
+    "word_table_sha_5b33515c": true,
+    "manifest_ok": true,
+    "cold_fully_placed": true
+  }
+}

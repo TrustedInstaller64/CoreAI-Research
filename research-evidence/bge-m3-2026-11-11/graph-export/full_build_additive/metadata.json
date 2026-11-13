@@ -1,0 +1,51 @@
+{
+  "metadata_version": "0.2",
+  "kind": "embedding",
+  "name": "bge_m3_encoder_fp16",
+  "assets": {
+    "main": "bge_m3_encoder_fp16.aimodel"
+  },
+  "contract": {
+    "attention_query_mode": "full_8192",
+    "execution_contract": "single_call_full_context",
+    "runtime_query_len": 8192,
+    "attention_key_block_size": 1024,
+    "graph_granularity": "per_layer",
+    "mask": "key_only_additive_f16",
+    "dtype": "fp16",
+    "layers": 24,
+    "context_length": 8192,
+    "token_type": "constant_row",
+    "normalize_embeddings": true,
+    "embedding_table": "graph_input",
+    "embedding_table_dtype": "float16",
+    "mask_input_dtype": "fp16_additive",
+    "hidden_size": 1024,
+    "vocab_size": 250002,
+    "entrypoints": {
+      "embed": [
+        "input_ids",
+        "position_ids",
+        "embedding_table"
+      ],
+      "mask": [
+        "attention_mask"
+      ],
+      "layer_NN": [
+        "hidden_states",
+        "attention_mask"
+      ],
+      "cls": [
+        "hidden_states"
+      ]
+    },
+    "retrieval_chunk_size": 256,
+    "retrieval_chunk_scope": "application"
+  },
+  "probe": {
+    "weights": "random_shared_graph_probe",
+    "distinct_layer_weights": false,
+    "usable_asset": false,
+    "note": "#18 graph probe with random weights; #19 rebuilds with real HF weights and distinct per-layer storage."
+  }
+}

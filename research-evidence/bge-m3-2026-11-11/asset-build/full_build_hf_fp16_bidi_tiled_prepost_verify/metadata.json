@@ -1,0 +1,76 @@
+{
+  "metadata_version": "0.2",
+  "kind": "embedding",
+  "name": "bge_m3_encoder_fp16",
+  "assets": {
+    "main": "bge_m3_encoder_fp16.aimodel"
+  },
+  "contract": {
+    "attention_impl": "blocked_mpsgraph",
+    "attention_query_mode": "full_8192",
+    "attention_key_block_size": 1024,
+    "execution_contract": "single_call_full_context",
+    "runtime_query_len": 8192,
+    "graph_granularity": "per_layer",
+    "mask": "key_only_additive_f16",
+    "dtype": "fp16",
+    "layers": 0,
+    "context_length": 8192,
+    "token_type": "constant_row_nonzero",
+    "normalize_embeddings": true,
+    "embedding_table": "graph_input",
+    "embedding_table_dtype": "float16",
+    "mask_input_dtype": "int32",
+    "gelu": "reauthored",
+    "retrieval_chunk_size": 256,
+    "retrieval_chunk_scope": "application",
+    "hidden_size": 1024,
+    "vocab_size": 250002,
+    "entrypoints": {
+      "embed": [
+        "input_ids",
+        "position_ids",
+        "embedding_table"
+      ],
+      "cls": [
+        "hidden_states"
+      ]
+    }
+  },
+  "weights": {
+    "label": "bge_m3_hf_fp16",
+    "distinct_layer_weights": true,
+    "usable_asset": true,
+    "source": {
+      "file": "downloads/bge-m3/model/pytorch_model.bin",
+      "bytes": 2271145830,
+      "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+      "repository": "BAAI/bge-M3@5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "embedding_table": {
+      "file": "word_embeddings_fp16.bin",
+      "path": "research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16_bidi_tiled_prepost_verify/word_embeddings_fp16.bin",
+      "bytes": 512004096,
+      "sha256": "5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f",
+      "shape": [
+        250002,
+        1,
+        1024
+      ],
+      "source_shape": [
+        250002,
+        1024
+      ],
+      "dtype": "float16",
+      "layout": "row-major little-endian, (V,1,D)",
+      "chunk_rows": 16384,
+      "seconds": 2.76
+    },
+    "token_type": {
+      "sha256_fp16": "4f32d9dddd93ef85a6bc37db9451bf44d04cde8d3e33ccf097544c40fa01cbd7",
+      "abs_max": 0.1995849609375,
+      "folded_to_zero": false
+    },
+    "per_layer_sha256": {}
+  }
+}

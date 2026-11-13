@@ -1,2 +1,19 @@
 #!/bin/sh
-exec "$(dirname "$0")/venv/bin/python" "$(dirname "$0")/coreai_cli.py" "$@"
+root="$(cd "$(dirname "$0")" && pwd)"
+ext_tmp="/Volumes/ExternalCoreLibrary/CoreAI/tmp"
+if [ -d "$ext_tmp" ]; then
+    export TMPDIR="$ext_tmp"
+    export TMP="$ext_tmp"
+    export TEMP="$ext_tmp"
+fi
+for binary in \
+    "$root/swift-cli/.build/out/out/Products/Release/coreai" \
+    "$root/swift-cli/.build/out/Products/Release/coreai" \
+    "$root/swift-cli/.build/release/coreai"
+do
+    if [ -x "$binary" ]; then
+        COREAI_ROOT="$root" exec "$binary" "$@"
+    fi
+done
+echo "缺少 Swift CLI；先运行: swift build -c release --package-path $root/swift-cli" >&2
+exit 1

@@ -1,0 +1,23 @@
+{
+  "side": "layers",
+  "bundle": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16_bidi_tiled_layers24_verify",
+  "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16_bidi_tiled_layers24_verify/bge_m3_encoder_fp16.aimodel",
+  "asset_main_sha256": "ba55af2cabdfd31010ae22c17d1354fc94c473ff0c8e143798f9893eb9a23e56",
+  "seq": 8192,
+  "valid": 7168,
+  "seed": 0,
+  "max_layers": 1,
+  "mask_max_abs_vs_local": 0.0,
+  "seconds_total": 538.0573530197144,
+  "timings": [
+    {
+      "layer": "layer_00",
+      "seconds": 0.5570700168609619,
+      "norm": 2498.941162109375
+    }
+  ],
+  "rss_mb_max": 1205.8,
+  "output": "research-evidence/bge-m3-2026-11-11/parity/results/layers_vs_full_s8192/A_L1.f16",
+  "output_sha256": "e0db9cf9fcfab99995d44d3299ba0fa9679995beacfa20fcd5727282cd0bcc22",
+  "note": "layers-only asset"
+}

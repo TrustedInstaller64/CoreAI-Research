@@ -1,0 +1,25 @@
+{
+ "comparison": "HF-512 vs HF-8192-padded (blocked, HF-identical math)",
+ "sample": "zh_long",
+ "valid_tokens": 512,
+ "metrics": {
+  "dense": {
+   "cosine": 1.0000001192092896,
+   "max_abs": 0.0,
+   "psnr_db": Infinity
+  },
+  "colbert": {
+   "rows": 511,
+   "token_cosine_min": 0.9999998807907104,
+   "token_cosine_mean": 1.0000000213456948,
+   "max_abs": 0.0,
+   "psnr_db": Infinity
+  },
+  "sparse": {
+   "keys_equal": true,
+   "n": 99,
+   "cosine": 1.0,
+   "max_abs": 0.0
+  }
+ }
+}

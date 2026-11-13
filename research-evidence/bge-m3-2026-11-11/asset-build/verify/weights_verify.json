@@ -1,0 +1,84 @@
+{
+  "weights_file": "downloads/bge-m3/model/pytorch_model.bin",
+  "weights_bytes": 2271145830,
+  "weights_sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+  "inventory": {
+    "prefix": "<none>",
+    "checkpoint_keys": 391,
+    "expected_keys": 389,
+    "missing": [],
+    "unexpected": [],
+    "ignored_unused": [
+      "pooler.dense.weight",
+      "pooler.dense.bias"
+    ],
+    "anchor_shapes": {
+      "embeddings.word_embeddings.weight": [
+        [
+          250002,
+          1024
+        ],
+        "torch.float32"
+      ],
+      "embeddings.position_embeddings.weight": [
+        [
+          8194,
+          1024
+        ],
+        "torch.float32"
+      ],
+      "embeddings.token_type_embeddings.weight": [
+        [
+          1,
+          1024
+        ],
+        "torch.float32"
+      ],
+      "embeddings.LayerNorm.weight": [
+        [
+          1024
+        ],
+        "torch.float32"
+      ],
+      "encoder.layer.0.attention.self.query.weight": [
+        [
+          1024,
+          1024
+        ],
+        "torch.float32"
+      ],
+      "encoder.layer.23.output.dense.weight": [
+        [
+          1024,
+          4096
+        ],
+        "torch.float32"
+      ]
+    },
+    "complete": true
+  },
+  "facts": {
+    "token_type_shape": [
+      1,
+      1024
+    ],
+    "token_type_abs_max": 0.1995849609375,
+    "token_type_mean": 0.0006509539089165628,
+    "token_type_std": 0.015893103554844856,
+    "token_type_sha256_fp16": "4f32d9dddd93ef85a6bc37db9451bf44d04cde8d3e33ccf097544c40fa01cbd7",
+    "token_type_nonzero": true,
+    "position_shape": [
+      8194,
+      1024
+    ],
+    "position_pad_row1_all_zero": true,
+    "position_row0_abs_max": 0.06640625,
+    "word_shape": [
+      250002,
+      1024
+    ],
+    "word_pad_row1_abs_max": 0.015380859375
+  },
+  "rss_mb": 330.5625,
+  "seconds": 1.77
+}

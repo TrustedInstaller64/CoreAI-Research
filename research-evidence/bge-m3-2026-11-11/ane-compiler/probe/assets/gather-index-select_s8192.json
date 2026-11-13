@@ -1,0 +1,29 @@
+{
+  "mode": "gather-index-select",
+  "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/probe/assets/gather-index-select_s8192.aimodel",
+  "main_sha256": "6affa56a47e4e271d640841951f2ca87b65c46475603ad50ac8edc7cbbccce4d",
+  "load": {
+    "load_s": 0.99,
+    "inputs": [
+      "input_ids"
+    ],
+    "outputs": [
+      "hidden_states"
+    ],
+    "rss_mb": 3334.6
+  },
+  "manifest": {
+    "found": true,
+    "sha": "6affa56a47e4e271d640841951f2ca87b65c46475603ad50ac8edc7cbbccce4d",
+    "manifest": "/Volumes/ExternalCoreLibrary/CoreAI/coreai-cache/26A434/org.python.python/6affa56a47e4e271d640841951f2ca87b65c46475603ad50ac8edc7cbbccce4d/6C51FA6919A4F15EAE6B61542CD93C721749E1FF8027D62A8EFB22E6C74D4BC0/model.aimodelx/main-this-delegates/MPSGraph/mpsExecutable.mpsgraphpackage/manifest.plist",
+    "aner": {
+      "h13g": "EF5564E51B3453D4FD6D9B87EB2FE803BB4C8A1CFEEDB8CD52138073D9CA8B99_F19A166D6647724F81FB85574F434DCC505F78934950616FE82F418FB9368004"
+    },
+    "aner_nonempty": true,
+    "fully": 0,
+    "nogpu": 0,
+    "callee": 1,
+    "region": 1
+  },
+  "rss_mb_final": 3334.6
+}

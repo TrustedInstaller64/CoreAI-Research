@@ -1,0 +1,25 @@
+date: 2026-11-11 21:47:06 CST
+host: Darwin TrustedInstallers-MacBook-Pro.local 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:05:27 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8103 arm64
+os: 27.0.1 (26A434)
+xcode: Xcode 27.2 Build version 27B52 
+hw.memsize: 17179869184
+binary: /Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-cli/.build/out/out/Products/Release/coreai
+binary_mtime: 2026-11-11 21:34:58
+binary_bytes: 11599464
+binary_sha256: 9c1ce75e5debbc4559dd6e4b8ac3f74aed76d9728e52fe94b911c7b47db5c92b
+binary_query_tile_strings: 8
+bundle: /Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16
+bundle_layout: split=1
+bundle_main_sha256: ba55af2cabdfd31010ae22c17d1354fc94c473ff0c8e143798f9893eb9a23e56 076960b03ee4317b068d09daf5a9ab202d1c26a7696d13facc1dbe1a073e1490
+bundle_contract: attention_impl=bidi_tiled attention_query_mode=query_tile query_tile_size=256 query_tile_scope=in_graph query_tiling=32 mask_layout=boundary_f16_(1,S,1,1); internal_bidi_(1,1,1,S) mask_input_dtype=fp16_additive roles={embed=assets/prepost.aimodel,layers=assets/layers.aimodel,cls=assets/prepost.aimodel} role_assets=layers:25,prepost:2
+bundle_metadata_sha256: 468b1e1b261e6223b4aa89b593a4aea40321ba020d7d22ba302d1c745de39c97
+bundle_manifest_sha256: bdf58ab7fdf8cfdca23363e12e50806f916bb812010734329f96eeb669b6b426
+table: /Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16/word_embeddings_fp16.bin
+table_bytes: 512004096
+table_sha256: 5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f
+tokenizer: /Users/TrustedInstaller/Documents/CoreAI/downloads/bge-m3/model
+internal_avail_gb: 2
+external_avail_gb: 108
+free_plus_inactive_mb: 4325
+swap_free_mb: 986.00
+page_size: 16384

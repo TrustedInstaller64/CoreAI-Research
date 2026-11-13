@@ -1,0 +1,50 @@
+{
+ "en_short": {
+  "shape": [
+   1,
+   4
+  ],
+  "real_vs_ref_cosine": 0.9999997615814209,
+  "real_vs_ref_max_abs": 0.0,
+  "zero_fold_vs_ref_cosine": 0.9997708797454834,
+  "zero_fold_vs_ref_max_abs": 0.002269744873046875,
+  "zero_fold_vs_real_cosine": 0.9997708797454834,
+  "zero_fold_vs_real_max_abs": 0.002269744873046875
+ },
+ "zh_short": {
+  "shape": [
+   1,
+   32
+  ],
+  "real_vs_ref_cosine": 0.9999997615814209,
+  "real_vs_ref_max_abs": 0.0,
+  "zero_fold_vs_ref_cosine": 0.9995133876800537,
+  "zero_fold_vs_ref_max_abs": 0.005340576171875,
+  "zero_fold_vs_real_cosine": 0.9995133876800537,
+  "zero_fold_vs_real_max_abs": 0.005340576171875
+ },
+ "mixed": {
+  "shape": [
+   1,
+   64
+  ],
+  "real_vs_ref_cosine": 0.9999996423721313,
+  "real_vs_ref_max_abs": 0.0,
+  "zero_fold_vs_ref_cosine": 0.9989453554153442,
+  "zero_fold_vs_ref_max_abs": 0.0050201416015625,
+  "zero_fold_vs_real_cosine": 0.9989453554153442,
+  "zero_fold_vs_real_max_abs": 0.0050201416015625
+ },
+ "zh_long": {
+  "shape": [
+   1,
+   512
+  ],
+  "real_vs_ref_cosine": 1.0,
+  "real_vs_ref_max_abs": 0.0,
+  "zero_fold_vs_ref_cosine": 0.9959349632263184,
+  "zero_fold_vs_ref_max_abs": 0.009429931640625,
+  "zero_fold_vs_real_cosine": 0.9959349632263184,
+  "zero_fold_vs_real_max_abs": 0.009429931640625
+ }
+}

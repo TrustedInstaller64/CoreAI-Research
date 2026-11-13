@@ -1,0 +1,17 @@
+{
+  "status": "FAILED_ABORTED",
+  "date": "2026-11-11",
+  "scope": "layers24_asset_vs_torch.py L1 (layers-only asset vs torch Q-B layer_00, S=8192)",
+  "asset_main_sha256": "ba55af2cabdfd31010ae22c17d1354fc94c473ff0c8e143798f9893eb9a23e56",
+  "observed": {
+    "asset_mask_vs_torch_max_abs": 0.0,
+    "asset_layer_00_seconds": 1.42,
+    "asset_layer_00_completed": true,
+    "torch_qb_layer_00_completed": false,
+    "json_written": false,
+    "wall_seconds_until_abort": 930
+  },
+  "reason": "The torch Q-B layer_00 at S=8192 ran >6 CPU-minutes and the run was aborted when the split-process asset-vs-asset ruling arrived; no torch result was produced. The asset side itself completed and was healthy.",
+  "ruling": "Do not rerun the 24L torch S=8192 reference; use split-process asset-vs-asset parity instead.",
+  "evidence": "research-evidence/bge-m3-2026-11-11/parity/results/logs/layers24_asset_vs_torch_L1.log"
+}

@@ -1,0 +1,25 @@
+date: 2026-11-11 21:25:44 CST
+host: Darwin TrustedInstallers-MacBook-Pro.local 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:05:27 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8103 arm64
+os: 27.0.1 (26A434)
+xcode: Xcode 27.2 Build version 27B52 
+hw.memsize: 17179869184
+binary: /Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-cli/.build/out/out/Products/Release/coreai
+binary_mtime: 2026-11-11 21:23:34
+binary_bytes: 11619672
+binary_sha256: efd2ebf82d1e01b9a26f4b358c8ef669e10d1981fc658d06109e5d2533d2d24b
+binary_query_tile_strings: 8
+bundle: /tmp/bge-split-preflight.cgWc7s
+bundle_layout: split=1
+bundle_main_sha256: 6bd2b5bea55aa473f419fc358cfd84b7a06073df6f07d79066a42491aceb7db9 a4647ceb6193366da702fafd0d105cf6c10b4d700259f670722fe02ef01a0b54
+bundle_contract: attention_impl=blocked_mpsgraph attention_query_mode=full_8192 query_tile_size=- query_tile_scope=- query_tiling=- mask_layout=- mask_input_dtype=int32 roles={embed=assets/embed.aimodel,layers=assets/layers.aimodel,cls=host}
+bundle_metadata_sha256: c458dc734760e411cb59641ea65dc56a71a68130d9beb284a29f55a074bde17e
+bundle_manifest: <absent>
+table: /tmp/bge-split-preflight.cgWc7s/word_embeddings_fp16.bin
+table_bytes: 132
+table_sha256: 5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f
+tokenizer: /Users/TrustedInstaller/Documents/CoreAI/downloads/bge-m3/model
+internal_avail_gb: 4
+external_avail_gb: 108
+free_plus_inactive_mb: 4044
+swap_free_mb: 924.50
+page_size: 16384

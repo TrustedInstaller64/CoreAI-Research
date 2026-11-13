@@ -1,0 +1,86 @@
+{
+ "note": "HF single layer applied to the asset layer input (isolates layer implementation from inherited drift)",
+ "rows": [
+  {
+   "layer": 0,
+   "input_psnr": 64.78731494989752,
+   "input_cos_min": 0.9999995827674866,
+   "hf_on_asset_psnr": 58.334153802232535,
+   "hf_on_asset_cos_min": 0.9999983310699463,
+   "total_psnr": 57.88823142947433,
+   "total_cos_min": 0.9999980330467224
+  },
+  {
+   "layer": 1,
+   "input_psnr": 57.88823142947433,
+   "input_cos_min": 0.9999980330467224,
+   "hf_on_asset_psnr": 58.352182731180946,
+   "hf_on_asset_cos_min": 0.9999977350234985,
+   "total_psnr": 55.3398406660822,
+   "total_cos_min": 0.9999936819076538
+  },
+  {
+   "layer": 5,
+   "input_psnr": 50.1052685140411,
+   "input_cos_min": 0.9999757409095764,
+   "hf_on_asset_psnr": 57.81419835755617,
+   "hf_on_asset_cos_min": 0.9999966621398926,
+   "total_psnr": 49.74326066583543,
+   "total_cos_min": 0.999963641166687
+  },
+  {
+   "layer": 10,
+   "input_psnr": 47.16610633063506,
+   "input_cos_min": 0.9999628067016602,
+   "hf_on_asset_psnr": 58.387712495332245,
+   "hf_on_asset_cos_min": 0.9999973177909851,
+   "total_psnr": 45.11388066329782,
+   "total_cos_min": 0.999607503414154
+  },
+  {
+   "layer": 11,
+   "input_psnr": 45.11388066329782,
+   "input_cos_min": 0.999607503414154,
+   "hf_on_asset_psnr": 57.230540252341015,
+   "hf_on_asset_cos_min": 0.9999783635139465,
+   "total_psnr": 41.39807422662912,
+   "total_cos_min": 0.9956567287445068
+  },
+  {
+   "layer": 12,
+   "input_psnr": 41.39807422662912,
+   "input_cos_min": 0.9956567287445068,
+   "hf_on_asset_psnr": 57.453005908673525,
+   "hf_on_asset_cos_min": 0.9999945163726807,
+   "total_psnr": 36.240874360080106,
+   "total_cos_min": 0.9703992605209351
+  },
+  {
+   "layer": 13,
+   "input_psnr": 36.240874360080106,
+   "input_cos_min": 0.9703992605209351,
+   "hf_on_asset_psnr": 58.036564654082746,
+   "hf_on_asset_cos_min": 0.9999982714653015,
+   "total_psnr": 36.63385253043999,
+   "total_cos_min": 0.9759261608123779
+  },
+  {
+   "layer": 18,
+   "input_psnr": 35.66856545550904,
+   "input_cos_min": 0.964624285697937,
+   "hf_on_asset_psnr": 58.31225627588197,
+   "hf_on_asset_cos_min": 0.9999983906745911,
+   "total_psnr": 33.65500478690539,
+   "total_cos_min": 0.961452305316925
+  },
+  {
+   "layer": 23,
+   "input_psnr": 34.51282236930996,
+   "input_cos_min": 0.9739446043968201,
+   "hf_on_asset_psnr": 55.7611937609889,
+   "hf_on_asset_cos_min": 0.9999964833259583,
+   "total_psnr": 32.95783332814225,
+   "total_cos_min": 0.9693202376365662
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+{
+  "date": "2026-11-11",
+  "task": "#19 full FP16 asset build",
+  "status": "ok",
+  "environment": {
+    "torch": "2.9.0",
+    "seq": 16,
+    "layers": 2,
+    "block_size": 16,
+    "gelu": "reauthored",
+    "mask_mode": "additive_f16",
+    "weights": "bge_m3_hf_fp16",
+    "weights_file": "research-evidence/bge-m3-2026-11-11/asset-build/selftest/pytorch_model.bin",
+    "distinct_layer_weights": true
+  },
+  "config": {
+    "architectures": [
+      "XLMRobertaModel"
+    ],
+    "hidden_size": 64,
+    "num_hidden_layers": 2,
+    "num_attention_heads": 4,
+    "intermediate_size": 128,
+    "max_position_embeddings": 40,
+    "layer_norm_eps": 1e-05,
+    "vocab_size": 100,
+    "type_vocab_size": 1,
+    "pad_token_id": 1,
+    "hidden_act": "gelu",
+    "model_type": "xlm-roberta"
+  },
+  "graphs": {
+    "embed": {
+      "nodes": 27,
+      "max_rank": 4,
+      "dtypes": {
+        "torch.int8": 1,
+        "torch.float16": 23,
+        "torch.int32": 2
+      },
+      "forbidden_ops": {},
+      "unfused_liveness_peak_mb": 0.0,
+      "raw_export_nodes": 28,
+      "rss_mb_after": 344.4375
+    },
+    "mask": {
+      "nodes": 11,
+      "max_rank": 4,
+      "dtypes": {
+        "torch.float16": 7,
+        "torch.int32": 1
+      },
+      "forbidden_ops": {},
+      "unfused_liveness_peak_mb": 0.0,
+      "raw_export_nodes": 12,
+      "rss_mb_after": 348.34375
+    },
+    "layer": {
+      "nodes": 276,
+      "max_rank": 4,
+      "dtypes": {
+        "torch.float16": 276,
+        "torch.int64": 4
+      },
+      "forbidden_ops": {},
+      "unfused_liveness_peak_mb": 0.1,
+      "raw_export_nodes": 248,
+      "rss_mb_after": 356.5
+    },
+    "cls": {
+      "nodes": 12,
+      "max_rank": 4,
+      "dtypes": {
+        "torch.float16": 10
+      },
+      "forbidden_ops": {},
+      "unfused_liveness_peak_mb": 0.0,
+      "raw_export_nodes": 13
+    }
+  },
+  "start_rss_mb": 310.125,
+  "backups": [],
+  "weights": {
+    "checkpoint_file": "research-evidence/bge-m3-2026-11-11/asset-build/selftest/pytorch_model.bin",
+    "checkpoint_bytes": 334012,
+    "checkpoint_sha256": "2b1c3b88ebd7e83a86ef78410121a66bebeac0473ce7966a4cdbe1170ebc8092",
+    "checkpoint_source": "BAAI/bge-M3@5617a9f61b028005a4858fdac845db406aefb181",
+    "inventory": {
+      "prefix": "<none>",
+      "checkpoint_keys": 39,
+      "expected_keys": 37,
+      "missing": [],
+      "unexpected": [],
+      "ignored_unused": [
+        "pooler.dense.weight",
+        "pooler.dense.bias"
+      ],
+      "anchor_shapes": {
+        "embeddings.word_embeddings.weight": [
+          [
+            100,
+            64
+          ],
+          "torch.float32"
+        ],
+        "embeddings.position_embeddings.weight": [
+          [
+            40,
+            64
+          ],
+          "torch.float32"
+        ],
+        "embeddings.token_type_embeddings.weight": [
+          [
+            1,
+            64
+          ],
+          "torch.float32"
+        ],
+        "embeddings.LayerNorm.weight": [
+          [
+            64
+          ],
+          "torch.float32"
+        ],
+        "encoder.layer.0.attention.self.query.weight": [
+          [
+            64,
+            64
+          ],
+          "torch.float32"
+        ],
+        "encoder.layer.1.output.dense.weight": [
+          [
+            64,
+            128
+          ],
+          "torch.float32"
+        ]
+      },
+      "complete": true
+    },
+    "facts": {
+      "token_type_shape": [
+        1,
+        64
+      ],
+      "token_type_abs_max": 0.04926568269729614,
+      "token_type_mean": 0.0020604832097887993,
+      "token_type_std": 0.01960250362753868,
+      "token_type_sha256_fp16": "183a9e8a40e86ca72626457f3326e2c1021df59c9323275c0c18414fecd3124f",
+      "token_type_nonzero": true,
+      "position_shape": [
+        40,
+        64
+      ],
+      "position_pad_row1_all_zero": true,
+      "position_row0_abs_max": 0.03970945626497269,
+      "word_shape": [
+        100,
+        64
+      ],
+      "word_pad_row1_abs_max": 0.05394339933991432
+    },
+    "table": {
+      "file": "word_embeddings_fp16.bin",
+      "path": "research-evidence/bge-m3-2026-11-11/asset-build/selftest/tiny_build/word_embeddings_fp16.bin",
+      "bytes": 12800,
+      "sha256": "04b174557d5a5eb2fdf2aba7250781b2a6251fa73f1528b58edd85b030150ada",
+      "shape": [
+        100,
+        1,
+        64
+      ],
+      "source_shape": [
+        100,
+        64
+      ],
+      "dtype": "float16",
+      "layout": "row-major little-endian, (V,1,D)",
+      "chunk_rows": 16384,
+      "seconds": 0.0
+    },
+    "seconds_load_and_table": 0.01,
+    "per_layer_sha256": {
+      "layer_00": "00d6c71b46378e4178bfc56bbf942c4d1635d15f30139d05a9f92a623bf6f86d",
+      "layer_01": "2452ff42fe8293904291e0c18a5ca3cf25f7206c6591f0b15ec28519cb74aaea"
+    }
+  },
+  "rss_mb_after_table": 312.90625,
+  "embed_weights": {
+    "sha256": "f5a755ab772e2b26dd91eb477e14e8e3d9325a8ffce6149af02a402fc71c4b51",
+    "tensors": 5,
+    "numel": 2690,
+    "token_type_sha256": "d5b6e1e3d707ef1f799012f4d2e8567691df73f926cb9aea8105863e20faef49"
+  },
+  "convert_seconds": 0.2,
+  "save_asset_seconds": 0.03,
+  "asset": "research-evidence/bge-m3-2026-11-11/asset-build/selftest/tiny_build/bge_m3_encoder_fp16.aimodel",
+  "asset_bytes": 177939,
+  "asset_sha256_files": {
+    "main.hash": "7daa164afd12933d4ccab412de30f11338d961596c0931d67587279da40be973",
+    "main.mlirb": "c37ca6128614eb6e0f8968627f50fd841710a6052aa1c8c952e2d93947f73e69",
+    "metadata.json": "71d6cd423c0d045ef78ea14c0b026fa887be49dd71470c0322b5d19568180554"
+  },
+  "asset_storage_types": [
+    [
+      "Float16",
+      69207
+    ],
+    [
+      "UInt32",
+      47
+    ],
+    [
+      "Int32",
+      39
+    ],
+    [
+      "Float32",
+      1
+    ],
+    [
+      "UInt64",
+      1
+    ]
+  ],
+  "inputs": {
+    "embed": {
+      "input_ids": [
+        1,
+        16
+      ],
+      "position_ids": [
+        1,
+        16
+      ],
+      "embedding_table": [
+        100,
+        1,
+        64
+      ]
+    },
+    "layer_NN": {
+      "hidden_states": [
+        1,
+        64,
+        1,
+        16
+      ],
+      "attention_mask": [
+        1,
+        16,
+        1,
+        1
+      ]
+    }
+  },
+  "metadata_custom": {
+    "runtime_query_len": "16",
+    "normalize_embeddings": "true",
+    "context_length": "16",
+    "layers": "2",
+    "token_type": "constant_row_nonzero",
+    "attention_query_mode": "full_8192",
+    "weights": "bge_m3_hf_fp16",
+    "embedding_table_dtype": "float16",
+    "token_type_sha256": "183a9e8a40e86ca72626457f3326e2c1021df59c9323275c0c18414fecd3124f",
+    "hidden_size": "64",
+    "token_type_abs_max": "0.0492656827",
+    "embedding_table": "graph_input",
+    "distinct_layer_weights": "true",
+    "weights_source": "BAAI/bge-M3@5617a9f61b028005a4858fdac845db406aefb181",
+    "dtype": "fp16",
+    "mask_entrypoint": "mask",
+    "word_table_shape": "100x1x64",
+    "word_table_sha256": "04b174557d5a5eb2fdf2aba7250781b2a6251fa73f1528b58edd85b030150ada",
+    "gelu": "reauthored",
+    "mask": "key_only_additive_f16",
+    "graph_granularity": "per_layer",
+    "execution_contract": "single_call_full_context",
+    "word_table_file": "word_embeddings_fp16.bin",
+    "word_table_bytes": "12800",
+    "weights_sha256": "2b1c3b88ebd7e83a86ef78410121a66bebeac0473ce7966a4cdbe1170ebc8092",
+    "mask_input_dtype": "fp16_additive",
+    "attention_key_block_size": "16",
+    "vocab_size": "100"
+  },
+  "per_layer_weights": [
+    {
+      "index": 0,
+      "sha256": "00d6c71b46378e4178bfc56bbf942c4d1635d15f30139d05a9f92a623bf6f86d",
+      "tensors": 16,
+      "numel": 33472
+    },
+    {
+      "index": 1,
+      "sha256": "2452ff42fe8293904291e0c18a5ca3cf25f7206c6591f0b15ec28519cb74aaea",
+      "tensors": 16,
+      "numel": 33472
+    }
+  ],
+  "end_rss_mb": 381.484375,
+  "bundle_manifest": "research-evidence/bge-m3-2026-11-11/asset-build/selftest/tiny_build/bundle_manifest.json",
+  "bundle_manifest_sha256": "834b12a1ad8bb5d4212476508863cee1e174df6809a355cffb59e72894cd0dd7",
+  "total_output_bytes": 193182
+}

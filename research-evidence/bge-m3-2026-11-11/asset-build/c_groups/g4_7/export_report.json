@@ -1,0 +1,11 @@
+{
+ "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/c_groups/g4_7/bge_m3_encoder_fp16.aimodel",
+ "main_sha256": "0280ab487b8ec6485196217fb45726b46fb9513e77e1c3db004d78729ad5120b",
+ "layers": 4,
+ "start": 4,
+ "S": 8192,
+ "block": 256,
+ "layer_nodes": 1098,
+ "layer_liveness_mb": 238.1,
+ "elapsed_s": 10.0
+}

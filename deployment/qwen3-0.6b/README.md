@@ -108,4 +108,4 @@ ctx2048 超时记录见 [server-ctx2048-timeout.log](logs/server-ctx2048-timeout
 
 ## 命令行聊天（实验）
 
-新增 [coreai](coreai) / [coreai_cli.py](coreai_cli.py)，复用现有 `llm-server`，不需要网页。默认 ctx256；支持 `chat`、`run`、`serve`、`status`、`stop`、`list`，日志级别为 `debug/info/warning/error`。用法和限制见 [README-cli.md](README-cli.md)。
+新增 [coreai](coreai)（Swift 源码在 [swift-cli](swift-cli)），复用现有 `llm-server`，不需要网页。采用 Ollama 风格：`run`、`chat`、`build`、`list`、`ps`、`show`、`stop`、`serve`；输入提示为 `You>>> `；模型可用 `qwen3-0.6b` 等短名选择。`coreai build qwen3-embedding-0.6b --ctx 1024` 仍调用 Python 导出器，可构建 FP16 embedding bundle，带实时 debug 和资源面板。日常只需 `./coreai run qwen3-0.6b "你好"`。用法和限制见 [README-cli.md](README-cli.md)。

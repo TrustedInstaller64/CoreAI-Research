@@ -21,6 +21,7 @@
 | [Apple Core AI 总览](Apple-Core-AI-Research.md) | 三个官方开源项目、Core ML/MLX 边界 |
 | [ANE 专项研究](CoreAI-ANE-Feasibility.md) | 调度控制、静态图、CPU 工作与证据方法 |
 | [Bonsai2 / AirLLM / Strata 研究](CoreAI-LLM-Bonsai2-Feasibility.md) | 源码兼容性、容量与 SSD 分层 |
+| [Strata 结合可行性复核（2026-11-10）](CoreAI-Strata-Integration-Feasibility.md) | 固定 commit 504b1433、A–E 方案矩阵、预算边界；静态研究，未运行 Strata |
 | [下载准备记录](downloads/qwen3-0.6b/README.md) | 119 个文件、哈希与约 1.788 GB 预算 |
 | [交接状态快照](deployment/qwen3-0.6b/evidence/handoff-state-2026-11-04.json) | 服务、模型大小与三次手动对话统计 |
 

@@ -1,0 +1,987 @@
+{
+ "spec": "Static validation of BGE-M3 reference vectors + #19 asset metadata",
+ "reference": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ref-impl/results/bge_m3_reference_fp16.json",
+ "reference_sha256": "f73349d4e8db065cc92da02a7e8a67cd353bda1f6e739e5293df45a03f8f9589",
+ "asset_dir": "research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16",
+ "checks": [
+  {
+   "id": "reference.sha256",
+   "status": "PASS",
+   "detail": "f73349d4e8db065cc92da02a7e8a67cd353bda1f6e739e5293df45a03f8f9589"
+  },
+  {
+   "id": "reference.spec.dtype",
+   "status": "PASS",
+   "detail": "fp16"
+  },
+  {
+   "id": "reference.spec.normalize",
+   "status": "PASS",
+   "detail": true
+  },
+  {
+   "id": "reference.spec.pooling",
+   "status": "PASS",
+   "detail": "cls(last_hidden_state[:,0])"
+  },
+  {
+   "id": "reference.sample_ids",
+   "status": "PASS",
+   "detail": [
+    "empty",
+    "en_short",
+    "zh_short",
+    "control_chars",
+    "rare_han",
+    "mixed",
+    "zh_long"
+   ]
+  },
+  {
+   "id": "weights.file_exists",
+   "status": "PASS",
+   "detail": "/Users/TrustedInstaller/Documents/CoreAI/downloads/bge-m3/model/pytorch_model.bin"
+  },
+  {
+   "id": "weights.bytes",
+   "status": "PASS",
+   "detail": [
+    2271145830,
+    2271145830
+   ]
+  },
+  {
+   "id": "weights.sha256",
+   "status": "PASS",
+   "detail": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"
+  },
+  {
+   "id": "model.config_sha256",
+   "status": "PASS",
+   "detail": "26159e7ad065073448460117eb24b7a4572f6f4e78eadff65dc0a11c052449fa"
+  },
+  {
+   "id": "heads.colbert_linear.pt.sha256",
+   "status": "PASS",
+   "detail": "19bfbae397c2b7524158c919d0e9b19393c5639d098f0a66932c91ed8f5f9abb"
+  },
+  {
+   "id": "heads.sparse_linear.pt.sha256",
+   "status": "PASS",
+   "detail": "45c93804d2142b8f6d7ec6914ae23a1eee9c6a1d27d83d908a20d2afb3595ad9"
+  },
+  {
+   "id": "tokenizer.tokenizer.json.sha256",
+   "status": "PASS",
+   "detail": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+  },
+  {
+   "id": "tokenizer.tokenizer_config.json.sha256",
+   "status": "PASS",
+   "detail": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4"
+  },
+  {
+   "id": "tokenizer.special_tokens_map.json.sha256",
+   "status": "PASS",
+   "detail": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+  },
+  {
+   "id": "bundle_tokenizer.tokenizer.json.sha256",
+   "status": "PASS",
+   "detail": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+  },
+  {
+   "id": "bundle_tokenizer.tokenizer_config.json.sha256",
+   "status": "PASS",
+   "detail": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4"
+  },
+  {
+   "id": "bundle_tokenizer.special_tokens_map.json.sha256",
+   "status": "PASS",
+   "detail": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+  },
+  {
+   "id": "asset.metadata_exists",
+   "status": "PASS",
+   "detail": "research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16/metadata.json"
+  },
+  {
+   "id": "asset.metadata_sha256",
+   "status": "PASS",
+   "detail": "6671dc985e8d4be2b162350faecf392263a5bae95163291810286bdcc315cb0e"
+  },
+  {
+   "id": "asset.mask_entrypoint_input_dtype",
+   "status": "PASS",
+   "detail": "int32"
+  },
+  {
+   "id": "asset.layer_mask_input_dtype",
+   "status": "PASS",
+   "detail": "fp16_additive"
+  },
+  {
+   "id": "asset.weights_sha256",
+   "status": "PASS",
+   "detail": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"
+  },
+  {
+   "id": "asset.token_type_preserved",
+   "status": "PASS",
+   "detail": {
+    "asset": {
+     "sha256_fp16": "4f32d9dddd93ef85a6bc37db9451bf44d04cde8d3e33ccf097544c40fa01cbd7",
+     "abs_max": 0.1995849609375,
+     "folded_to_zero": false
+    },
+    "reference_abs_max": 0.1995849609375
+   }
+  },
+  {
+   "id": "asset.entrypoints",
+   "status": "PASS",
+   "detail": [
+    "layer_NN",
+    "mask"
+   ]
+  },
+  {
+   "id": "asset.no_sparse_colbert_graph",
+   "status": "PASS",
+   "detail": "asset only exposes embed/layer_NN/cls; sparse/ColBERT must be host-side or future entrypoints"
+  },
+  {
+   "id": "asset.word_table.bytes",
+   "status": "PASS",
+   "detail": 512004096
+  },
+  {
+   "id": "asset.word_table.shape",
+   "status": "PASS",
+   "detail": [
+    250002,
+    1,
+    1024
+   ]
+  },
+  {
+   "id": "asset.word_table.dtype",
+   "status": "PASS",
+   "detail": "float16"
+  },
+  {
+   "id": "asset.layers",
+   "status": "PASS",
+   "detail": 24
+  },
+  {
+   "id": "asset.per_layer_distinct",
+   "status": "PASS",
+   "detail": {
+    "count": 24,
+    "unique": 24
+   }
+  },
+  {
+   "id": "asset.roles.keys",
+   "status": "PASS",
+   "detail": [
+    "cls",
+    "embed",
+    "layers"
+   ]
+  },
+  {
+   "id": "asset.roles.embed_exists",
+   "status": "PASS",
+   "detail": "research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16/assets/prepost.aimodel"
+  },
+  {
+   "id": "asset.roles.embed_main_sha256",
+   "status": "PASS",
+   "detail": "076960b03ee4317b068d09daf5a9ab202d1c26a7696d13facc1dbe1a073e1490"
+  },
+  {
+   "id": "asset.roles.layers_exists",
+   "status": "PASS",
+   "detail": "research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16/assets/layers.aimodel"
+  },
+  {
+   "id": "asset.roles.layers_main_sha256",
+   "status": "PASS",
+   "detail": "ba55af2cabdfd31010ae22c17d1354fc94c473ff0c8e143798f9893eb9a23e56"
+  },
+  {
+   "id": "asset.roles.cls_exists",
+   "status": "PASS",
+   "detail": "research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16/assets/prepost.aimodel"
+  },
+  {
+   "id": "asset.roles.cls_main_sha256",
+   "status": "PASS",
+   "detail": "076960b03ee4317b068d09daf5a9ab202d1c26a7696d13facc1dbe1a073e1490"
+  },
+  {
+   "id": "asset.table_exists",
+   "status": "PASS",
+   "detail": "research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16/word_embeddings_fp16.bin"
+  },
+  {
+   "id": "asset.manifest_sha256",
+   "status": "PASS",
+   "detail": "4cdaeb59d0404fc9cc1b79899152261c8282eae3db555ed0a7855b098a616941"
+  },
+  {
+   "id": "asset.manifest_files",
+   "status": "PASS",
+   "detail": "11 files ok"
+  },
+  {
+   "id": "asset.manifest_total_bytes",
+   "status": "PASS",
+   "detail": [
+    1158115895,
+    1158115895
+   ]
+  },
+  {
+   "id": "tokenizer.fast",
+   "status": "PASS",
+   "detail": "XLMRobertaTokenizer"
+  },
+  {
+   "id": "empty.ids",
+   "status": "PASS",
+   "detail": {
+    "stored_len": 2,
+    "reencoded_len": 2
+   }
+  },
+  {
+   "id": "empty.mask",
+   "status": "PASS",
+   "detail": {
+    "valid": 2
+   }
+  },
+  {
+   "id": "empty.position_ids",
+   "status": "PASS",
+   "detail": "cumsum(ids!=1)*mask+1"
+  },
+  {
+   "id": "empty.valid_tokens",
+   "status": "PASS",
+   "detail": 2
+  },
+  {
+   "id": "empty.special_layout",
+   "status": "PASS",
+   "detail": {
+    "first": 0,
+    "last_valid": 2
+   }
+  },
+  {
+   "id": "empty.position_boundary",
+   "status": "PASS",
+   "detail": {
+    "max": 3,
+    "valid": 2
+   }
+  },
+  {
+   "id": "empty.dense.shape",
+   "status": "PASS",
+   "detail": [
+    1024
+   ]
+  },
+  {
+   "id": "empty.dense.unit_norm",
+   "status": "PASS",
+   "detail": 1.000311
+  },
+  {
+   "id": "empty.dense.finite",
+   "status": "PASS",
+   "detail": true
+  },
+  {
+   "id": "empty.colbert.rows",
+   "status": "PASS",
+   "detail": {
+    "shape": [
+     1,
+     1024
+    ],
+    "valid_rows": 1
+   }
+  },
+  {
+   "id": "empty.colbert.valid_unit_norm",
+   "status": "PASS",
+   "detail": {
+    "min": 1.0002775192260742,
+    "max": 1.0002775192260742
+   }
+  },
+  {
+   "id": "empty.colbert.finite",
+   "status": "PASS",
+   "detail": true
+  },
+  {
+   "id": "empty.sparse.keys_are_ids",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "empty.sparse.specials_excluded",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "empty.sparse.positive_only",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "empty.sparse.ids_in_vocab",
+   "status": "PASS",
+   "detail": 0
+  },
+  {
+   "id": "en_short.ids",
+   "status": "PASS",
+   "detail": {
+    "stored_len": 4,
+    "reencoded_len": 4
+   }
+  },
+  {
+   "id": "en_short.mask",
+   "status": "PASS",
+   "detail": {
+    "valid": 4
+   }
+  },
+  {
+   "id": "en_short.position_ids",
+   "status": "PASS",
+   "detail": "cumsum(ids!=1)*mask+1"
+  },
+  {
+   "id": "en_short.valid_tokens",
+   "status": "PASS",
+   "detail": 4
+  },
+  {
+   "id": "en_short.special_layout",
+   "status": "PASS",
+   "detail": {
+    "first": 0,
+    "last_valid": 2
+   }
+  },
+  {
+   "id": "en_short.position_boundary",
+   "status": "PASS",
+   "detail": {
+    "max": 5,
+    "valid": 4
+   }
+  },
+  {
+   "id": "en_short.dense.shape",
+   "status": "PASS",
+   "detail": [
+    1024
+   ]
+  },
+  {
+   "id": "en_short.dense.unit_norm",
+   "status": "PASS",
+   "detail": 0.999781
+  },
+  {
+   "id": "en_short.dense.finite",
+   "status": "PASS",
+   "detail": true
+  },
+  {
+   "id": "en_short.colbert.rows",
+   "status": "PASS",
+   "detail": {
+    "shape": [
+     3,
+     1024
+    ],
+    "valid_rows": 3
+   }
+  },
+  {
+   "id": "en_short.colbert.valid_unit_norm",
+   "status": "PASS",
+   "detail": {
+    "min": 0.9996857643127441,
+    "max": 1.0001364946365356
+   }
+  },
+  {
+   "id": "en_short.colbert.finite",
+   "status": "PASS",
+   "detail": true
+  },
+  {
+   "id": "en_short.sparse.keys_are_ids",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "en_short.sparse.specials_excluded",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "en_short.sparse.positive_only",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "en_short.sparse.ids_in_vocab",
+   "status": "PASS",
+   "detail": 2
+  },
+  {
+   "id": "zh_short.ids",
+   "status": "PASS",
+   "detail": {
+    "stored_len": 32,
+    "reencoded_len": 32
+   }
+  },
+  {
+   "id": "zh_short.mask",
+   "status": "PASS",
+   "detail": {
+    "valid": 6
+   }
+  },
+  {
+   "id": "zh_short.position_ids",
+   "status": "PASS",
+   "detail": "cumsum(ids!=1)*mask+1"
+  },
+  {
+   "id": "zh_short.valid_tokens",
+   "status": "PASS",
+   "detail": 6
+  },
+  {
+   "id": "zh_short.special_layout",
+   "status": "PASS",
+   "detail": {
+    "first": 0,
+    "last_valid": 2
+   }
+  },
+  {
+   "id": "zh_short.position_boundary",
+   "status": "PASS",
+   "detail": {
+    "max": 7,
+    "valid": 6
+   }
+  },
+  {
+   "id": "zh_short.dense.shape",
+   "status": "PASS",
+   "detail": [
+    1024
+   ]
+  },
+  {
+   "id": "zh_short.dense.unit_norm",
+   "status": "PASS",
+   "detail": 0.999918
+  },
+  {
+   "id": "zh_short.dense.finite",
+   "status": "PASS",
+   "detail": true
+  },
+  {
+   "id": "zh_short.colbert.rows",
+   "status": "PASS",
+   "detail": {
+    "shape": [
+     31,
+     1024
+    ],
+    "valid_rows": 5
+   }
+  },
+  {
+   "id": "zh_short.colbert.valid_unit_norm",
+   "status": "PASS",
+   "detail": {
+    "min": 0.9999204277992249,
+    "max": 1.0003209114074707
+   }
+  },
+  {
+   "id": "zh_short.colbert.pad_rows_zero",
+   "status": "PASS",
+   "detail": 0.0
+  },
+  {
+   "id": "zh_short.colbert.finite",
+   "status": "PASS",
+   "detail": true
+  },
+  {
+   "id": "zh_short.sparse.keys_are_ids",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "zh_short.sparse.specials_excluded",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "zh_short.sparse.positive_only",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "zh_short.sparse.ids_in_vocab",
+   "status": "PASS",
+   "detail": 4
+  },
+  {
+   "id": "control_chars.ids",
+   "status": "PASS",
+   "detail": {
+    "stored_len": 5,
+    "reencoded_len": 5
+   }
+  },
+  {
+   "id": "control_chars.mask",
+   "status": "PASS",
+   "detail": {
+    "valid": 5
+   }
+  },
+  {
+   "id": "control_chars.position_ids",
+   "status": "PASS",
+   "detail": "cumsum(ids!=1)*mask+1"
+  },
+  {
+   "id": "control_chars.valid_tokens",
+   "status": "PASS",
+   "detail": 5
+  },
+  {
+   "id": "control_chars.special_layout",
+   "status": "PASS",
+   "detail": {
+    "first": 0,
+    "last_valid": 2
+   }
+  },
+  {
+   "id": "control_chars.position_boundary",
+   "status": "PASS",
+   "detail": {
+    "max": 6,
+    "valid": 5
+   }
+  },
+  {
+   "id": "control_chars.dense.shape",
+   "status": "PASS",
+   "detail": [
+    1024
+   ]
+  },
+  {
+   "id": "control_chars.dense.unit_norm",
+   "status": "PASS",
+   "detail": 0.999857
+  },
+  {
+   "id": "control_chars.dense.finite",
+   "status": "PASS",
+   "detail": true
+  },
+  {
+   "id": "control_chars.colbert.rows",
+   "status": "PASS",
+   "detail": {
+    "shape": [
+     4,
+     1024
+    ],
+    "valid_rows": 4
+   }
+  },
+  {
+   "id": "control_chars.colbert.valid_unit_norm",
+   "status": "PASS",
+   "detail": {
+    "min": 1.000200867652893,
+    "max": 1.000284194946289
+   }
+  },
+  {
+   "id": "control_chars.colbert.finite",
+   "status": "PASS",
+   "detail": true
+  },
+  {
+   "id": "control_chars.sparse.keys_are_ids",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "control_chars.sparse.specials_excluded",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "control_chars.sparse.positive_only",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "control_chars.sparse.ids_in_vocab",
+   "status": "PASS",
+   "detail": 3
+  },
+  {
+   "id": "rare_han.ids",
+   "status": "PASS",
+   "detail": {
+    "stored_len": 4,
+    "reencoded_len": 4
+   }
+  },
+  {
+   "id": "rare_han.mask",
+   "status": "PASS",
+   "detail": {
+    "valid": 4
+   }
+  },
+  {
+   "id": "rare_han.position_ids",
+   "status": "PASS",
+   "detail": "cumsum(ids!=1)*mask+1"
+  },
+  {
+   "id": "rare_han.valid_tokens",
+   "status": "PASS",
+   "detail": 4
+  },
+  {
+   "id": "rare_han.special_layout",
+   "status": "PASS",
+   "detail": {
+    "first": 0,
+    "last_valid": 2
+   }
+  },
+  {
+   "id": "rare_han.position_boundary",
+   "status": "PASS",
+   "detail": {
+    "max": 5,
+    "valid": 4
+   }
+  },
+  {
+   "id": "rare_han.dense.shape",
+   "status": "PASS",
+   "detail": [
+    1024
+   ]
+  },
+  {
+   "id": "rare_han.dense.unit_norm",
+   "status": "PASS",
+   "detail": 1.00031
+  },
+  {
+   "id": "rare_han.dense.finite",
+   "status": "PASS",
+   "detail": true
+  },
+  {
+   "id": "rare_han.colbert.rows",
+   "status": "PASS",
+   "detail": {
+    "shape": [
+     3,
+     1024
+    ],
+    "valid_rows": 3
+   }
+  },
+  {
+   "id": "rare_han.colbert.valid_unit_norm",
+   "status": "PASS",
+   "detail": {
+    "min": 0.9999016523361206,
+    "max": 1.0001189708709717
+   }
+  },
+  {
+   "id": "rare_han.colbert.finite",
+   "status": "PASS",
+   "detail": true
+  },
+  {
+   "id": "rare_han.sparse.keys_are_ids",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "rare_han.sparse.specials_excluded",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "rare_han.sparse.positive_only",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "rare_han.sparse.ids_in_vocab",
+   "status": "PASS",
+   "detail": 0
+  },
+  {
+   "id": "mixed.ids",
+   "status": "PASS",
+   "detail": {
+    "stored_len": 64,
+    "reencoded_len": 64
+   }
+  },
+  {
+   "id": "mixed.mask",
+   "status": "PASS",
+   "detail": {
+    "valid": 33
+   }
+  },
+  {
+   "id": "mixed.position_ids",
+   "status": "PASS",
+   "detail": "cumsum(ids!=1)*mask+1"
+  },
+  {
+   "id": "mixed.valid_tokens",
+   "status": "PASS",
+   "detail": 33
+  },
+  {
+   "id": "mixed.special_layout",
+   "status": "PASS",
+   "detail": {
+    "first": 0,
+    "last_valid": 2
+   }
+  },
+  {
+   "id": "mixed.position_boundary",
+   "status": "PASS",
+   "detail": {
+    "max": 34,
+    "valid": 33
+   }
+  },
+  {
+   "id": "mixed.dense.shape",
+   "status": "PASS",
+   "detail": [
+    1024
+   ]
+  },
+  {
+   "id": "mixed.dense.unit_norm",
+   "status": "PASS",
+   "detail": 0.99981
+  },
+  {
+   "id": "mixed.dense.finite",
+   "status": "PASS",
+   "detail": true
+  },
+  {
+   "id": "mixed.colbert.rows",
+   "status": "PASS",
+   "detail": {
+    "shape": [
+     63,
+     1024
+    ],
+    "valid_rows": 32
+   }
+  },
+  {
+   "id": "mixed.colbert.valid_unit_norm",
+   "status": "PASS",
+   "detail": {
+    "min": 0.9997105598449707,
+    "max": 1.0002460479736328
+   }
+  },
+  {
+   "id": "mixed.colbert.pad_rows_zero",
+   "status": "PASS",
+   "detail": 0.0
+  },
+  {
+   "id": "mixed.colbert.finite",
+   "status": "PASS",
+   "detail": true
+  },
+  {
+   "id": "mixed.sparse.keys_are_ids",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "mixed.sparse.specials_excluded",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "mixed.sparse.positive_only",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "mixed.sparse.ids_in_vocab",
+   "status": "PASS",
+   "detail": 29
+  },
+  {
+   "id": "zh_long.ids",
+   "status": "PASS",
+   "detail": {
+    "stored_len": 512,
+    "reencoded_len": 512
+   }
+  },
+  {
+   "id": "zh_long.mask",
+   "status": "PASS",
+   "detail": {
+    "valid": 512
+   }
+  },
+  {
+   "id": "zh_long.position_ids",
+   "status": "PASS",
+   "detail": "cumsum(ids!=1)*mask+1"
+  },
+  {
+   "id": "zh_long.valid_tokens",
+   "status": "PASS",
+   "detail": 512
+  },
+  {
+   "id": "zh_long.special_layout",
+   "status": "PASS",
+   "detail": {
+    "first": 0,
+    "last_valid": 2
+   }
+  },
+  {
+   "id": "zh_long.position_boundary",
+   "status": "PASS",
+   "detail": {
+    "max": 513,
+    "valid": 512
+   }
+  },
+  {
+   "id": "zh_long.dense.shape",
+   "status": "PASS",
+   "detail": [
+    1024
+   ]
+  },
+  {
+   "id": "zh_long.dense.unit_norm",
+   "status": "PASS",
+   "detail": 0.999725
+  },
+  {
+   "id": "zh_long.dense.finite",
+   "status": "PASS",
+   "detail": true
+  },
+  {
+   "id": "zh_long.colbert.rows",
+   "status": "PASS",
+   "detail": {
+    "shape": [
+     511,
+     1024
+    ],
+    "valid_rows": 511
+   }
+  },
+  {
+   "id": "zh_long.colbert.valid_unit_norm",
+   "status": "PASS",
+   "detail": {
+    "min": 0.9996774792671204,
+    "max": 1.0003399848937988
+   }
+  },
+  {
+   "id": "zh_long.colbert.finite",
+   "status": "PASS",
+   "detail": true
+  },
+  {
+   "id": "zh_long.sparse.keys_are_ids",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "zh_long.sparse.specials_excluded",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "zh_long.sparse.positive_only",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "zh_long.sparse.ids_in_vocab",
+   "status": "PASS",
+   "detail": 99
+  }
+ ],
+ "summary": {
+  "PASS": 156,
+  "FAIL": 0
+ },
+ "all_pass": true,
+ "not_evaluated_here": [
+  "Core AI dense/sparse/ColBERT numeric parity (requires bare-Terminal model load)",
+  "8192-valid-token numeric parity (no 8192 HF reference generated yet)",
+  "q256 retrieval-chunk parity (application-level lane; see RUNBOOK.md)"
+ ]
+}

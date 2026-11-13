@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-11",
+  "task": "#35 layers-only bundle",
+  "bundle": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16_bidi_tiled_layers24_verify",
+  "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16_bidi_tiled_layers24_verify/bge_m3_encoder_fp16.aimodel",
+  "asset_main_sha256": "ba55af2cabdfd31010ae22c17d1354fc94c473ff0c8e143798f9893eb9a23e56",
+  "asset_main_bytes": 612211650,
+  "main_hash_hex": "ba55af2cabdfd31010ae22c17d1354fc94c473ff0c8e143798f9893eb9a23e56",
+  "main_hash_matches_main_mlirb": true,
+  "asset_metadata_sha256": "939935398509cbe91cb56196cc94d2bc21ecdfa2608549f5c2eb80e449abce4f",
+  "sidecar_metadata_sha256": "e01f8f50232780b100e5a5c4074bdb756d495b0f89e733e1a7f884de0d024dc5",
+  "word_table": {
+    "present": true,
+    "bytes": 512004096,
+    "sha256": "5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f"
+  },
+  "tokenizer": {
+    "present": false,
+    "expected_files": [
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "special_tokens_map.json"
+    ],
+    "note": "not packaged in this role bundle; available in full_build_hf_fp16/tokenizer"
+  },
+  "entrypoints": {
+    "mask": [
+      "attention_mask"
+    ],
+    "layer_NN": [
+      "hidden_states",
+      "attention_mask"
+    ]
+  },
+  "function_count": 25,
+  "cold_summary": {
+    "context_open_s": 635.304,
+    "rss_mb": [
+      51.828125,
+      2271.953125
+    ],
+    "all_functions_load": true,
+    "stderr_markers": {
+      "f32_io_warnings": 3,
+      "topological_sort": 0,
+      "anecompile_failed_blocks": 0
+    },
+    "manifest": [
+      {
+        "any_ane_region": true,
+        "fully_placed_on_ane": true,
+        "no_gpu_activity": true
+      }
+    ]
+  },
+  "manifest_sha256": "98cadc13a1d19e4613da6edc4803e3926b119712c1db77a33553afcb3b2cad5f",
+  "manifest_files": 12,
+  "manifest_total_bytes": 1124272397,
+  "manifest_ok": true,
+  "checks": {
+    "main_sha_is_ba55af2c": true,
+    "main_hash_matches": true,
+    "word_table_sha_5b33515c": true,
+    "entrypoints_layers_only": true,
+    "manifest_ok": true,
+    "tokenizer_present": false
+  }
+}

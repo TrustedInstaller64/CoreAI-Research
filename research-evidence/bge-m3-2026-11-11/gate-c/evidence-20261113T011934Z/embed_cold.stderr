@@ -1,0 +1,21 @@
+正在加载 bge_m3_encoder_fp16（ANE）...
+note: 首次 infer 含 embed/cls/24 层串行加载（约 30 s/层，未实测总计）；cold load 不等于推理延迟
+The operation couldn’t be completed. (Foundation._GenericObjCError error 0.)
+      489.66 real         2.02 user         0.63 sys
+          1317224448  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               28889  page reclaims
+               77365  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1344  voluntary context switches
+               11717  involuntary context switches
+         22375952987  instructions retired
+          8376175234  cycles elapsed
+           425559504  peak memory footprint

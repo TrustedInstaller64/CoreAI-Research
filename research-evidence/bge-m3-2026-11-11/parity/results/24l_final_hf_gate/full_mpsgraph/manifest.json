@@ -1,0 +1,38 @@
+{
+ "spec": "Q-B asset-level parity dump (Python Core AI runtime; NOT Swift CLI)",
+ "compute": "ANE (AIModelAsset.executable; no residency claim)",
+ "padded_length": 8192,
+ "hidden_size": 1024,
+ "bundle": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16_bidi_tiled",
+ "embedding_table": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16_bidi_tiled/word_embeddings_fp16.bin",
+ "reference": "results/24l_final_hf_gate/ref_zh_long.json",
+ "hidden_layout": "row-major float16 little-endian, shape (1,1024,1,8192)",
+ "dense_layout": "float16 little-endian, shape (1024)",
+ "mask_mode": "mask entrypoint",
+ "tokenizer_all_match": true,
+ "evidence_boundary": "asset-level; sparse/ColBERT host CPU heads (hybrid); preferred compute unit is not residency evidence",
+ "samples": [
+  {
+   "id": "zh_long",
+   "kind": "reference",
+   "valid_tokens": 512,
+   "max_length": 512,
+   "token_count": 512,
+   "truncated": false,
+   "position_max": 513,
+   "dense_file": "dense_zh_long.f16",
+   "hidden_file": "hidden_zh_long.f16",
+   "dense_shape": [
+    1024
+   ],
+   "hidden_shape": [
+    1,
+    1024,
+    1,
+    8192
+   ],
+   "dense_norm": 0.9998719692230225,
+   "infer_seconds": 19.790640115737915
+  }
+ ]
+}

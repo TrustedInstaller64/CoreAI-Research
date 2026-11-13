@@ -1,0 +1,54 @@
+{
+  "checkpoint": "downloads/bge-m3/model/pytorch_model.bin",
+  "prefix": "",
+  "cases": {
+    "layers1_fp32": {
+      "all": {
+        "psnr_db": 134.1398140971965,
+        "max_abs": 6.67572021484375e-06,
+        "cosine": 1.0
+      },
+      "valid": {
+        "psnr_db": 134.1189895095075,
+        "max_abs": 6.67572021484375e-06,
+        "cosine": 1.0
+      }
+    },
+    "layers1_fp16": {
+      "all": {
+        "psnr_db": 69.43724079331257,
+        "max_abs": 0.015625,
+        "cosine": 1.0
+      },
+      "valid": {
+        "psnr_db": 69.48305979882798,
+        "max_abs": 0.015625,
+        "cosine": 1.0
+      }
+    },
+    "layers4_fp32": {
+      "all": {
+        "psnr_db": 127.97531438862211,
+        "max_abs": 1.1444091796875e-05,
+        "cosine": 1.0
+      },
+      "valid": {
+        "psnr_db": 127.97969827769349,
+        "max_abs": 1.1444091796875e-05,
+        "cosine": 1.0
+      }
+    },
+    "layers4_fp16": {
+      "all": {
+        "psnr_db": 62.829088457856656,
+        "max_abs": 0.046875,
+        "cosine": 0.9999990463256836
+      },
+      "valid": {
+        "psnr_db": 62.82151009230666,
+        "max_abs": 0.03125,
+        "cosine": 0.9999990463256836
+      }
+    }
+  }
+}

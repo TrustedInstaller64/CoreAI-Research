@@ -1,0 +1,45 @@
+{
+  "generated_at_unix": 1794399810,
+  "task": "#19",
+  "weights_label": "bge_m3_hf_fp16",
+  "weights_source": {
+    "file": "downloads/bge-m3/model/pytorch_model.bin",
+    "bytes": 2271145830,
+    "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+    "repository": "BAAI/bge-M3@5617a9f61b028005a4858fdac845db406aefb181"
+  },
+  "files": [
+    {
+      "path": "bge_m3_encoder_fp16.aimodel/main.hash",
+      "bytes": 32,
+      "sha256": "44665832b4b68c29e035bb3b1dd9d7795ebfcb66be480906eb0256b0c5656a46"
+    },
+    {
+      "path": "bge_m3_encoder_fp16.aimodel/main.mlirb",
+      "bytes": 16791088,
+      "sha256": "c6b0982b95ef21a3558cf88a4d2235a4131e59c87cb6356705b613384f820026"
+    },
+    {
+      "path": "bge_m3_encoder_fp16.aimodel/metadata.json",
+      "bytes": 1592,
+      "sha256": "1a4f40e4f23fbc7b9ec48aba9d0d1c5992ac39c9f8b807eed8508ed0aa3cb692"
+    },
+    {
+      "path": "build_embed.log",
+      "bytes": 833,
+      "sha256": "b334a96b7ef5a51013c44ee5fecfe24d960a0d77ea71eab3f579b582b7522e4b"
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 2266,
+      "sha256": "bbbfbbc1b8d0499668b9c02a51c6ea7ce5755c7b6a8687174b0fda37b88b5e2e"
+    },
+    {
+      "path": "word_embeddings_fp16.bin",
+      "bytes": 512004096,
+      "sha256": "5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f"
+    }
+  ],
+  "total_output_bytes": 528799907,
+  "usable_asset": true
+}

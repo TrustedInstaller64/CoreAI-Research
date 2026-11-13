@@ -1,0 +1,112 @@
+{
+  "checkpoint": "/Users/TrustedInstaller/Documents/CoreAI/downloads/bge-m3/model/pytorch_model.bin",
+  "prefix": "",
+  "block": 256,
+  "cases": [
+    {
+      "dtype": "float32",
+      "layers": 1,
+      "seq": 1024,
+      "valid": 896,
+      "all": {
+        "psnr_db": 62.87946539199572,
+        "max_abs": 0.01779460906982422,
+        "mean_abs": 0.0005406153504736722,
+        "cosine": 0.9999997019767761
+      },
+      "valid_rows": {
+        "psnr_db": 62.88209971174393,
+        "max_abs": 0.01779460906982422,
+        "mean_abs": 0.0005402673268690705,
+        "cosine": 0.9999997019767761
+      }
+    },
+    {
+      "dtype": "float16",
+      "layers": 1,
+      "seq": 1024,
+      "valid": 896,
+      "all": {
+        "psnr_db": 59.64033487951995,
+        "max_abs": 0.0390625,
+        "mean_abs": 0.0007369550876319408,
+        "cosine": 0.9999991655349731
+      },
+      "valid_rows": {
+        "psnr_db": 59.622231542436964,
+        "max_abs": 0.0390625,
+        "mean_abs": 0.0007385639473795891,
+        "cosine": 0.9999991655349731
+      }
+    },
+    {
+      "dtype": "float32",
+      "layers": 4,
+      "seq": 1024,
+      "valid": 896,
+      "all": {
+        "psnr_db": 58.1837954023285,
+        "max_abs": 0.013090133666992188,
+        "mean_abs": 0.0009625548264011741,
+        "cosine": 0.9999990463256836
+      },
+      "valid_rows": {
+        "psnr_db": 58.18063307185018,
+        "max_abs": 0.013090133666992188,
+        "mean_abs": 0.0009625796228647232,
+        "cosine": 0.9999991059303284
+      }
+    },
+    {
+      "dtype": "float16",
+      "layers": 4,
+      "seq": 1024,
+      "valid": 896,
+      "all": {
+        "psnr_db": 55.87636500374688,
+        "max_abs": 0.046875,
+        "mean_abs": 0.0011930116452276707,
+        "cosine": 0.9999982118606567
+      },
+      "valid_rows": {
+        "psnr_db": 55.88453212233148,
+        "max_abs": 0.046875,
+        "mean_abs": 0.001192379160784185,
+        "cosine": 0.9999982714653015
+      }
+    }
+  ],
+  "export": {
+    "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/layer00_vec_b256_s8192.aimodel",
+    "main_sha256": "c6b3198302714adc86f6b05d48c38e35ba4afc779b21f41dca5bb7e54c825b22",
+    "nodes": 1098,
+    "max_rank": 4,
+    "view_like_ops": 488,
+    "liveness_mb": 238.1,
+    "residual_named_ops": {},
+    "ops_top": {
+      "view": 196,
+      "expand": 128,
+      "mul": 107,
+      "add": 103,
+      "slice": 96,
+      "permute": 68,
+      "sub": 66,
+      "bmm": 64,
+      "exp": 64,
+      "max": 32,
+      "<built-in function getitem>": 32,
+      "maximum": 32,
+      "sum": 32,
+      "div": 32,
+      "convolution": 6,
+      "mean": 4,
+      "full": 3,
+      "clone": 3,
+      "rsqrt": 2,
+      "_assert_tensor_metadata": 2,
+      "sigmoid": 1
+    },
+    "asset_mb": 25.27
+  }
+}

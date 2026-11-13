@@ -1,0 +1,112 @@
+{
+ "missing_keys": [],
+ "unexpected_keys": [],
+ "samples": [
+  {
+   "id": "empty",
+   "dense_cosine": 0.9999998807907104,
+   "dense_max_abs": 0.0,
+   "colbert_token_cosine_min": 0.9999997615814209,
+   "colbert_max_abs": 0.0,
+   "colbert_rows": [
+    1,
+    1
+   ],
+   "colbert_pad_rows_zero_both": null,
+   "sparse_shared_keys": 0,
+   "sparse_dot": 0.0,
+   "sparse_key_match": true
+  },
+  {
+   "id": "en_short",
+   "dense_cosine": 0.9999997615814209,
+   "dense_max_abs": 0.0,
+   "colbert_token_cosine_min": 0.9999997615814209,
+   "colbert_max_abs": 0.0,
+   "colbert_rows": [
+    3,
+    3
+   ],
+   "colbert_pad_rows_zero_both": null,
+   "sparse_shared_keys": 2,
+   "sparse_dot": 0.1564229130744934,
+   "sparse_key_match": true
+  },
+  {
+   "id": "zh_short",
+   "dense_cosine": 0.9999997615814209,
+   "dense_max_abs": 0.0,
+   "colbert_token_cosine_min": 0.9999997615814209,
+   "colbert_max_abs": 0.0,
+   "colbert_rows": [
+    31,
+    31
+   ],
+   "colbert_pad_rows_zero_both": true,
+   "sparse_shared_keys": 4,
+   "sparse_dot": 0.1634085476398468,
+   "sparse_key_match": true
+  },
+  {
+   "id": "control_chars",
+   "dense_cosine": 0.9999998211860657,
+   "dense_max_abs": 0.0,
+   "colbert_token_cosine_min": 0.9999996423721313,
+   "colbert_max_abs": 0.0,
+   "colbert_rows": [
+    4,
+    4
+   ],
+   "colbert_pad_rows_zero_both": null,
+   "sparse_shared_keys": 3,
+   "sparse_dot": 0.09038335084915161,
+   "sparse_key_match": true
+  },
+  {
+   "id": "rare_han",
+   "dense_cosine": 1.0,
+   "dense_max_abs": 0.0,
+   "colbert_token_cosine_min": 0.9999997615814209,
+   "colbert_max_abs": 0.0,
+   "colbert_rows": [
+    3,
+    3
+   ],
+   "colbert_pad_rows_zero_both": null,
+   "sparse_shared_keys": 0,
+   "sparse_dot": 0.0,
+   "sparse_key_match": true
+  },
+  {
+   "id": "mixed",
+   "dense_cosine": 0.9999996423721313,
+   "dense_max_abs": 0.0,
+   "colbert_token_cosine_min": 0.9999995827674866,
+   "colbert_max_abs": 0.0,
+   "colbert_rows": [
+    63,
+    63
+   ],
+   "colbert_pad_rows_zero_both": true,
+   "sparse_shared_keys": 29,
+   "sparse_dot": 0.8578312154859304,
+   "sparse_key_match": true
+  },
+  {
+   "id": "zh_long",
+   "dense_cosine": 1.0,
+   "dense_max_abs": 0.0,
+   "colbert_token_cosine_min": 0.9999995827674866,
+   "colbert_max_abs": 0.0,
+   "colbert_rows": [
+    511,
+    511
+   ],
+   "colbert_pad_rows_zero_both": null,
+   "sparse_shared_keys": 99,
+   "sparse_dot": 1.7819072942365892,
+   "sparse_key_match": true
+  }
+ ],
+ "all_pass": true
+}

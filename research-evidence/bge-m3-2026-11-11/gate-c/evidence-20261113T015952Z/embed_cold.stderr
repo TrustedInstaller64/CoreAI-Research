@@ -1,0 +1,22 @@
+正在加载 bge_m3_encoder_fp16（ANE）...
+note: 首次 infer 含 embed/cls/24 层串行加载（约 30 s/层，未实测总计）；cold load 不等于推理延迟
+tokens=14 truncated=0 padded=8192 dim=1024 layers=24 normalized=1 load=0.0s infer=15.23s compute=ANE
+weights=bge_m3_hf_fp16
+       15.77 real         2.14 user         0.48 sys
+          2062450688  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              129658  page reclaims
+               42293  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2043  voluntary context switches
+                2807  involuntary context switches
+         24353734167  instructions retired
+          8252410255  cycles elapsed
+           956139416  peak memory footprint

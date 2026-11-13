@@ -1,0 +1,12 @@
+date_utc=20261113T011934Z
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+arm64
+17179869184
+vm.swapusage: total = 2048.00M  used = 784.62M  free = 1263.38M  (encrypted)
+/dev/disk3s5   460Gi   421Gi    12Gi    98%    2.6M  122M    2%   /System/Volumes/Data
+fd4f6ebd6f3e2c58d2f532acb2fab669cfe45769a34eb0b74e85a39c74191bec  /Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/swift-cli/.build/out/out/Products/Release/coreai
+release_mtime=Nov 12 00:25:44 2026 release_bytes=11620968
+8fb081fbda5d7b6e170c611fcfa9df612faedf6bd2b25449fa4dfed60501b0c1  /Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16/metadata.json
+c951970e965b61e33d562b9657f1d7433e9cacb7f4dc6da687ea647b80d8855a  /Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16/bundle_manifest.json

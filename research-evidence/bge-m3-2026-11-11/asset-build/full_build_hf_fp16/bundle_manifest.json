@@ -1,0 +1,110 @@
+{
+  "generated_at_unix": 1794393563,
+  "task": "#19",
+  "weights_label": "bge_m3_hf_fp16",
+  "weights_source": {
+    "file": "downloads/bge-m3/model/pytorch_model.bin",
+    "bytes": 2271145830,
+    "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+    "repository": "BAAI/bge-M3@5617a9f61b028005a4858fdac845db406aefb181"
+  },
+  "files": [
+    {
+      "path": "bge_m3_encoder_fp16.aimodel/main.hash",
+      "bytes": 32,
+      "sha256": "2e8007150e9db688478a91e8c3b3c5a416d2f97ac1d4636990783975d614ac4e"
+    },
+    {
+      "path": "bge_m3_encoder_fp16.aimodel/main.mlirb",
+      "bytes": 629754162,
+      "sha256": "eeb08e9ee406d0b0f68b8ea7c2214f74f6d9ef1dd18a04f5071812e238574c48"
+    },
+    {
+      "path": "bge_m3_encoder_fp16.aimodel/metadata.json",
+      "bytes": 1593,
+      "sha256": "d3b6687d7d3dddfd0996709521bee92eabd44caa68534a621b15b63f19a5138e"
+    },
+    {
+      "path": "build_hf.log",
+      "bytes": 14816,
+      "sha256": "ab0d23f69f05eaa3e4c44b092c0c9d9d42bc4ad96fdeaf88b0746115d8ca2e28"
+    },
+    {
+      "path": "logs/ane_log_layer00.log",
+      "bytes": 147,
+      "sha256": "d9dd95d4949d222dfdc9338a89942b44c0b3ea8a0b03a5b0d80c11ef718530a1"
+    },
+    {
+      "path": "logs/log_stream.pid",
+      "bytes": 6,
+      "sha256": "f2ab3203b3d1b59b9d4b031f00882e0c3d5585b8b5441b71422e2f6225152cb5"
+    },
+    {
+      "path": "logs/log_stream_layer00.pid",
+      "bytes": 6,
+      "sha256": "462bf4329050f1350b0f969e2efb0f49e72ed0fc31fae55e72aafe3014bef9d8"
+    },
+    {
+      "path": "logs/memory_monitor_layer00.log",
+      "bytes": 775,
+      "sha256": "09b0c1bbbe275219e8892834c38d27dc5f2cd37ff82abae29d364d6e7b5d4801"
+    },
+    {
+      "path": "logs/memory_monitor_specialization.log",
+      "bytes": 11598,
+      "sha256": "5027f540fece06c2c9a90540c86a418bac0fb1a267ddc8c44b2ec2b7db391ca3"
+    },
+    {
+      "path": "logs/specialization.log",
+      "bytes": 55330,
+      "sha256": "70aa4e605801887b45382228b6d051cf30eadf8167e1a41bf11c9cb4ae912c93"
+    },
+    {
+      "path": "logs/specialization_layer00.log",
+      "bytes": 918,
+      "sha256": "e576c47a220f57f26da7272e8afe0d8eeee14bfd82935280375a18d7b4017981"
+    },
+    {
+      "path": "logs/unified_ane.log",
+      "bytes": 33,
+      "sha256": "1ee5ccfa5302817e41e5f8dd94b53112d4565f453703f6bfbdd8c1585f27e6d3"
+    },
+    {
+      "path": "memory_monitor.log",
+      "bytes": 9923,
+      "sha256": "1ece05d738b15db500c91c693c0f26d007d09c3eaf06f4802ac2818684aa4c91"
+    },
+    {
+      "path": "memory_monitor_py.log",
+      "bytes": 10306,
+      "sha256": "9765b2e8978fb51acf6141619d2b63edcbc31323e496ecb5822054ab5927fcf9"
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 5166,
+      "sha256": "852fdb5c8620fc63e08bdf15341e2838a3607212514eec14389141ecbecf07e7"
+    },
+    {
+      "path": "tokenizer/special_tokens_map.json",
+      "bytes": 964,
+      "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+    },
+    {
+      "path": "tokenizer/tokenizer.json",
+      "bytes": 17098108,
+      "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+    },
+    {
+      "path": "tokenizer/tokenizer_config.json",
+      "bytes": 444,
+      "sha256": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4"
+    },
+    {
+      "path": "word_embeddings_fp16.bin",
+      "bytes": 512004096,
+      "sha256": "5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f"
+    }
+  ],
+  "total_output_bytes": 1158968423,
+  "usable_asset": true
+}

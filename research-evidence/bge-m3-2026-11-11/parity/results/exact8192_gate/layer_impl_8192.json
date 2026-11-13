@@ -1,0 +1,27 @@
+{
+ "sample": "zh_exact8192",
+ "note": "HF single layer applied to the asset layer input at 8192 real tokens",
+ "rows": [
+  {
+   "layer": 0,
+   "psnr_db": 52.34814357764683,
+   "cos_mean": 0.9999960064888,
+   "cos_min": 0.9999911785125732,
+   "max_abs": 0.078125
+  },
+  {
+   "layer": 11,
+   "psnr_db": 54.24616330134577,
+   "cos_mean": 0.9999977350234985,
+   "cos_min": 0.9999825954437256,
+   "max_abs": 0.0703125
+  },
+  {
+   "layer": 23,
+   "psnr_db": 26.0783049470426,
+   "cos_mean": 0.9981410503387451,
+   "cos_min": 0.9903314709663391,
+   "max_abs": 0.44378662109375
+  }
+ ]
+}

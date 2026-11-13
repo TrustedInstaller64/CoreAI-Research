@@ -1,0 +1,97 @@
+{
+  "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/probe/assets/norms_s256_const_eps1e-05.aimodel",
+  "device": "Apple M1 / macOS 27.0.1",
+  "runtime": "OS Core AI runtime (USE_OS_COREAI=1), preferred Neural Engine",
+  "eps": 1e-05,
+  "eps_fp16_bits_hex": "0x00a8",
+  "eps_fp16_bits_int": 168,
+  "eps_fp16_float": 1.0013580322265625e-05,
+  "eps_fp16_subnormal": true,
+  "eps_fp32_float": 9.999999747378752e-06,
+  "params_dtype": {
+    "ln.weight": "torch.float16",
+    "ln.bias": "torch.float16"
+  },
+  "cases": [
+    {
+      "target_var": 1.0,
+      "amplitude": 1.0,
+      "actual_channel_var_fp32": 1.0,
+      "runtime_abs_mean": 0.499755859375,
+      "runtime_abs_max": 0.84033203125,
+      "ref_eps1e-5_abs_mean": 0.4999975860118866,
+      "ref_eps0_abs_mean": 0.5000000596046448,
+      "vs_fp32_eps1e-5": {
+        "max_abs_err": 0.0008438229560852051,
+        "rmse": 0.000687386782374233
+      },
+      "vs_fp32_eps0": {
+        "max_abs_err": 0.000849306583404541,
+        "rmse": 0.0006909011281095445
+      },
+      "runtime_has_nan_or_inf": false,
+      "ref_eps1e-5_has_nan_or_inf": false,
+      "ref_eps0_has_nan_or_inf": false
+    },
+    {
+      "target_var": 0.01,
+      "amplitude": 0.1,
+      "actual_channel_var_fp32": 0.00997072458267212,
+      "runtime_abs_mean": 0.498291015625,
+      "runtime_abs_max": 0.83740234375,
+      "ref_eps1e-5_abs_mean": 0.49974963068962097,
+      "ref_eps0_abs_mean": 0.5000000596046448,
+      "vs_fp32_eps1e-5": {
+        "max_abs_err": 0.00323641300201416,
+        "rmse": 0.0023096913937479258
+      },
+      "vs_fp32_eps0": {
+        "max_abs_err": 0.003778994083404541,
+        "rmse": 0.002693897346034646
+      },
+      "runtime_has_nan_or_inf": false,
+      "ref_eps1e-5_has_nan_or_inf": false,
+      "ref_eps0_has_nan_or_inf": false
+    },
+    {
+      "target_var": 0.0001,
+      "amplitude": 0.01,
+      "actual_channel_var_fp32": 9.5367431640625e-05,
+      "runtime_abs_mean": 0.475830078125,
+      "runtime_abs_max": 0.78857421875,
+      "ref_eps1e-5_abs_mean": 0.47568222880363464,
+      "ref_eps0_abs_mean": 0.5000000596046448,
+      "vs_fp32_eps1e-5": {
+        "max_abs_err": 0.0005331933498382568,
+        "rmse": 0.00041267412598244846
+      },
+      "vs_fp32_eps0": {
+        "max_abs_err": 0.05260711908340454,
+        "rmse": 0.03732103109359741
+      },
+      "runtime_has_nan_or_inf": false,
+      "ref_eps1e-5_has_nan_or_inf": false,
+      "ref_eps0_has_nan_or_inf": false
+    },
+    {
+      "target_var": 1e-06,
+      "amplitude": 0.001,
+      "actual_channel_var_fp32": 9.5367431640625e-07,
+      "runtime_abs_mean": 0.0810546875,
+      "runtime_abs_max": 0.162109375,
+      "ref_eps1e-5_abs_mean": 0.1475333422422409,
+      "ref_eps0_abs_mean": 0.5000000596046448,
+      "vs_fp32_eps1e-5": {
+        "max_abs_err": 0.18176575005054474,
+        "rmse": 0.13308091461658478
+      },
+      "vs_fp32_eps0": {
+        "max_abs_err": 0.8411813378334045,
+        "rmse": 0.5948096513748169
+      },
+      "runtime_has_nan_or_inf": false,
+      "ref_eps1e-5_has_nan_or_inf": false,
+      "ref_eps0_has_nan_or_inf": false
+    }
+  ]
+}

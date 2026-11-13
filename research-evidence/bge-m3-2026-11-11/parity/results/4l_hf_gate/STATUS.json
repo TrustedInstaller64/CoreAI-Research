@@ -1,0 +1,54 @@
+{
+  "status": "PASS (4L HF intermediate gate); exact 8192 UNVERIFIED",
+  "date": "2026-11-11",
+  "scope": "4L ANE intermediate HF gate (zh_long) + final #42 24L attempt record",
+  "asset": "research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16_bidi_tiled_4l_verify",
+  "asset_main_sha256": "74cb65bc6b73b4126056fb391b755de73ccaa920e54bdcdd26dc6770b53c4e2f",
+  "sample": "zh_long",
+  "valid_tokens": 512,
+  "asset_dump": {
+    "wall_seconds": 88.16,
+    "infer_seconds": 2.66,
+    "max_rss_mb": 1285.8,
+    "dense_norm": 1.000524,
+    "nan_or_inf": false,
+    "compute": "ANE (AIModelAsset.executable, preferred; no residency claim)",
+    "files": ["dense_zh_long.f16", "hidden_zh_long.f16", "manifest.json"]
+  },
+  "hf_4l_reference": {
+    "dir": "hf_ref",
+    "ref4l_json": "hf_ref/ref4l.json",
+    "sha256": "7dbd3f61a933766e3b0286799e4409c8405bae9008e051df14447976d11ee936",
+    "hidden": "hf_ref/hidden4l_zh_long.f16",
+    "cls": "hf_ref/cls4l_zh_long.f16",
+    "generated_by": "team-lead via hf_4l_ref.py"
+  },
+  "judge_4l": {
+    "file": "judge_4l.json",
+    "sha256": "a2647120cb067486458b8843ea09cb90594806b4a3465b2875277a2e9b13b844",
+    "summary": {"PASS": 1, "FAIL": 0, "UNVERIFIED": 0},
+    "dense": {"cosine": 0.9999985694885254, "psnr_db": 85.22128287917612, "max_abs": 0.0006369352340698242},
+    "sparse": {"cosine": 0.9999981453317669, "jaccard": 1.0, "score_ratio": 0.9988817908247992},
+    "colbert": {"token_cosine_min": 0.9999797344207764, "psnr_db": 79.89768349668657, "max_abs": 0.0006746482104063034},
+    "exact_parity": "UNVERIFIED (cross-pad)"
+  },
+  "judge_hidden_4l": {
+    "file": "judge_hidden_4l.json",
+    "sha256": "897ad4eb3eb568f253b64f18e48dbdb02332642707e40d04f1e7ddee703f4a63",
+    "hidden_psnr_db": 51.84037884516138,
+    "cosine_mean": 0.9999957084655762,
+    "cosine_min": 0.9999865293502808,
+    "max_abs": 0.046875,
+    "finite": true,
+    "verdict": "PASS (hard gate 50 dB; target 55 dB not reached)"
+  },
+  "invalid_comparison_note": {
+    "file": "judge.json",
+    "reason": "Compared the 4L asset to the shipped 24-layer reference JSON (dense cos 0.221). INVALID BASELINE, not a 4L result."
+  },
+  "reconciliation": "architect-lead reviewed the on-disk evidence and corrected the earlier UNVERIFIED call: 4L intermediate gate is PASS (cross-pad); exact 8192 remains UNVERIFIED. 24L HF is still pending and the 24L resource stop is not a parity result.",
+  "final_42_24l_attempt": {
+    "status": "STOPPED_BY_RESOURCE_GUARD - not a parity result",
+    "evidence": "../24l_final_hf_gate/FAILED_resource_stop.json"
+  }
+}

@@ -1,0 +1,62 @@
+{
+ "manifest_ok": true,
+ "files": [
+  {
+   "path": "assets/layers.aimodel/main.hash",
+   "ok": true,
+   "bytes": 32
+  },
+  {
+   "path": "assets/layers.aimodel/main.mlirb",
+   "ok": true,
+   "bytes": 612211650
+  },
+  {
+   "path": "assets/layers.aimodel/metadata.json",
+   "ok": true,
+   "bytes": 1560
+  },
+  {
+   "path": "assets/prepost.aimodel/main.hash",
+   "ok": true,
+   "bytes": 32
+  },
+  {
+   "path": "assets/prepost.aimodel/main.mlirb",
+   "ok": true,
+   "bytes": 16792160
+  },
+  {
+   "path": "assets/prepost.aimodel/metadata.json",
+   "ok": true,
+   "bytes": 1592
+  },
+  {
+   "path": "metadata.json",
+   "ok": true,
+   "bytes": 5257
+  },
+  {
+   "path": "tokenizer/special_tokens_map.json",
+   "ok": true,
+   "bytes": 964
+  },
+  {
+   "path": "tokenizer/tokenizer.json",
+   "ok": true,
+   "bytes": 17098108
+  },
+  {
+   "path": "tokenizer/tokenizer_config.json",
+   "ok": true,
+   "bytes": 444
+  },
+  {
+   "path": "word_embeddings_fp16.bin",
+   "ok": true,
+   "bytes": 512004096
+  }
+ ],
+ "total_expected": 1158115895,
+ "manifest_sha256": "4cdaeb59d0404fc9cc1b79899152261c8282eae3db555ed0a7855b098a616941"
+}

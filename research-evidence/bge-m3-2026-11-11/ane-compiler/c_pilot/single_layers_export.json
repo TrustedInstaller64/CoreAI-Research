@@ -1,0 +1,172 @@
+{
+ "rows": [
+  {
+   "layer": 0,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer00_vec_b256_s8192.aimodel",
+   "sha256": "7f0ffaa000f25fbd93a1157b0de5107e8b9ba0216df582aa8d9b25d066997f76",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 1,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer01_vec_b256_s8192.aimodel",
+   "sha256": "3a73fc1e2fd394a5817ff57d418d49b2f8fa60dade5aac1f9a218c3f24c05073",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 2,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer02_vec_b256_s8192.aimodel",
+   "sha256": "10ff28038ab524c60c10ecace4bf697b96da3617397a2473fe11f07b1eb1ae61",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 3,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer03_vec_b256_s8192.aimodel",
+   "sha256": "2486ed58c6d15038029f0fb508852b65a6127f19cb5a8c32627952e6c3bf282d",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 4,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer04_vec_b256_s8192.aimodel",
+   "sha256": "24837e007c90dadbec740b12847b7c04577e308793f16eeaea0896ed3c71e3b8",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 5,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer05_vec_b256_s8192.aimodel",
+   "sha256": "34ebfb5369e1bc9ed3a68905b067ae3624eebb8f054b897a9cb680561a9caffe",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 6,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer06_vec_b256_s8192.aimodel",
+   "sha256": "ed26582593be3749a866955104713e8525d897e0c7c5106482c3a7f877175a2e",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 7,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer07_vec_b256_s8192.aimodel",
+   "sha256": "bdcb387975c9d8f27f8e08dd52a392706ca11880361c53ced82a1c9a489a1070",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 8,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer08_vec_b256_s8192.aimodel",
+   "sha256": "4ac4fdfd62dd3e45dcf2f76c356dfd8ee5e7e5e56eb2589e91a81a75f959af48",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 9,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer09_vec_b256_s8192.aimodel",
+   "sha256": "4e311040c8d472bc9c919fe55e8eef8bc9242500e807093df38ea0920e0154bb",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 10,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer10_vec_b256_s8192.aimodel",
+   "sha256": "452e83828cfdca0a02e2084c86148b617b7aac21a01d3f1265c8ad9909521730",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 11,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer11_vec_b256_s8192.aimodel",
+   "sha256": "761787044b6e7365891bc143a4b303009c2e5071c032fe3ca9a3690e500fc0ad",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 12,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer12_vec_b256_s8192.aimodel",
+   "sha256": "a98344954aa7ab9f1754aa5873b4d5899494eb440b9fdd179d3859e1051f47cf",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 13,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer13_vec_b256_s8192.aimodel",
+   "sha256": "20765d274439daf814326a6842d085508ab15c54502fafb43769ac519ac74d97",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 14,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer14_vec_b256_s8192.aimodel",
+   "sha256": "65f3b909f0f38b466aa934cf5d3979b4db8876b0c312bb7acc2e6433e1375782",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 15,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer15_vec_b256_s8192.aimodel",
+   "sha256": "431298221529db18caa6b3f90ccdc4f696505b6b0b5a8966c9f1cb362b55a02f",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 16,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer16_vec_b256_s8192.aimodel",
+   "sha256": "1209e389c4830ec73223d11a20c1e16fc008b92b36a72bded3e1b023b4fa3b43",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 17,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer17_vec_b256_s8192.aimodel",
+   "sha256": "baf0aa5b11c507758db2bf18f32ce6179b7e84c022fd0a6b42c7d2f65132ecbd",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 18,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer18_vec_b256_s8192.aimodel",
+   "sha256": "f0109a69970398b3c4578b9b64206cf18cb098002e554014e15f32bb4becef45",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 19,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer19_vec_b256_s8192.aimodel",
+   "sha256": "c35f7bfe6dce2712f2b82484b390c3ef635827c8e597f340c02327c70bbbd600",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 20,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer20_vec_b256_s8192.aimodel",
+   "sha256": "936ce24eb8871975d94c3420145d518eee0ffdf299046d14b8a29b17a9ed6fd1",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 21,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer21_vec_b256_s8192.aimodel",
+   "sha256": "8d6a95fbdda78b2b3035328e5f0978f36a6b2191ebf85d90bfcf4a59d6358429",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 22,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer22_vec_b256_s8192.aimodel",
+   "sha256": "e067c4047062c1eaca16744a66c1095e217dd0d631f591aa047cde2d62d038f0",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  },
+  {
+   "layer": 23,
+   "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets_exact/layer23_vec_b256_s8192.aimodel",
+   "sha256": "96fec17c072bd7be009c6e514500b3da21f407fe78c948562a974a756f173438",
+   "nodes": 1088,
+   "liveness_mb": 238.1
+  }
+ ]
+}

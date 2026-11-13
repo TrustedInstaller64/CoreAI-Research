@@ -1,0 +1,130 @@
+{
+  "metadata_version": "0.2",
+  "kind": "embedding",
+  "name": "bge_m3_encoder_fp16",
+  "assets": {
+    "main": "bge_m3_encoder_fp16.aimodel"
+  },
+  "contract": {
+    "attention_query_mode": "full_8192",
+    "execution_contract": "single_call_full_context",
+    "runtime_query_len": 8192,
+    "attention_key_block_size": 1024,
+    "graph_granularity": "per_layer",
+    "mask": "key_only_additive_f16",
+    "dtype": "fp16",
+    "layers": 24,
+    "context_length": 8192,
+    "token_type": "constant_row_nonzero",
+    "normalize_embeddings": true,
+    "embedding_table": "graph_input",
+    "embedding_table_dtype": "float16",
+    "mask_input_dtype": "int32",
+    "gelu": "reauthored",
+    "retrieval_chunk_size": 256,
+    "retrieval_chunk_scope": "application",
+    "hidden_size": 1024,
+    "vocab_size": 250002,
+    "entrypoints": {
+      "embed": [
+        "input_ids",
+        "position_ids",
+        "embedding_table"
+      ],
+      "layer_NN": [
+        "hidden_states",
+        "attention_mask"
+      ],
+      "cls": [
+        "hidden_states"
+      ]
+    }
+  },
+  "weights": {
+    "label": "bge_m3_hf_fp16",
+    "distinct_layer_weights": true,
+    "usable_asset": true,
+    "source": {
+      "file": "downloads/bge-m3/model/pytorch_model.bin",
+      "bytes": 2271145830,
+      "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+      "repository": "BAAI/bge-M3@5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "embedding_table": {
+      "file": "word_embeddings_fp16.bin",
+      "path": "research-evidence/bge-m3-2026-11-11/asset-build/full_build_hf_fp16/word_embeddings_fp16.bin",
+      "bytes": 512004096,
+      "sha256": "5b33515cfb2653f4fe6a0cf1604110223ad4a2313e01b9fc1dbc102b6b6baf4f",
+      "shape": [
+        250002,
+        1,
+        1024
+      ],
+      "source_shape": [
+        250002,
+        1024
+      ],
+      "dtype": "float16",
+      "layout": "row-major little-endian, (V,1,D)",
+      "chunk_rows": 16384,
+      "seconds": 3.72
+    },
+    "token_type": {
+      "sha256_fp16": "4f32d9dddd93ef85a6bc37db9451bf44d04cde8d3e33ccf097544c40fa01cbd7",
+      "abs_max": 0.1995849609375,
+      "folded_to_zero": false
+    },
+    "per_layer_sha256": {
+      "layer_00": "1cd7e7c0196d7ee027f005e0ffbec92e2df3f28d1fec8cebb0ca8fa7ded72767",
+      "layer_01": "18562460d811040107ba23af019dcde842f34330937a42e1052281d588df7a8a",
+      "layer_02": "55ff364389aa52d84258c1715ace7a6685d6da9b209841688e4f52ed8b348809",
+      "layer_03": "01d8a8561c76bd0b4bf9550c021f75ec4d85b0e4ff5f9b55e749c0957a6196cf",
+      "layer_04": "b79dd94dd5f72bc93a97cb6576f278660d70ff7e98c9ebb32d59f9b84af7bb31",
+      "layer_05": "2ef1ed1148d50da0c6cf9450f13304fcfd41c8ef1a5d6ebbcf15e16c35b314f9",
+      "layer_06": "1885fa77931bafe907d80f92fd3fc1210595939f0987be8e1d3203785c6948bc",
+      "layer_07": "a95414f5a5c2d759b3e3a972c610eb5b36f8c0ff4927b011e24f2a8deb2e01e7",
+      "layer_08": "4b4135671f9cfca861bc18e16f3617d83be8afc527ff049342af17cd348647c9",
+      "layer_09": "d91563d3d2905ac0687aa6d0f8fb54c90c79d58d75090f499089ae322dd156d5",
+      "layer_10": "fedb04ce623189553695314a57b78a016c9ab25a567a532442e400a8931415b4",
+      "layer_11": "ea11a18d674bb91b2beefa16c5f5ea3280cadf32f63e47bf9ca0935a3a15c912",
+      "layer_12": "2988a408e09fc6d51571689ca81bfaff1e8493294fb65e4dc01038156d1b1f4b",
+      "layer_13": "36fd5424db3b4bff55bc51ab49f4ccc1db6e1cb0d8ea47f1f3887bdb718b58f8",
+      "layer_14": "cad7acb84f2a392aeae6e6137966779a5819765603efb189b33222bec9dd78d1",
+      "layer_15": "f08332fd9132e51ce450e08948997669c34c91556d2406c611637b61317ad903",
+      "layer_16": "9f16f331998f3704842b05b7b64ad7e764b1cd5ef4714df229ae72c47fe58394",
+      "layer_17": "7fa0d1703dbf6b3932faa76c29ddecacd2d38b2af66937c69f5d872057c55dc4",
+      "layer_18": "63bcd100d1b7cac1f39afa48969a4ecc38ab9b83a167b8d6fb4a29080346040d",
+      "layer_19": "3e4a3385babc83177a89638cd116293afae1f9d23d791237f9cd3da8a7e7ffcd",
+      "layer_20": "5d4433ce0a8eff2e37948384db9c34d998c0673fff49b1921e62d84b326be73b",
+      "layer_21": "7ff88a3ef1f2f9425e3cb9624a80a939c564d46c9dcc67880a83ad294bbd02c9",
+      "layer_22": "b1bce9a01712ee4640cb5451a0f35a7dd4a8dc9cce8aa67f322731906482f129",
+      "layer_23": "e6468a4238e5b6c60e8101b06d12eb10ca05e9c02ac74bc16eb10f142fe9d892"
+    }
+  },
+  "tokenizer": {
+    "directory": "tokenizer",
+    "files": [
+      {
+        "name": "tokenizer.json",
+        "bytes": 17098108,
+        "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+      },
+      {
+        "name": "tokenizer_config.json",
+        "bytes": 444,
+        "sha256": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4"
+      },
+      {
+        "name": "special_tokens_map.json",
+        "bytes": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      }
+    ],
+    "source": "downloads/bge-m3/model",
+    "source_verification": "size+sha256 match downloads/bge-m3/download-ledger.json",
+    "tokenizer_class": "XLMRobertaTokenizer",
+    "model_max_length": 8192,
+    "fast_path": "tokenizer.json only; transformers 5.12 slow XLM-R path is broken (all <unk>)",
+    "vocabulary_size": 250002
+  }
+}

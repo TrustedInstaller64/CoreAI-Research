@@ -1,0 +1,25 @@
+{
+  "spec": "ANE asset hidden vs HF hidden (valid rows)",
+  "manifest": "results/exact8192_gate/asset_c24/manifest.json",
+  "hf_dir": "results/exact8192_gate",
+  "thresholds": {
+    "hidden_psnr_min_db": 50.0
+  },
+  "samples": [
+    {
+      "id": "zh_exact8192",
+      "valid_tokens": 8192,
+      "hidden": {
+        "psnr_db": 30.830014357361453,
+        "cosine_mean": 0.9994221925735474,
+        "cosine_min": 0.48272502422332764,
+        "max_abs": 10.3671875,
+        "mean_abs": 0.012369178235530853,
+        "finite": true
+      },
+      "verdict": {
+        "hidden_psnr_50db": "FAIL"
+      }
+    }
+  ]
+}

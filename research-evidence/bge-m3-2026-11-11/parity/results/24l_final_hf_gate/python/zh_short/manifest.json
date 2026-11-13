@@ -1,0 +1,43 @@
+{
+  "spec": "final multi-asset (roles) dump - Python Core AI runtime",
+  "compute": "ANE (AIModelAsset.executable; no residency claim)",
+  "padded_length": 8192,
+  "hidden_size": 1024,
+  "bundle": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16",
+  "embedding_table": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_fp16/word_embeddings_fp16.bin",
+  "reference": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ref-impl/results/bge_m3_reference_fp16.json",
+  "hidden_layout": "row-major float16 little-endian, shape (1,1024,1,8192)",
+  "dense_layout": "float16 little-endian, shape (1024)",
+  "mask_mode": "layers mask entrypoint int32 -> f16 (1,S,1,1)",
+  "tokenizer_all_match": true,
+  "evidence_boundary": "asset-level Python runtime; sparse/ColBERT host CPU heads",
+  "roles": {
+    "embed": "assets/prepost.aimodel",
+    "layers": "assets/layers.aimodel",
+    "cls": "assets/prepost.aimodel"
+  },
+  "samples": [
+    {
+      "id": "zh_short",
+      "kind": "reference",
+      "valid_tokens": 6,
+      "max_length": 6,
+      "token_count": 6,
+      "truncated": false,
+      "position_max": 7,
+      "dense_file": "dense_zh_short.f16",
+      "hidden_file": "hidden_zh_short.f16",
+      "dense_shape": [
+        1024
+      ],
+      "hidden_shape": [
+        1,
+        1024,
+        1,
+        8192
+      ],
+      "dense_norm": 1.0005825757980347,
+      "infer_seconds": 22.038283109664917
+    }
+  ]
+}

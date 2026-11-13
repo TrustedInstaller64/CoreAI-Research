@@ -1,0 +1,51 @@
+{
+ "layer": 23,
+ "S": 8192,
+ "block": 256,
+ "asset": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/ane-compiler/c_pilot/assets/layer23_vec_b256_s8192.aimodel",
+ "asset_sha256": "24a570af0cc47eb14b011d424abe873ccf27993e71f8fbc78f06d16b8b826bfb",
+ "nodes": 1098,
+ "liveness_mb": 238.1,
+ "cold_load": {
+  "load_s": 87.24,
+  "inputs": [
+   "hidden_states",
+   "attention_mask"
+  ],
+  "outputs": [
+   "out"
+  ],
+  "rss_mb": 927.1
+ },
+ "manifest": {
+  "found": true,
+  "sha": "24a570af0cc47eb14b011d424abe873ccf27993e71f8fbc78f06d16b8b826bfb",
+  "manifest": "/Volumes/ExternalCoreLibrary/CoreAI/coreai-cache/26A434/org.python.python/24a570af0cc47eb14b011d424abe873ccf27993e71f8fbc78f06d16b8b826bfb/6C51FA6919A4F15EAE6B61542CD93C721749E1FF8027D62A8EFB22E6C74D4BC0/model.aimodelx/main-this-delegates/MPSGraph/mpsExecutable.mpsgraphpackage/manifest.plist",
+  "aner": {
+   "h13g": "300952C3A8ED81F8210C677AF5CC36D925B20B7D2871B987D4317DEFE24B685A_DE0BF0F046E9A2F03ED4928BA7CA3EF41E39DA621DA4751A00C7EAE0B744E5F9"
+  },
+  "aner_nonempty": true,
+  "fully": 1,
+  "nogpu": 1,
+  "callee": 1,
+  "region": 1
+ },
+ "c_vs_current_bidi": {
+  "psnr_db": 26.068397201840256,
+  "cos_mean": 0.9981368780136108,
+  "cos_min": 0.9903241991996765,
+  "max_abs": 0.44482421875
+ },
+ "c_vs_hf": {
+  "psnr_db": 54.69725437318857,
+  "cos_mean": 0.9999973177909851,
+  "cos_min": 0.999986469745636,
+  "max_abs": 0.046875
+ },
+ "current_bidi_vs_hf": {
+  "psnr_db": 26.0783049470426,
+  "cos_mean": 0.9981410503387451,
+  "cos_min": 0.9903314709663391,
+  "max_abs": 0.44378662109375
+ }
+}

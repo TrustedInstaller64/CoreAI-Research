@@ -1,0 +1,196 @@
+{
+ "spec": "Per-layer attribution of asset-vs-HF difference using the asset's own layer input",
+ "sample": "zh_long",
+ "note": "GELU variant jump bounds the GELU contribution; the remaining ~57-60 dB is LN/softmax/residual fp16 implementation difference.",
+ "rows": [
+  {
+   "layer": 0,
+   "exact_vs_asset": {
+    "psnr_db": 58.334153802232535,
+    "cos_mean": 0.9999990463256836,
+    "cos_min": 0.9999983310699463,
+    "max_abs": 0.03125
+   },
+   "tanh_vs_asset": {
+    "psnr_db": 60.40938975359325,
+    "cos_mean": 0.9999994039535522,
+    "cos_min": 0.9999990463256836,
+    "max_abs": 0.03125
+   },
+   "exact_vs_tanh": {
+    "psnr_db": 62.16721312311385,
+    "cos_mean": 0.9999996423721313,
+    "cos_min": 0.9999990463256836,
+    "max_abs": 0.0234375
+   }
+  },
+  {
+   "layer": 1,
+   "exact_vs_asset": {
+    "psnr_db": 58.352182731180946,
+    "cos_mean": 0.9999990463256836,
+    "cos_min": 0.9999977350234985,
+    "max_abs": 0.0390625
+   },
+   "tanh_vs_asset": {
+    "psnr_db": 60.31882809281836,
+    "cos_mean": 0.9999994039535522,
+    "cos_min": 0.9999980330467224,
+    "max_abs": 0.0390625
+   },
+   "exact_vs_tanh": {
+    "psnr_db": 63.2022006844485,
+    "cos_mean": 0.9999997615814209,
+    "cos_min": 0.9999990463256836,
+    "max_abs": 0.0234375
+   }
+  },
+  {
+   "layer": 5,
+   "exact_vs_asset": {
+    "psnr_db": 57.81419835755617,
+    "cos_mean": 0.9999990463256836,
+    "cos_min": 0.9999966621398926,
+    "max_abs": 0.0625
+   },
+   "tanh_vs_asset": {
+    "psnr_db": 59.56369256987575,
+    "cos_mean": 0.9999992847442627,
+    "cos_min": 0.9999979734420776,
+    "max_abs": 0.046875
+   },
+   "exact_vs_tanh": {
+    "psnr_db": 63.22865389876636,
+    "cos_mean": 0.9999998211860657,
+    "cos_min": 0.9999993443489075,
+    "max_abs": 0.015625
+   }
+  },
+  {
+   "layer": 10,
+   "exact_vs_asset": {
+    "psnr_db": 58.387712495332245,
+    "cos_mean": 0.9999991655349731,
+    "cos_min": 0.9999973177909851,
+    "max_abs": 0.046875
+   },
+   "tanh_vs_asset": {
+    "psnr_db": 59.78200246233549,
+    "cos_mean": 0.9999994039535522,
+    "cos_min": 0.9999973177909851,
+    "max_abs": 0.046875
+   },
+   "exact_vs_tanh": {
+    "psnr_db": 64.25955386253082,
+    "cos_mean": 0.9999998807907104,
+    "cos_min": 0.9999993443489075,
+    "max_abs": 0.015625
+   }
+  },
+  {
+   "layer": 11,
+   "exact_vs_asset": {
+    "psnr_db": 57.230540252341015,
+    "cos_mean": 0.9999988675117493,
+    "cos_min": 0.9999783635139465,
+    "max_abs": 0.0546875
+   },
+   "tanh_vs_asset": {
+    "psnr_db": 58.4951775289099,
+    "cos_mean": 0.9999991059303284,
+    "cos_min": 0.9999786615371704,
+    "max_abs": 0.046875
+   },
+   "exact_vs_tanh": {
+    "psnr_db": 63.550473255208935,
+    "cos_mean": 0.9999998807907104,
+    "cos_min": 0.9999993443489075,
+    "max_abs": 0.015625
+   }
+  },
+  {
+   "layer": 12,
+   "exact_vs_asset": {
+    "psnr_db": 57.453005908673525,
+    "cos_mean": 0.999998927116394,
+    "cos_min": 0.9999945163726807,
+    "max_abs": 0.0546875
+   },
+   "tanh_vs_asset": {
+    "psnr_db": 58.30689355141392,
+    "cos_mean": 0.9999991655349731,
+    "cos_min": 0.9999946355819702,
+    "max_abs": 0.046875
+   },
+   "exact_vs_tanh": {
+    "psnr_db": 62.64066469584208,
+    "cos_mean": 0.9999997615814209,
+    "cos_min": 0.9999992251396179,
+    "max_abs": 0.015625
+   }
+  },
+  {
+   "layer": 13,
+   "exact_vs_asset": {
+    "psnr_db": 58.036564654082746,
+    "cos_mean": 0.9999990463256836,
+    "cos_min": 0.9999982714653015,
+    "max_abs": 0.046875
+   },
+   "tanh_vs_asset": {
+    "psnr_db": 59.032778161219454,
+    "cos_mean": 0.9999992847442627,
+    "cos_min": 0.9999979734420776,
+    "max_abs": 0.046875
+   },
+   "exact_vs_tanh": {
+    "psnr_db": 62.29545952801159,
+    "cos_mean": 0.9999997615814209,
+    "cos_min": 0.9999992847442627,
+    "max_abs": 0.015625
+   }
+  },
+  {
+   "layer": 18,
+   "exact_vs_asset": {
+    "psnr_db": 58.31225627588197,
+    "cos_mean": 0.9999991655349731,
+    "cos_min": 0.9999983906745911,
+    "max_abs": 0.046875
+   },
+   "tanh_vs_asset": {
+    "psnr_db": 59.72796918216653,
+    "cos_mean": 0.9999994039535522,
+    "cos_min": 0.9999986886978149,
+    "max_abs": 0.046875
+   },
+   "exact_vs_tanh": {
+    "psnr_db": 64.93420699817743,
+    "cos_mean": 0.9999998807907104,
+    "cos_min": 0.9999992847442627,
+    "max_abs": 0.015625
+   }
+  },
+  {
+   "layer": 23,
+   "exact_vs_asset": {
+    "psnr_db": 55.7611937609889,
+    "cos_mean": 0.9999983310699463,
+    "cos_min": 0.9999964833259583,
+    "max_abs": 0.03125
+   },
+   "tanh_vs_asset": {
+    "psnr_db": 56.9289749528002,
+    "cos_mean": 0.9999987483024597,
+    "cos_min": 0.9999971985816956,
+    "max_abs": 0.03125
+   },
+   "exact_vs_tanh": {
+    "psnr_db": 60.52184242279617,
+    "cos_mean": 0.9999995231628418,
+    "cos_min": 0.9999991059303284,
+    "max_abs": 0.0166015625
+   }
+  }
+ ]
+}

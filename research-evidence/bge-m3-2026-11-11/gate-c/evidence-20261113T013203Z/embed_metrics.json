@@ -1,0 +1,8 @@
+{
+  "embed_cold": {
+    "error": "stdout is not a bracketed vector"
+  },
+  "embed_warm": {
+    "error": "stdout is not a bracketed vector"
+  }
+}
