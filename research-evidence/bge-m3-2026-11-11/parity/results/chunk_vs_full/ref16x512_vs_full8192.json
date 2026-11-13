@@ -1,0 +1,42 @@
+{
+  "spec": "HF-fp16 CPU reference: full 8192 dense vs 16x512 chunk mean",
+  "generated_by": "ref_chunk_vs_full.py",
+  "reference": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/parity/results/exact8192_gate/ref_exact8192.json",
+  "model_dir": "/Users/TrustedInstaller/Documents/CoreAI/downloads/bge-m3/model",
+  "dtype": "fp16",
+  "tokens": {
+    "full": 8192,
+    "content": 8190,
+    "chunk_tokens": 512,
+    "chunk_count": 16,
+    "chunk_token_counts": [
+      512,
+      512,
+      512,
+      512,
+      512,
+      512,
+      512,
+      512,
+      512,
+      512,
+      512,
+      512,
+      512,
+      512,
+      512,
+      510
+    ]
+  },
+  "cosine_full_vs_chunk_mean": 0.8579721873184414,
+  "cosine_full_vs_each_chunk": {
+    "min": 0.8286187645712124,
+    "max": 0.8506885416817239,
+    "mean": 0.8398757323793704,
+    "std": 0.005701914307831498
+  },
+  "chunk_mean_norm_before_normalize": 0.9789078769608712,
+  "elapsed_seconds": 107.72,
+  "maxrss_mb": 3625.75,
+  "caveat": "Chunk mean is one aggregation choice; KB retrieval normally keeps chunk vectors separately and does not require a full-doc vector."
+}

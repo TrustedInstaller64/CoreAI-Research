@@ -1,0 +1,66 @@
+{
+  "spec": "Ollama bge-m3 F16 dense-only: full 2046 content tokens (2048 ctx) vs chunk-mean",
+  "proxy_caveat": "Ollama runtime (Metal/GPU) is not the Core AI ANE bundle; only dense embeddings are exposed, so sparse/ColBERT are not measured.",
+  "model": "bge-m3",
+  "num_ctx": 2048,
+  "reference": "/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bge-m3-2026-11-11/parity/results/exact8192_gate/ref_exact8192.json",
+  "full": {
+    "context_content_tokens": 2046,
+    "prompt_eval_count": 2048,
+    "expected_tokens": 2048,
+    "dim": 1024,
+    "l2_norm": 0.9999998403910363,
+    "cosine_vs_hf_fp16_dense": null,
+    "elapsed_seconds": 2.547
+  },
+  "levels": [
+    {
+      "chunk_size": 1024,
+      "chunk_count": 2,
+      "chunk_token_counts": [
+        1026,
+        1025
+      ],
+      "chunk_chars": [
+        1795,
+        1863
+      ],
+      "cosine_full_vs_chunk_mean": 0.96889803383096,
+      "cosine_full_vs_each_chunk": {
+        "min": 0.9451402349580282,
+        "max": 0.975957138901608,
+        "mean": 0.9605486869298181,
+        "std": 0.01540845197178986
+      },
+      "cosine_chunk_mean_vs_hf_fp16_dense": null,
+      "cosine_full_vs_hf_fp16_dense": null
+    },
+    {
+      "chunk_size": 512,
+      "chunk_count": 4,
+      "chunk_token_counts": [
+        514,
+        515,
+        515,
+        513
+      ],
+      "chunk_chars": [
+        866,
+        929,
+        930,
+        933
+      ],
+      "cosine_full_vs_chunk_mean": 0.9322746104308764,
+      "cosine_full_vs_each_chunk": {
+        "min": 0.9063468809250059,
+        "max": 0.9291715864158566,
+        "mean": 0.9173292020895071,
+        "std": 0.010416304135780274
+      },
+      "cosine_chunk_mean_vs_hf_fp16_dense": null,
+      "cosine_full_vs_hf_fp16_dense": null
+    }
+  ],
+  "elapsed_seconds": 4.848,
+  "ollama_embedding_context_limit": 2048
+}
