@@ -22,7 +22,9 @@
 | [ANE 专项研究](CoreAI-ANE-Feasibility.md) | 调度控制、静态图、CPU 工作与证据方法 |
 | [Bonsai2 / AirLLM / Strata 研究](CoreAI-LLM-Bonsai2-Feasibility.md) | 源码兼容性、容量与 SSD 分层 |
 | [Strata 结合可行性复核（2026-11-10）](CoreAI-Strata-Integration-Feasibility.md) | 固定 commit 504b1433、A–E 方案矩阵、预算边界；静态研究，未运行 Strata |
-| [下载准备记录](downloads/qwen3-0.6b/README.md) | 119 个文件、哈希与约 1.788 GB 预算 |
+| [BGE-M3 Core AI / ANE 交付说明](docs/research/bge-m3-delivery.md) | BGE-M3 FP16 4-role ANE bundle 契约、导出、特化与 Gate C 验收证据 |
+| [BGE-M3 自研源码镜像说明](coreai-models-overlay/README.md) | 4 个自研 `coreai-models` 文件 1:1 镜像与 `sync_overlay.py` 恢复/校验指南 |
+| 下载准备记录（`downloads/qwen3-0.6b/README.md`） | 119 个文件、哈希与约 1.788 GB 预算 |
 | [交接状态快照](deployment/qwen3-0.6b/evidence/handoff-state-2026-11-04.json) | 服务、模型大小与三次手动对话统计 |
 
 聊天入口：[http://127.0.0.1:8765/](http://127.0.0.1:8765/)。未启动时双击 [启动聊天.command](deployment/qwen3-0.6b/启动聊天.command)，结束后使用 [停止聊天.command](deployment/qwen3-0.6b/停止聊天.command) 或启动终端 Ctrl+C。关闭页面不会卸载模型。

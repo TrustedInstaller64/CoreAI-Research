@@ -16,22 +16,26 @@
 venv/
 .cache/
 cache/
-models/
 logs/
 swift-workspace/
-swift-deps/
+swift-deps
 __pycache__/
 *.py[cod]
 
 # 指向外置卷/错名目录的本地链接与大文件仓
-/deployment/qwen3-0.6b/cache
-/deployment/qwen3-0.6b/models
-/deployment/qwen3-0.6b/cache 2/
+/deployment/*/cache
+/deployment/*/cache/
+/deployment/*/cache 2/
+/deployment/*/models
+/deployment/*/models/
+/deployment/*/models 2/
+/deployment/*/*/models
+/deployment/*/*/models/
+/deployment/*/*/models 2/
 /downloads 2
 /research-evidence/bge-m3-2026-11-11/asset-build/bge_m3_multi_asset_c_fp16/tokenizer/
-/deployment/qwen3-1.7b/models/
 /deployment/qwen3-1.7b/logs/
-/deployment/qwen3-1.7b/strata_blocks/
+/deployment/qwen3-0.6b/swift-cli/.build
 
 # --- 构建/导出产物与模型权重 ---
 .build/

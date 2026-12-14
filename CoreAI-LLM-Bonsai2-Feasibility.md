@@ -4,7 +4,7 @@
 
 核查日期：2026 年 10 月 28 日。Strata 明确指用户提供的 [Niko1221/Strata](https://github.com/Niko1221/Strata)。
 
-2026-10-30 补充：用户明确要求 Core AI 实际使用 ANE，并优先降低 CPU/GPU 占用。此约束下的方案选择以 [ANE 专项报告](/Users/TrustedInstaller/Documents/CoreAI/CoreAI-ANE-Feasibility.md) 为准；下文的 MLX/llama.cpp 建议仅保留为正确性与内存参考基线。
+2026-10-30 补充：用户明确要求 Core AI 实际使用 ANE，并优先降低 CPU/GPU 占用。此约束下的方案选择以 [ANE 专项报告](CoreAI-ANE-Feasibility.md) 为准；下文的 MLX/llama.cpp 建议仅保留为正确性与内存参考基线。
 
 **结论：Core AI 具备本地 LLM 部署能力；Bonsai2 27B 接入 Core AI 以及 SSD 分层推理，目前都需要适配工程。不能通过 AirLLM 或 Strata 的配置将这几项能力直接组合起来。** 对本次检查的 M1、16 GiB 机器，Bonsai2 已发布的低比特运行路径值得先验证，未必需要先开发 SSD 分层加载。
 
@@ -16,13 +16,13 @@
 
 | 项目 | 本地位置 | 固定提交 |
 | --- | --- | --- |
-| coreai-torch | [源码目录](/Users/TrustedInstaller/Documents/CoreAI/coreai-torch) | 7a18c005deb3e791ac35f201a3d955b77034e947 |
-| coreai-optimization | [源码目录](/Users/TrustedInstaller/Documents/CoreAI/coreai-optimization) | b2f2009ee48449cfa5bbe9e6143609077d03015b |
-| coreai-models | [源码目录](/Users/TrustedInstaller/Documents/CoreAI/coreai-models) | 7fd2063f3ceeba2df21f22eb844e920673aaa1fa |
+| coreai-torch | `coreai-torch/` | 7a18c005deb3e791ac35f201a3d955b77034e947 |
+| coreai-optimization | `coreai-optimization/` | b2f2009ee48449cfa5bbe9e6143609077d03015b |
+| coreai-models | `coreai-models/` | 7fd2063f3ceeba2df21f22eb844e920673aaa1fa |
 
 本机实测环境为 Apple M1、17,179,869,184 bytes 内存（16 GiB）、macOS 27.0.1、Xcode 27.1、Swift 6.4。Swift 导入 CoreAI 并读取 AIModel.deviceArchitectureName 成功，返回 h13g；可用计算单元查询返回 CPU、GPU、Neural Engine。这验证了框架基础调用，没有验证某个 LLM 或其 ANE 执行。
 
-只读 Metal 查询返回建议最大工作集 12,713,115,648 bytes，约 11.84 GiB。它是 GPU 的建议值，不是整个应用可无条件使用的 RAM，也不是不可突破的固定硬上限。受限进程最初未枚举到 Metal 设备，解除该查询的沙箱限制后正常返回 Apple M1。[本机与克隆证据](/Users/TrustedInstaller/Documents/CoreAI/research-evidence/environment-and-repositories.json)
+只读 Metal 查询返回建议最大工作集 12,713,115,648 bytes，约 11.84 GiB。它是 GPU 的建议值，不是整个应用可无条件使用的 RAM，也不是不可突破的固定硬上限。受限进程最初未枚举到 Metal 设备，解除该查询的沙箱限制后正常返回 Apple M1。[本机与克隆证据](research-evidence/environment-and-repositories.json)
 
 本次没有下载模型权重、安装 Python 依赖、转换 Bonsai2、运行大模型或测量 tokens/s。模型大小来自官方文件元数据；KV 预算是依据配置计算。
 
@@ -41,7 +41,7 @@
 
 **Core AI 已有能力及其与 SSD 分层的区别**
 
-标准 Swift LLM 工厂明确构造 single-asset LLM，加载 main 以及可选的 prefill 推理函数。ModelResources 持有整个 inference engine，unload 将整个 engine 释放；生成过程中请求卸载，会等借用结束。它没有在这些路径中实现 transformer 层级的 SSD 预读和淘汰。[EngineFactory.swift:125](/Users/TrustedInstaller/Documents/CoreAI/coreai-models/swift/Sources/CoreAILanguageModels/InferenceEngines/EngineFactory.swift:125)、[函数加载:238](/Users/TrustedInstaller/Documents/CoreAI/coreai-models/swift/Sources/CoreAILanguageModels/InferenceEngines/CoreAISequentialEngine.swift:238)、[生命周期:77](/Users/TrustedInstaller/Documents/CoreAI/coreai-models/swift/Sources/CoreAILanguageModels/LanguageModel/ModelResources.swift:77)
+标准 Swift LLM 工厂明确构造 single-asset LLM，加载 main 以及可选的 prefill 推理函数。ModelResources 持有整个 inference engine，unload 将整个 engine 释放；生成过程中请求卸载，会等借用结束。它没有在这些路径中实现 transformer 层级的 SSD 预读和淘汰。[EngineFactory.swift:125](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/swift/Sources/CoreAILanguageModels/InferenceEngines/EngineFactory.swift#L125)、[函数加载:238](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/swift/Sources/CoreAILanguageModels/InferenceEngines/CoreAISequentialEngine.swift#L238)、[生命周期:77](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/swift/Sources/CoreAILanguageModels/LanguageModel/ModelResources.swift#L77)
 
 官方 API 也区分了两种资源：AIModel 本身较轻，权重和中间缓冲属于加载出来的 InferenceFunction。不能把“创建 AIModel 很轻”推导成“大模型推理时不用驻留权重”。在本次检查的 Xcode 27.1 公共接口和官方 LLM runner 中，没有发现可以直接开启 AirLLM/Strata 式权重分页的配置。[AIModel 文档](https://developer.apple.com/documentation/coreai/aimodel)、[InferenceFunction 文档](https://developer.apple.com/documentation/coreai/inferencefunction)
 
@@ -55,17 +55,17 @@
 | GPU token pipeline | 重叠编码、GPU 执行和采样等工作 | 重叠 SSD 权重读取与层执行 |
 | whole-model unload | 释放整个 engine 的生命周期资源 | 保留同一生成过程并逐层淘汰 |
 
-对应源码：[逐层加载:815](/Users/TrustedInstaller/Documents/CoreAI/coreai-models/python/src/coreai_models/models/base.py:815)、[导出调用:336](/Users/TrustedInstaller/Documents/CoreAI/coreai-models/python/src/coreai_models/export/pipeline.py:336)、[finalize:465](/Users/TrustedInstaller/Documents/CoreAI/coreai-optimization/src/coreai_opt/quantization/quantizer.py:465)、[ChunkedPrefill.swift:8](/Users/TrustedInstaller/Documents/CoreAI/coreai-models/swift/Sources/CoreAILanguageModels/InferenceEngines/ChunkedPrefill.swift:8)、[GPU pipeline:35](/Users/TrustedInstaller/Documents/CoreAI/coreai-models/swift/Sources/CoreAILanguageModels/InferenceEngines/CoreAIPipelinedEngine.swift:35)。
+对应源码：[逐层加载:815](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/python/src/coreai_models/models/base.py#L815)、[导出调用:336](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/python/src/coreai_models/export/pipeline.py#L336)、[finalize:465](https://github.com/apple/coreai-optimization/blob/b2f2009ee48449cfa5bbe9e6143609077d03015b/src/coreai_opt/quantization/quantizer.py#L465)、[ChunkedPrefill.swift:8](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/swift/Sources/CoreAILanguageModels/InferenceEngines/ChunkedPrefill.swift#L8)、[GPU pipeline:35](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/swift/Sources/CoreAILanguageModels/InferenceEngines/CoreAIPipelinedEngine.swift#L35)。
 
-确实存在一项运行时按需读取的特例：Gemma 类 PLE embedding table 使用独立 safetensors 和 mmap，按 token 取行送给模型。这是可借鉴的实现，但不是任意稠密层的权重调度器。[PerLayerEmbeddings.swift:9](/Users/TrustedInstaller/Documents/CoreAI/coreai-models/swift/Sources/CoreAILanguageModels/Assets/PerLayerEmbeddings.swift:9)、[取行实现:62](/Users/TrustedInstaller/Documents/CoreAI/coreai-models/swift/Sources/CoreAILanguageModels/Assets/PerLayerEmbeddings.swift:62)
+确实存在一项运行时按需读取的特例：Gemma 类 PLE embedding table 使用独立 safetensors 和 mmap，按 token 取行送给模型。这是可借鉴的实现，但不是任意稠密层的权重调度器。[PerLayerEmbeddings.swift:9](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/swift/Sources/CoreAILanguageModels/Assets/PerLayerEmbeddings.swift#L9)、[取行实现:62](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/swift/Sources/CoreAILanguageModels/Assets/PerLayerEmbeddings.swift#L62)
 
-此外，当前 optimization 的 finalize 已支持 graph/eager 两种模式的 mmap；coreai-models 中仍有 eager-only 的旧注释。判断能力应看实际实现，不能只读注释。[当前 finalize 文档:491](/Users/TrustedInstaller/Documents/CoreAI/coreai-optimization/src/coreai_opt/quantization/quantizer.py:491)
+此外，当前 optimization 的 finalize 已支持 graph/eager 两种模式的 mmap；coreai-models 中仍有 eager-only 的旧注释。判断能力应看实际实现，不能只读注释。[当前 finalize 文档:491](https://github.com/apple/coreai-optimization/blob/b2f2009ee48449cfa5bbe9e6143609077d03015b/src/coreai_opt/quantization/quantizer.py#L491)
 
 **Bonsai2 27B 的关键架构**
 
 本报告以旗舰 Ternary Bonsai 2 27B 为重点。官方称其基于 Qwen3.8-27B，而配置的加载器标识是 prism_hadamard_qwen35 / qwen3_5_text。前者是模型来源名称，后者决定代码如何构造运算图。2B、4B、9B 小型号另有不同尺寸，不能直接套用 27B 的预算。[发布说明](https://prismml.com/news/prismml-launches-bonsai-2-27b)、[固定版本配置](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-mlx-2bit/blob/fcba37d2117a7077eac6b613b2668d14d9779edd/config.json)
 
-27B 是稠密模型，混合的是注意力类型：64 层中有 48 个 linear-attention 层、16 个 full-attention 层；hidden size 5120、FFN intermediate size 17408；没有可供 Strata 分页的 MoE 专家。官方运行时代码也明确限定 dense qwen35。[配置快照](/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bonsai2-27b-config.json)、[官方运行时](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-mlx-2bit/blob/fcba37d2117a7077eac6b613b2668d14d9779edd/runtime/runtime.py)
+27B 是稠密模型，混合的是注意力类型：64 层中有 48 个 linear-attention 层、16 个 full-attention 层；hidden size 5120、FFN intermediate size 17408；没有可供 Strata 分页的 MoE 专家。官方运行时代码也明确限定 dense qwen35。[配置快照](research-evidence/bonsai2-27b-config.json)、[官方运行时](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-mlx-2bit/blob/fcba37d2117a7077eac6b613b2668d14d9779edd/runtime/runtime.py)
 
 它的低比特实现包含三值权重、group-128 的 scale，以及 block-1024 Hadamard/sign 变换。线性层需要对激活执行匹配变换，embedding 有逆变换；MLX 用 packed 2-bit 矩阵乘。直接把这些张量当普通 Qwen 权重读取，即使尺寸匹配，也不代表数值正确。[官方 runtime.py](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-mlx-2bit/blob/fcba37d2117a7077eac6b613b2668d14d9779edd/runtime/runtime.py)、[codec.py](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-mlx-2bit/blob/fcba37d2117a7077eac6b613b2668d14d9779edd/runtime/codec.py)
 
@@ -93,11 +93,11 @@
 
 **Bonsai2 通过 Core AI 的具体缺口**
 
-1. **系统版本。** Apple 的 Qwen3.5/3.6/3.8 配方明确要求 macOS 27.2+，本机 27.0.1 不满足；框架能导入不能解除这个模型路径条件。[支持表:18](/Users/TrustedInstaller/Documents/CoreAI/coreai-models/models/qwen3_5/README.md:18)
-2. **模型注册及权重解释。** Apple registry 有 qwen3_5/qwen3_5_moe，没有 prism_hadamard_qwen35；未知类型直接报错。添加名称映射只能解决入口，不能补齐 Hadamard 或低比特解释。[registry:197](/Users/TrustedInstaller/Documents/CoreAI/coreai-models/python/src/coreai_models/models/registry.py:197)、[未知类型处理:230](/Users/TrustedInstaller/Documents/CoreAI/coreai-models/python/src/coreai_models/models/registry.py:230)
-3. **保留压缩优势。** Core AI 优化库本身支持 2-bit LUT palettization，提供了值得探索的表示方式，但仍需匹配 Bonsai 的分组 scale、旋转和权重布局，验证数值与后端效率。不能直接重跑普通 4-bit Qwen 配方就称作保真 Bonsai 适配。[PalettizationSpec:32](/Users/TrustedInstaller/Documents/CoreAI/coreai-optimization/src/coreai_opt/palettization/spec/spec.py:32)
-4. **状态与分块。** 当前 hybrid 模型有 KV、conv、recurrent 四类状态，且禁止普通 --num-layers 截断；该参数本身也不是导出完整分片的功能。[模型说明:5](/Users/TrustedInstaller/Documents/CoreAI/coreai-models/models/qwen3_5/README.md:5)、[限制:357](/Users/TrustedInstaller/Documents/CoreAI/coreai-models/python/src/coreai_models/models/macos/qwen3_5.py:357)
-5. **专用调度器。** 如果要做 SSD streaming，可尝试将 embedding、若干 decoder blocks、head 分为独立 Core AI 模块，主机传递 hidden states 并保存每块状态。但现成 LLM runner 的输入合约是 token IDs/positions 等，需要另写 runner、预读、驻留与回收策略，验证异步执行结束前资源保活及实际内存释放。[现有合约:145](/Users/TrustedInstaller/Documents/CoreAI/coreai-models/swift/Sources/CoreAILanguageModels/InferenceEngines/CoreAISequentialEngine.swift:145)
+1. **系统版本。** Apple 的 Qwen3.5/3.6/3.8 配方明确要求 macOS 27.2+，本机 27.0.1 不满足；框架能导入不能解除这个模型路径条件。[支持表:18](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/models/qwen3_5/README.md#L18)
+2. **模型注册及权重解释。** Apple registry 有 qwen3_5/qwen3_5_moe，没有 prism_hadamard_qwen35；未知类型直接报错。添加名称映射只能解决入口，不能补齐 Hadamard 或低比特解释。[registry:197](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/python/src/coreai_models/models/registry.py#L197)、[未知类型处理:230](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/python/src/coreai_models/models/registry.py#L230)
+3. **保留压缩优势。** Core AI 优化库本身支持 2-bit LUT palettization，提供了值得探索的表示方式，但仍需匹配 Bonsai 的分组 scale、旋转和权重布局，验证数值与后端效率。不能直接重跑普通 4-bit Qwen 配方就称作保真 Bonsai 适配。[PalettizationSpec:32](https://github.com/apple/coreai-optimization/blob/b2f2009ee48449cfa5bbe9e6143609077d03015b/src/coreai_opt/palettization/spec/spec.py#L32)
+4. **状态与分块。** 当前 hybrid 模型有 KV、conv、recurrent 四类状态，且禁止普通 --num-layers 截断；该参数本身也不是导出完整分片的功能。[模型说明:5](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/models/qwen3_5/README.md#L5)、[限制:357](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/python/src/coreai_models/models/macos/qwen3_5.py#L357)
+5. **专用调度器。** 如果要做 SSD streaming，可尝试将 embedding、若干 decoder blocks、head 分为独立 Core AI 模块，主机传递 hidden states 并保存每块状态。但现成 LLM runner 的输入合约是 token IDs/positions 等，需要另写 runner、预读、驻留与回收策略，验证异步执行结束前资源保活及实际内存释放。[现有合约:145](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/swift/Sources/CoreAILanguageModels/InferenceEngines/CoreAISequentialEngine.swift#L145)
 
 第 3、5 项属于工程候选方案，尚未证明能保持原模型精度、压缩大小或获得合理速度。将权重完全解压再折回普通浮点矩阵也是一种研究方向，但约 50 GiB 级浮点权重会削弱本次追求的内存优势。现有 F16 GGUF 也不等于可以直接 torch.export 的 PyTorch state_dict。[官方 GGUF 文件清单](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf/tree/b072e1d3b35a0a630cece372c2127528e0994386)
 
@@ -113,7 +113,7 @@
 | Q8_0 视觉 mmproj | 0.586 | GGUF 视觉路径另加 |
 | F16 GGUF | 50.113 | 不适合在本机作为全量驻留基线 |
 
-[GGUF 元数据快照](/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bonsai2-27b-gguf-metadata.json)、[MLX 元数据快照](/Users/TrustedInstaller/Documents/CoreAI/research-evidence/bonsai2-27b-mlx-metadata.json)。GB 和 GiB 不相同，上表均除以 2^30。文件大小不等于进程峰值内存，GGUF 语言权重和含视觉的 MLX 文件也不是完全相同的比较范围。
+[GGUF 元数据快照](research-evidence/bonsai2-27b-gguf-metadata.json)、[MLX 元数据快照](research-evidence/bonsai2-27b-mlx-metadata.json)。GB 和 GiB 不相同，上表均除以 2^30。文件大小不等于进程峰值内存，GGUF 语言权重和含视觉的 MLX 文件也不是完全相同的比较范围。
 
 依据 27B 配置，batch=1、FP16/BF16 KV、16 个 full-attention 层：
 
@@ -158,5 +158,5 @@ CPU/GPU/Neural Engine 并不会额外产生另一份物理内存。M1 的统一�
 
 仍待验证：Bonsai2 在本机的实际运行峰值和速度；Core AI 对其 Hadamard/压缩表示的精度与效率；自定义分块资产能否有效限制物理驻留；SSD 流式路径的可接受吞吐。没有把外部 M4/M5 成绩当成本机 M1 成绩。
 
-外部源码快照：Strata 5e8a4cca7d690ac60ca37eb09e7d0e010099ad6d；AirLLM 90affd382035287158589ce235414e0dc34201ce；Bonsai-demo 2e8c297a34de05161afec63a5e44a1db9cec3c41。它们通过连接器查看，未额外克隆。所有版本及本机结果保存在 [证据清单](/Users/TrustedInstaller/Documents/CoreAI/research-evidence/environment-and-repositories.json)。
+外部源码快照：Strata 5e8a4cca7d690ac60ca37eb09e7d0e010099ad6d；AirLLM 90affd382035287158589ce235414e0dc34201ce；Bonsai-demo 2e8c297a34de05161afec63a5e44a1db9cec3c41。它们通过连接器查看，未额外克隆。所有版本及本机结果保存在 [证据清单](research-evidence/environment-and-repositories.json)。
 

@@ -140,7 +140,7 @@ combined = (w0 * dense + w1 * sparse + w2 * colbert) / (w0 + w1 + w2)
 
 ## 8. 证据链接
 
-- 头部张量解析依据：[colbert_linear.pt](../../research-evidence/bge-m3-2026-11-11/hf-config/colbert_linear.pt)、[sparse_linear.pt](../../research-evidence/bge-m3-2026-11-11/hf-config/sparse_linear.pt)（zip/pickle 结构，`HalfStorage`）。
+- 头部张量解析依据：`../../research-evidence/bge-m3-2026-11-11/hf-config/colbert_linear.pt`、`../../research-evidence/bge-m3-2026-11-11/hf-config/sparse_linear.pt`（zip/pickle 结构，`HalfStorage`）。
 - 池化与头实现：[fe-m3-fin-modeling.py](../../research-evidence/bge-m3-2026-11-11/source-snapshots/fe-m3-fin-modeling.py)（`_dense_embedding`/`_sparse_embedding`/`_colbert_embedding`/`forward`/`compute_*_score`）。
 - 公开聚合与打分：[fe-m3.py](../../research-evidence/bge-m3-2026-11-11/source-snapshots/fe-m3.py)（`_process_token_weights`、`_process_colbert_vecs`、`colbert_score`、`compute_score`）。
 - sentence-transformers 配置：[1_Pooling/config.json](../../research-evidence/bge-m3-2026-11-11/hf-config/1_Pooling_config.json)、[modules.json](../../research-evidence/bge-m3-2026-11-11/hf-config/modules.json)。

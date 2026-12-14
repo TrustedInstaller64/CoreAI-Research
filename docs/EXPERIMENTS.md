@@ -23,7 +23,7 @@
 
 ## 2. 下载预算
 
-用户上限为**累计 3,000,000,000 bytes**。下载前读取 [既有账本](../downloads/qwen3-0.6b/download-ledger.json)、[计划](../downloads/qwen3-0.6b/download-plan.json)与[下载说明](../downloads/qwen3-0.6b/README.md)，确认是否又有后续记录。
+用户上限为**累计 3,000,000,000 bytes**。下载前读取既有账本（`../downloads/qwen3-0.6b/download-ledger.json`）、计划（`../downloads/qwen3-0.6b/download-plan.json`）与下载说明（`../downloads/qwen3-0.6b/README.md`），确认是否又有后续记录。
 
 11 月 4 日交接所沿用的已准备文件负载为 1,777,622,034 bytes，加元数据等预留后的预算记录为 1,787,622,034 bytes。该历史值不是新的完整 3 GB 额度，也不是逐包网络流量统计。
 

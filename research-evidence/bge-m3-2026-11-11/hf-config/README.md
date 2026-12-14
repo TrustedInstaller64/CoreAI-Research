@@ -223,7 +223,7 @@ print(model.compute_score(sentence_pairs,
 We provide the evaluation script for [MKQA](https://github.com/FlagOpen/FlagEmbedding/tree/master/C_MTEB/MKQA) and [MLDR](https://github.com/FlagOpen/FlagEmbedding/tree/master/C_MTEB/MLDR)
 
 ### Benchmarks from the open-source community
-  ![avatar](./imgs/others.webp)
+  ![avatar](https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/imgs/others.webp)
  The BGE-M3 model emerged as the top performer on this benchmark (OAI is short for OpenAI). 
   For more details, please refer to the [article](https://towardsdatascience.com/openai-vs-open-source-multilingual-embedding-models-e5ccb7c90f05) and [Github Repo](https://github.com/Yannael/multilingual-embeddings)
 
@@ -231,15 +231,15 @@ We provide the evaluation script for [MKQA](https://github.com/FlagOpen/FlagEmbe
 ### Our results
 - Multilingual (Miracl dataset) 
 
-![avatar](./imgs/miracl.jpg)
+![avatar](https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/imgs/miracl.jpg)
 
 - Cross-lingual (MKQA dataset)
 
-![avatar](./imgs/mkqa.jpg)
+![avatar](https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/imgs/mkqa.jpg)
 
 - Long Document Retrieval
   - MLDR:   
-  ![avatar](./imgs/long.jpg)
+  ![avatar](https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/imgs/long.jpg)
   Please note that [MLDR](https://huggingface.co/datasets/Shitao/MLDR) is a document retrieval dataset we constructed via LLM, 
   covering 13 languages, including test set, validation set, and training set. 
   We utilized the training set from MLDR to enhance the model's long document retrieval capabilities. 
@@ -248,7 +248,7 @@ We provide the evaluation script for [MKQA](https://github.com/FlagOpen/FlagEmbe
   We believe that this data will be helpful for the open-source community in training document retrieval models.
 
   - NarritiveQA:  
-  ![avatar](./imgs/nqa.jpg)
+  ![avatar](https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/imgs/nqa.jpg)
 
 - Comparison with BM25  
 
@@ -258,7 +258,7 @@ one using Lucene Analyzer and the other using the same tokenizer as M3 (i.e., th
 The results indicate that BM25 remains a competitive baseline, 
 especially in long document retrieval.
 
-![avatar](./imgs/bm25.jpg)
+![avatar](https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/imgs/bm25.jpg)
 
 
 

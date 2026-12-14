@@ -42,7 +42,7 @@ Coding Agent 的检索／读取工具
 
 固定 Apple 提交仍为 7fd2063f3ceeba2df21f22eb844e920673aaa1fa。
 
-[官方 RoBERTa 示例](coreai-models/models/roberta/README.md)列出 roberta-base 125M，支持 float16 等精度。[export.py](coreai-models/models/roberta/export.py)将 RobertaModel 转为 .aimodel，输出 last_hidden_state。
+[官方 RoBERTa 示例](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/models/roberta/README.md)列出 roberta-base 125M，支持 float16 等精度。[export.py](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/models/roberta/export.py)将 RobertaModel 转为 .aimodel，输出 last_hidden_state。
 
 本次核查到的重要限制：
 

@@ -15,7 +15,7 @@
 - 快照时 cache 为 255/256 tokens，说明短上下文已经接近容量；这不是永久服务状态。
 - 用户 asitop 确认原话已记录。快照中的 PID、就绪状态和累计计数只对应该采集时刻，不保证阅读本文时服务仍在运行。
 
-快照和 [server.log](logs/server.log)保留了三次手动对话的日志摘要，包括生成速率 36.5、43.9、43.6 tokens/s。这些是不同输入、输出长度和缓存条件下的运行日志，**不是受控跑分、性能承诺或 ANE 占比测量**；`/v1/stats` 中的平均值也只描述该次服务会话。
+快照和 `logs/server.log` 保留了三次手动对话的日志摘要，包括生成速率 36.5、43.9、43.6 tokens/s。这些是不同输入、输出长度和缓存条件下的运行日志，**不是受控跑分、性能承诺或 ANE 占比测量**；`/v1/stats` 中的平均值也只描述该次服务会话。
 
 ## 启动与停止
 
@@ -73,9 +73,9 @@ zsh /Users/TrustedInstaller/Documents/CoreAI/deployment/qwen3-0.6b/停止聊天.
 | 导出峰值 physical footprint | 3,931,246,552 bytes | 4,173,926,600 bytes |
 | 首次加载结果 | 18:55:04 启动、18:58:30 监听，约 206 秒 | 15 分钟内未完成，启动器超时停止 |
 
-函数数减少来自静态上下文/形状组合减少，不是模型只剩 10 层。**导出内存与耗时属于转换阶段，206 秒属于加载阶段，都不能当成推理性能。** 当前 10 个函数的加载结果在 [服务日志](logs/server.log)中；导出数据分别见 [ctx256 日志](logs/export-ctx256.log)和[ctx2048 日志](logs/export.log)。[environment-and-export.json](evidence/environment-and-export.json)记录的是旧 ctx2048 导出，当前资产大小和 metadata 以交接快照为准。
+函数数减少来自静态上下文/形状组合减少，不是模型只剩 10 层。**导出内存与耗时属于转换阶段，206 秒属于加载阶段，都不能当成推理性能。** 当前 10 个函数的加载结果在服务日志（`logs/server.log`）中；导出数据分别见 ctx256 日志（`logs/export-ctx256.log`）和 ctx2048 日志（`logs/export.log`）。[environment-and-export.json](evidence/environment-and-export.json)记录的是旧 ctx2048 导出，当前资产大小和 metadata 以交接快照为准。
 
-ctx2048 超时记录见 [server-ctx2048-timeout.log](logs/server-ctx2048-timeout.log)。停止 `llm-server` 后，系统以 root 运行的 `ANECompilerService` 曾继续编译；用户通过 macOS 管理员授权窗口取消了该次残留任务。**启动器只能清理自己创建的子进程，不能保证终止独立的系统 ANE 编译服务。** 今后首次特化超时后若仍有持续资源占用，应先核对进程和日志；需要取消系统编译服务时，由用户确认对应任务并授权管理员操作。不要把常规停止脚本视为可清理所有编译任务，也不要仅因一次超时判定模型永远不受支持。
+ctx2048 超时记录见 `logs/server-ctx2048-timeout.log`。停止 `llm-server` 后，系统以 root 运行的 `ANECompilerService` 曾继续编译；用户通过 macOS 管理员授权窗口取消了该次残留任务。**启动器只能清理自己创建的子进程，不能保证终止独立的系统 ANE 编译服务。** 今后首次特化超时后若仍有持续资源占用，应先核对进程和日志；需要取消系统编译服务时，由用户确认对应任务并授权管理员操作。不要把常规停止脚本视为可清理所有编译任务，也不要仅因一次超时判定模型永远不受支持。
 
 ## 资源与使用边界
 
@@ -88,9 +88,9 @@ ctx2048 超时记录见 [server-ctx2048-timeout.log](logs/server-ctx2048-timeout
 
 ## 离线依赖与迁移
 
-本轮依赖从已有 119 个文件离线安装/解包，没有新增模型或依赖下载。原下载预算约 1.788 GB，低于十进制 3 GB 上限；该数字不是当前部署目录大小或内存上限。新增磁盘占用来自 venv、Swift 依赖解包、构建缓存及两个导出 bundle。来源和校验见 [下载 README](../../downloads/qwen3-0.6b/README.md)。
+本轮依赖从已有 119 个文件离线安装/解包，没有新增模型或依赖下载。原下载预算约 1.788 GB，低于十进制 3 GB 上限；该数字不是当前部署目录大小或内存上限。新增磁盘占用来自 venv、Swift 依赖解包、构建缓存及两个导出 bundle。来源和校验见下载 README（`../../downloads/qwen3-0.6b/README.md`）。
 
-三个上游源码目录保持原样，`swift-workspace` 是独立构建副本；其 365 个 Swift 源文件最初与上游一致，Package manifests 改为本地 `swift-deps` 路径，并移除未启用的 Xet/YAML/文档/benchmark 可选依赖。[离线准备记录](swift-offline-preparation.json)和[依赖图](swift-offline-dependency-graph.json)保存了该处理。首次构建因沙箱阻止 `dsymutil` 失败，相同离线构建在允许系统构建工具访问后完成，见[构建日志](logs/build-server.log)和[完成日志](logs/build-server-finish.log)。构建脚本显式使用 `--jobs 2`；正常启动已构建服务不需要重跑准备或构建。
+三个上游源码目录保持原样，`swift-workspace` 是独立构建副本；其 365 个 Swift 源文件最初与上游一致，Package manifests 改为本地 `swift-deps` 路径，并移除未启用的 Xet/YAML/文档/benchmark 可选依赖。[离线准备记录](swift-offline-preparation.json)和[依赖图](swift-offline-dependency-graph.json)保存了该处理。首次构建因沙箱阻止 `dsymutil` 失败，相同离线构建在允许系统构建工具访问后完成，见构建日志（`logs/build-server.log`）和完成日志（`logs/build-server-finish.log`）。构建脚本显式使用 `--jobs 2`；正常启动已构建服务不需要重跑准备或构建。
 
 当前目录不是直接搬到任意 Mac 即用的安装包：
 
@@ -103,7 +103,7 @@ ctx2048 超时记录见 [server-ctx2048-timeout.log](logs/server-ctx2048-timeout
 
 - [主交接文档](../../PROJECT_HANDOFF.md)：研究结论、当前开发状态和后续工作边界。
 - [只读交接快照](evidence/handoff-state-2026-11-04.json)：服务状态、用户请求计数、两组资产 metadata、日志摘要和用户 ANE 确认。
-- [环境与旧 ctx2048 导出记录](evidence/environment-and-export.json)、[ctx256 导出日志](logs/export-ctx256.log)、[当前服务日志](logs/server.log)。
+- [环境与旧 ctx2048 导出记录](evidence/environment-and-export.json)、ctx256 导出日志（`logs/export-ctx256.log`）、当前服务日志（`logs/server.log`）。
 - [首次特化线程采样](evidence/startup-sample.txt)：只证明当时编译器等待 ANE 编译服务，不是模型推理轨迹。
 
 ## 命令行聊天（实验）

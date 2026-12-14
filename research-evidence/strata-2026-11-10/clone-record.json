@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "project": "Strata",
+  "url": "https://github.com/Niko1221/Strata.git",
+  "ssh_url": "git@github.com:Niko1221/Strata.git",
+  "commit": "504b143342a9fe1aa8320a7b31e11f5c0ac265c3",
+  "commit_date": "2026-11-09T16:55:53+01:00",
+  "commit_subject": "test: the old-launcher test reads the Terminal version from strata_cli instead of hard-coding 0.2.13 (it fails on 0.2.13.1)",
+  "clone_date": "2026-11-10",
+  "clone_completed_at_utc": "2026-11-10T03:37:33Z",
+  "verified_at_utc": "2026-11-10T03:46:55Z",
+  "destination": "/Users/TrustedInstaller/Documents/CoreAI/Strata",
+  "method": "git init + git remote add origin <https-url> + git fetch --depth 1 --no-tags origin <commit> + git checkout FETCH_HEAD",
+  "re_cloned_for_record": false,
+  "state": {
+    "head": "504b143342a9fe1aa8320a7b31e11f5c0ac265c3",
+    "head_matches_requested": true,
+    "git_status_short": "",
+    "working_tree_clean": true,
+    "detached_head": true,
+    "shallow": true,
+    "submodules_initialized": false,
+    "gitmodules_present": false,
+    "lfs_pointers_present": false
+  },
+  "bytes": {
+    "total_apparent": 138361693,
+    "git_dir_apparent": 36703462,
+    "worktree_apparent": 101658231,
+    "total_allocated_du_sk_kib": 148512,
+    "git_dir_allocated_du_sk_kib": 35916,
+    "pack_size_kib": 35073,
+    "pack_bytes": 35914752,
+    "in_pack_objects": 6652,
+    "measurement_note": "macOS BSD du 不支持 -sb；total/git_dir/worktree 为 Python os.walk + os.lstat 求 st_size 之和，等价于 GNU du -sb 的 apparent-size 口径。allocated 为 du -sk 结果。"
+  },
+  "budget": {
+    "limit_bytes": 3000000000,
+    "used_before_bytes": 1787622034,
+    "remaining_before_bytes": 1212377966,
+    "clone_bytes": 138361693,
+    "remaining_after_bytes": 1074016273,
+    "basis": "按 on-disk apparent total 保守扣减（任务要求 du -sb 总大小）",
+    "pack_only_clone_bytes": 35914752,
+    "remaining_after_pack_only_bytes": 1176463214
+  },
+  "transport": {
+    "clone_transport": "https",
+    "https": {
+      "url": "https://github.com/Niko1221/Strata.git",
+      "status": "ok",
+      "ls_remote_head": "504b143342a9fe1aa8320a7b31e11f5c0ac265c3"
+    },
+    "ssh": {
+      "url": "git@github.com:Niko1221/Strata.git",
+      "brief_status": "timeout",
+      "brief_source": "task brief, 2026-11-10",
+      "bounded_probe": {
+        "started_at_utc": "2026-11-10T03:37:06Z",
+        "ended_at_utc": "2026-11-10T03:37:10Z",
+        "exit_code": 0,
+        "result": "success",
+        "returned_head": "504b143342a9fe1aa8320a7b31e11f5c0ac265c3",
+        "observed_endpoint": "ssh.github.com:443",
+        "known_hosts_write": false
+      },
+      "deviation_note": "任务简报记录 SSH git@github.com 超时；单次有界探测未能复现，经有效端点 ssh.github.com:443 成功。克隆仍按任务要求走 HTTPS，偏差如实记录。"
+    }
+  },
+  "upstream_facts_from_brief": {
+    "github_head": "504b143342a9fe1aa8320a7b31e11f5c0ac265c3",
+    "size_kib": 97219,
+    "license": "MIT",
+    "previous_research_commit": "5e8a4cca7d690ac60ca37eb09e7d0e010099ad6d",
+    "previous_commit_date": "2026-10-27"
+  },
+  "compare_to_previous": null,
+  "compare_note": "未调用 GitHub API；停止指令后避免额外网络请求。",
+  "size_threshold": {
+    "stop_threshold_bytes": 500000000,
+    "exceeded": false
+  },
+  "not_performed": [
+    "submodule init/update",
+    "build",
+    "run",
+    "dependency install",
+    "full history fetch",
+    "LFS object download",
+    "GitHub API compare"
+  ],
+  "failures": [],
+  "notes": [
+    "record 由任务 T13 在既有克隆上只读补齐，未重新克隆或下载。",
+    "下载预算均以十进制 bytes 表示；remaining_after 为保守口径。"
+  ]
+}

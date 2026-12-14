@@ -94,15 +94,15 @@
 
 | 仓库 | 固定提交 | 本地目录 |
 | --- | --- | --- |
-| [apple/coreai-torch](https://github.com/apple/coreai-torch) | `7a18c005deb3e791ac35f201a3d955b77034e947` | [coreai-torch](coreai-torch/) |
-| [apple/coreai-optimization](https://github.com/apple/coreai-optimization) | `b2f2009ee48449cfa5bbe9e6143609077d03015b` | [coreai-optimization](coreai-optimization/) |
-| [apple/coreai-models](https://github.com/apple/coreai-models) | `7fd2063f3ceeba2df21f22eb844e920673aaa1fa` | [coreai-models](coreai-models/) |
+| [apple/coreai-torch](https://github.com/apple/coreai-torch) | `7a18c005deb3e791ac35f201a3d955b77034e947` | `coreai-torch/` |
+| [apple/coreai-optimization](https://github.com/apple/coreai-optimization) | `b2f2009ee48449cfa5bbe9e6143609077d03015b` | `coreai-optimization/` |
+| [apple/coreai-models](https://github.com/apple/coreai-models) | `7fd2063f3ceeba2df21f22eb844e920673aaa1fa` | `coreai-models/` |
 
 交接检查时三个克隆的 `git status --short` 均为空，没有改动上游源码。项目根目录本身没有 Git 仓库；新增部署脚本和文档不属于三个上游仓库的提交历史。
 
 Qwen 来源：官方 `Qwen/Qwen3-0.6B`，revision `c1899de289a04d12100db370d81485cdf75e47ca`。
 
-关键安装版本：`coreai-core 1.0.0b3`、`coreai-torch 0.4.3`、`coreai-opt 0.3.0`、`torch 2.9.0`、`transformers 5.12.1`、`torchao 0.17.0`、`numpy 2.3.5`、`scipy 1.18.1`、`huggingface-hub 1.27.0`、`datasets 4.8.5`。完整版本以 [Python 锁定清单](downloads/qwen3-0.6b/metadata/requirements-macos-arm64-py312.txt) 和 [构建依赖清单](downloads/qwen3-0.6b/metadata/requirements-build.txt) 为准。
+关键安装版本：`coreai-core 1.0.0b3`、`coreai-torch 0.4.3`、`coreai-opt 0.3.0`、`torch 2.9.0`、`transformers 5.12.1`、`torchao 0.17.0`、`numpy 2.3.5`、`scipy 1.18.1`、`huggingface-hub 1.27.0`、`datasets 4.8.5`。完整版本以 Python 锁定清单（`downloads/qwen3-0.6b/metadata/requirements-macos-arm64-py312.txt`）和构建依赖清单（`downloads/qwen3-0.6b/metadata/requirements-build.txt`）为准。
 
 注意三个不同版本空间：
 
@@ -265,7 +265,7 @@ zsh deployment/qwen3-0.6b/停止聊天.command
 
 校验已完成：模型 LFS 文件对官方 SHA256，普通文件对 Git blob SHA1；wheels 对锁文件／PyPI SHA256；Swift 归档固定提交并保存本地 SHA256，没有独立上游 SHA256 可供第二方比对。78/78 wheels 的 139 条有效依赖关系通过检查，32 个源码归档可读取。
 
-原始材料：[下载说明](downloads/qwen3-0.6b/README.md)、[计划](downloads/qwen3-0.6b/download-plan.json)、[实际账本](downloads/qwen3-0.6b/download-ledger.json)、[SHA256SUMS](downloads/qwen3-0.6b/SHA256SUMS.txt)、[依赖检查](downloads/qwen3-0.6b/metadata/dependency-validation.json)。
+原始材料：下载说明（`downloads/qwen3-0.6b/README.md`）、计划（`downloads/qwen3-0.6b/download-plan.json`）、实际账本（`downloads/qwen3-0.6b/download-ledger.json`）、SHA256SUMS（`downloads/qwen3-0.6b/SHA256SUMS.txt`）、依赖检查（`downloads/qwen3-0.6b/metadata/dependency-validation.json`）。
 
 ### 6.2 Python 安装方式
 
@@ -351,9 +351,9 @@ deployment/qwen3-0.6b/venv/bin/coreai.llm.export Qwen/Qwen3-0.6B \
 )
 ```
 
-实际运行还使用 `nice -n 10` 和 `/usr/bin/time -l`，日志见 [export-ctx256.log](deployment/qwen3-0.6b/logs/export-ctx256.log)。没有下载 C4 等校准数据集。
+实际运行还使用 `nice -n 10` 和 `/usr/bin/time -l`，日志见 `deployment/qwen3-0.6b/logs/export-ctx256.log`。没有下载 C4 等校准数据集。
 
-早期方案中的 `qwen3-0.6b` 短名 + 默认 iOS preset 会选择混合 4/8-bit 压缩，**并非这次成功成品的配方**。当前显式使用 HF ID 和 `--compression none`。未来尝试 palettization 前，要先处理 [compression.py](coreai-models/python/src/coreai_models/export/compression.py) 中 `num_workers=32` 的资源问题。
+早期方案中的 `qwen3-0.6b` 短名 + 默认 iOS preset 会选择混合 4/8-bit 压缩，**并非这次成功成品的配方**。当前显式使用 HF ID 和 `--compression none`。未来尝试 palettization 前，要先处理 [compression.py](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/python/src/coreai_models/export/compression.py) 中 `num_workers=32` 的资源问题。
 
 ### 6.5 Swift 离线构建
 
@@ -430,7 +430,7 @@ ctx2048 的超时不证明该模型永久不可运行或存在死锁；实际结
 
 Swift server 首次构建约 194.19 秒后在生成 dSYM 失败，获准后的增量完成构建报告 10.89 秒；runner 增量构建报告 12.35 秒。这些只是构建日志，不是模型性能。
 
-原始日志：[第一次构建](deployment/qwen3-0.6b/logs/build-server.log)、[完成构建](deployment/qwen3-0.6b/logs/build-server-finish.log)、[runner 构建](deployment/qwen3-0.6b/logs/build-runner.log)、[第一次超时](deployment/qwen3-0.6b/logs/server-ctx2048-timeout.log)、[系统 ANE 编译记录](deployment/qwen3-0.6b/evidence/ctx256-startup-system.log)、[完整服务日志](deployment/qwen3-0.6b/logs/server.log)。
+原始日志：第一次构建（`deployment/qwen3-0.6b/logs/build-server.log`）、完成构建（`deployment/qwen3-0.6b/logs/build-server-finish.log`）、runner 构建（`deployment/qwen3-0.6b/logs/build-runner.log`）、第一次超时（`deployment/qwen3-0.6b/logs/server-ctx2048-timeout.log`）、系统 ANE 编译记录（`deployment/qwen3-0.6b/evidence/ctx256-startup-system.log`）、完整服务日志（`deployment/qwen3-0.6b/logs/server.log`）。
 
 **外部问题记录，仅作背景：**研究中还查看了 Apple 仓库 [issue #387](https://github.com/apple/coreai-models/issues/387)，本次交接再次核对公开页面。2026-10-27 的报告者称，其不同设备／提交下的 Qwen3-0.6B 首次 ANE 使用超过两分钟，缓存后约八秒；SmolLM2-1.7B 则遇到约 35.5 GB 临时文件分配失败。其 GPU 测试中，将上下文从 4096 降至 512、减少函数数，footprint 从约 17 GB 降至 5.9 GB。这是第三方问题报告，非 Apple 的性能承诺，也不是本机 M1 结果；它说明应关注多函数特化成本，但不能据此确认本次超时根因，或断言是 FP16 导致。
 
@@ -446,7 +446,7 @@ Swift server 首次构建约 194.19 秒后在生成 dSYM 失败，获准后的�
 
 服务器累计 3 请求、412 prompt tokens、204 generation tokens，prefix hit 2 次、miss 1 次；记录的平均 decode 为约 40.06 t/s。这里只说明当前服务曾返回生成结果，**不是标准化基准结果**。
 
-存在前缀复用，prefill token 计数不能直接当作每次新计算 token 数；第三次只生成 12 tokens，已接近 256 总上下文。表中耗时从服务器开始生成计起，不含此前分词与缓存准备，不是 HTTP／网页端到端耗时。服务器速度算法还受首 token 计时边界影响，不能把它当成严格稳定 decode 吞吐或据此断言全程 ANE。未测 CPU/GPU 推理占用、峰值内存、功耗、swap 或与开发任务并行的影响。计时依据见 [ChatHandler.swift](coreai-models/swift/Sources/Tools/llm-server/ChatHandler.swift)。
+存在前缀复用，prefill token 计数不能直接当作每次新计算 token 数；第三次只生成 12 tokens，已接近 256 总上下文。表中耗时从服务器开始生成计起，不含此前分词与缓存准备，不是 HTTP／网页端到端耗时。服务器速度算法还受首 token 计时边界影响，不能把它当成严格稳定 decode 吞吐或据此断言全程 ANE。未测 CPU/GPU 推理占用、峰值内存、功耗、swap 或与开发任务并行的影响。计时依据见 [ChatHandler.swift](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/swift/Sources/Tools/llm-server/ChatHandler.swift)。
 
 没有保存 `.trace`、asitop 截图或 `request-measurement.json`。`measure_request.py` 虽已准备，但按用户要求**没有运行**；`recording-options.json` 和模板枚举也不是采样结果。它们仅保留为未来经用户重新选择后的工具。
 
@@ -612,19 +612,19 @@ CoreAI/
 
 | 问题 | 文件／符号 |
 | --- | --- |
-| 导出 CLI 与 embedding 选项 | [llm/export.py](coreai-models/python/src/coreai_models/llm/export.py) |
-| 静态导出过程 | [export/ios.py](coreai-models/python/src/coreai_models/export/ios.py)、[pipeline.py](coreai-models/python/src/coreai_models/export/pipeline.py) |
-| 静态 query/context buckets | [models/base.py](coreai-models/python/src/coreai_models/models/base.py)，`q_lens`、静态函数配置 |
-| 模型注册与平台选择 | [registry.py](coreai-models/python/src/coreai_models/models/registry.py) |
-| 压缩并发 | [compression.py](coreai-models/python/src/coreai_models/export/compression.py)，`num_workers=32` |
-| ANE/GPU 默认偏好 | [ModelStructure.swift](coreai-models/swift/Sources/CoreAIShared/Runtime/ModelStructure.swift) |
-| 引擎选择 | [EngineFactory.swift](coreai-models/swift/Sources/CoreAILanguageModels/InferenceEngines/EngineFactory.swift) |
-| 静态执行、logits、采样、warmup | [CoreAIStaticShapeEngine.swift](coreai-models/swift/Sources/CoreAILanguageModels/InferenceEngines/CoreAIStaticShapeEngine.swift) |
-| CPU 输入准备 | [InputHandler+StaticBucket.swift](coreai-models/swift/Sources/CoreAILanguageModels/Handlers/InputHandler+StaticBucket.swift) |
-| KV 扩容／回滚 | [StateHandler+Static.swift](coreai-models/swift/Sources/CoreAILanguageModels/Handlers/StateHandler+Static.swift) |
-| 离线 tokenizer | [LanguageModelBundle.swift](coreai-models/swift/Sources/CoreAILanguageModels/Bundle/LanguageModelBundle.swift) |
-| Qwen3.5 hybrid 实现 | [qwen3_5.py](coreai-models/python/src/coreai_models/models/macos/qwen3_5.py) |
-| delta FP32／循环 | [_gated_delta_update.py](coreai-torch/coreai_torch/composite_ops/_gated_delta_update.py) |
+| 导出 CLI 与 embedding 选项 | [llm/export.py](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/python/src/coreai_models/llm/export.py) |
+| 静态导出过程 | [export/ios.py](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/python/src/coreai_models/export/ios.py)、[pipeline.py](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/python/src/coreai_models/export/pipeline.py) |
+| 静态 query/context buckets | [models/base.py](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/python/src/coreai_models/models/base.py)，`q_lens`、静态函数配置 |
+| 模型注册与平台选择 | [registry.py](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/python/src/coreai_models/models/registry.py) |
+| 压缩并发 | [compression.py](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/python/src/coreai_models/export/compression.py)，`num_workers=32` |
+| ANE/GPU 默认偏好 | [ModelStructure.swift](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/swift/Sources/CoreAIShared/Runtime/ModelStructure.swift) |
+| 引擎选择 | [EngineFactory.swift](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/swift/Sources/CoreAILanguageModels/InferenceEngines/EngineFactory.swift) |
+| 静态执行、logits、采样、warmup | [CoreAIStaticShapeEngine.swift](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/swift/Sources/CoreAILanguageModels/InferenceEngines/CoreAIStaticShapeEngine.swift) |
+| CPU 输入准备 | [InputHandler+StaticBucket.swift](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/swift/Sources/CoreAILanguageModels/Handlers/InputHandler+StaticBucket.swift) |
+| KV 扩容／回滚 | [StateHandler+Static.swift](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/swift/Sources/CoreAILanguageModels/Handlers/StateHandler+Static.swift) |
+| 离线 tokenizer | [LanguageModelBundle.swift](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/swift/Sources/CoreAILanguageModels/Bundle/LanguageModelBundle.swift) |
+| Qwen3.5 hybrid 实现 | [qwen3_5.py](https://github.com/apple/coreai-models/blob/7fd2063f3ceeba2df21f22eb844e920673aaa1fa/python/src/coreai_models/models/macos/qwen3_5.py) |
+| delta FP32／循环 | [_gated_delta_update.py](https://github.com/apple/coreai-torch/blob/7a18c005deb3e791ac35f201a3d955b77034e947/coreai_torch/composite_ops/_gated_delta_update.py) |
 
 ### 10.2 证据阅读注意
 
@@ -682,7 +682,7 @@ venv、Swift build cache、已编译二进制和系统 ANE 编译缓存都不应
 3. [Core AI 总览](Apple-Core-AI-Research.md)：Apple 官方框架、转换、压缩和开源边界。
 4. [ANE 专项研究](CoreAI-ANE-Feasibility.md)：公共 API、静态路径、CPU 工作及未来归因方法。
 5. [Bonsai2 / Strata / AirLLM 可行性](CoreAI-LLM-Bonsai2-Feasibility.md)：完整来源、兼容性和容量算术。2026-11-10 另有 [Strata 结合可行性静态复核](CoreAI-Strata-Integration-Feasibility.md)：以本地固定提交 `504b1433…` 复核，未运行 Strata，未接入 Core AI；与本节旧提交 `5e8a4cca…` 的行号不可互套。
-6. [下载阶段记录](downloads/qwen3-0.6b/README.md) 与 [当前状态 JSON](deployment/qwen3-0.6b/evidence/handoff-state-2026-11-04.json)：预算和原始证据。
+6. 下载阶段记录（`downloads/qwen3-0.6b/README.md`）与 [当前状态 JSON](deployment/qwen3-0.6b/evidence/handoff-state-2026-11-04.json)：预算和原始证据。
 7. [16 GiB 容量补充研究](Mac-16GiB-Model-Capacity.md)：2026-11-04 系统内存快照、wired limit/swap 边界、日常与 Agent 并用预算；仅容量估计，未新增模型验证。
 8. [Coding API 降费研究](CoreAI-Coding-API-Cost-Reduction.md)：用户进一步明确 Coding 能力需求；4B 容量建议不作为复杂编码主力推荐，后续优先研究强模型 + 本地 ANE 检索/筛选，以及缓存保持的降费路线。
 9. [代码小模型选型](research-evidence/Small-Coding-Models-2026-11-04.md)：用户随后选择本地模型服务方向，并明确本轮只要模型选择方案；编码能力优先研究 Coder-7B，未下载或运行新模型。额外编写的服务实验已移出项目，未启用。

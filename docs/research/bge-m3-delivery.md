@@ -72,6 +72,8 @@ BGE-M3 是双向 encoder，没有 causal KV cache。q256 只表示**图内 atten
 
 ### 3.2 导出
 
+> 自研导出源码（`export.py`、`xlmr_encoder.py` 等 4 个文件）同时镜像保存在顶层 [coreai-models-overlay/](../../coreai-models-overlay/README.md)。异地重新 Clone 后，请先按说明克隆上游 `apple/coreai-models` 至 `coreai-models/`，并执行 `python3 coreai-models-overlay/sync_overlay.py --apply` 恢复自研代码。
+
 Q-B 单资产全量（27 entrypoints；builder 的通用路径，24L 版本 `bae130bc…` 无 ANE 区域，仅作 MPSGraph fallback/参考，不是交付形态）：
 
 ```bash

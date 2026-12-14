@@ -1,6 +1,6 @@
 # Core AI 项目协作规则
 
-更新：2026-11-04。适用于本目录及本地开发工作；子仓库另有规则时，在进入该子树修改前阅读。用户当前明确指示和已有授权优先于本文的项目默认约定；发现冲突时先解释具体冲突，继续不受影响的工作。
+更新：2026-12-01。适用于本目录及本地开发工作；子仓库另有规则时，在进入该子树修改前阅读。用户当前明确指示和已有授权优先于本文的项目默认约定；发现冲突时先解释具体冲突，继续不受影响的工作。
 
 ## 项目目标与当前基线
 
@@ -26,6 +26,7 @@
 | Bonsai2、AirLLM、Strata、SSD 适配 | [兼容性研究](CoreAI-LLM-Bonsai2-Feasibility.md)、[ANE 研究](CoreAI-ANE-Feasibility.md) |
 | 内存容量、wired limit 或 swap | [16 GiB 容量研究](Mac-16GiB-Model-Capacity.md)；其中容量数字是估计 |
 | Claude Code / DeepSeek、代码检索、压缩或 API 降费 | [降费研究](CoreAI-Coding-API-Cost-Reduction.md)；先分清已知配置、实际请求和账单 |
+| 调用 Windows teacher 服务器（47k teacher、teacher shard、批量重推理） | [NUMA 运行说明](research-evidence/bge-m3-2026-11-11/docagg/NUMA.md)；先跑 `diagnose_numa.ps1` 核对 processor groups 与节点映射 |
 
 ## 必须保留的边界
 
@@ -35,15 +36,17 @@
 - 保留已成功的 ctx256 成品。实验输出使用新目录；启动新任务前核对端口、进程身份和已有任务，避免重复加载。
 - ANE 偏好、编译器活动、HTTP 200 与用户观察是不同证据。报告必须写清来源；只有实际取得更强证据后才能扩大结论。
 - 现有本地聊天保持 loopback、离线模型和本地 tokenizer。扩展远程访问、引入收费 API 或上传项目数据，应属于用户明确的任务范围。
+- Windows teacher 服务器 `Delta-me13` 是双 NUMA：2×Xeon Gold 6138、80 逻辑 CPU、2 个 processor group（40+40；group0=NUMA0、group1=NUMA1，mask 均为 `0xFFFFFFFFFF`）。调用该服务器跑重任务时，必须按 NUMA 节点/processor group 拆分 worker：每个 worker 绑定自己的 group、加载本地模型副本、处理不重叠分片，并用 Task Scheduler/session 0 保证 SSH 断开后继续。不得用单 worker `run_teacher47k_service.ps1` 或未适配 >64 的 `run_teacher47k_numa.ps1` 直接跑长任务。当前 47k teacher 是用户已确认的例外，保持运行至完成，不因 NUMA 改造停止它。
 
 ## 修改时最容易踩的坑
 
-- 三个 Apple 克隆是固定研究基线；根目录目前不是 Git 仓库。具体源码修改与隔离方式见开发规范，不自动初始化、拉新 main 或覆盖他人工作。
+- 三个 Apple 克隆是固定研究基线（其中 `coreai-models` 内的 BGE-M3 自研源码与测试共 4 个文件已 1:1 镜像至顶层 [coreai-models-overlay/](coreai-models-overlay/README.md)，可通过 `sync_overlay.py` 校验/同步）；根目录是本地 Git 仓库（当前分支 `bge-m3-fp16-experiments`，3 个本地提交、无远端、未 push）。具体源码修改与隔离方式见开发规范，不自动初始化、拉新 main 或覆盖他人工作。
 - `swift-workspace` 是构建副本；重跑 `prepare_swift_offline.py` 会重新复制源码和 manifests。先保存开发改动。
 - venv 包并非全部从克隆源码动态加载。`coreai-models` 非 editable 安装；另两库运行时使用固定 wheels。改源码后先确认实际加载来源。
 - 当前 256 是总上下文；网页固定最多生成 96 tokens，server 的 96 只是可被 API 覆盖的默认值。
 - 首次模型特化可能很重。启动器超时或停止后端，不保证系统 `ANECompilerService` 的任务已取消；按验证规范核对，不对旧 PID 或全部系统服务直接发信号。
 - 导出器可能在转换后才检查输出重名；实际配方中的前置检查应保留。Swift 的构建并发不等于 ANE 编译并发。
+- `Win32_NumaNode` 在 `Delta-me13` 上不可用；NUMA 映射只能靠 kernel32 `GetNumaNodeProcessorMaskEx`。`SetThreadGroupAffinity` + `Process.Start` 不能把子进程强制放进单个 processor group；group-aware 启动需要 `CreateProcess` + `STARTUPINFOEX` 的 `PROC_THREAD_ATTRIBUTE_GROUP_AFFINITY`。改服务器脚本前先读 [NUMA.md](research-evidence/bge-m3-2026-11-11/docagg/NUMA.md) 并核对实测拓扑。
 
 ## 交付
 
